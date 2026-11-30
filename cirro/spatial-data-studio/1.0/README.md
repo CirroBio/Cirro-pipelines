@@ -19,6 +19,14 @@ Documentation: [cirrobio.github.io/spatial-data-studio](https://cirrobio.github.
 | Curio Seeker | `anndata.h5ad` plus `Metrics.csv`/`cluster_assignment.txt` | as Visium |
 | Steinbock | `cells.h5ad` plus `ome/` and a masks folder | z-score, PCA, neighbors, Leiden, UMAP, then neighborhoods |
 | MCMICRO | `quantification/` plus `markers.csv` and `registration/`/`dearray/` | as Steinbock |
+| SpatialData store | a `*.zarr.zip` file or `*.zarr` folder, by name | none: published as read |
+
+A **SpatialData store** is one another program already wrote, such as an instrument's own
+`.zarr.zip` export. It is read without its points, which the viewer never draws and which
+can be most of an export's size, and published without analysis, since a store does not
+say what assay made it. **Table** picks the table it opens on when it holds several;
+otherwise it is the first by name. Cell coordinates kept relative to each well or field of
+view are stitched into one layout. The workflow's README has the detail.
 
 **Only the Xenium defaults have been run against real data.** Every other format's
 recognition patterns and recipe are derived from `spatialdata_io`'s own format constants
@@ -31,9 +39,10 @@ Pick one or more datasets, or folders inside them. Each becomes one root of the 
 and its results are published under its dataset name (followed by the folder's path when a
 subfolder is picked), so several datasets land in a single organized output.
 
-Each root is walked and every folder matching one of the formats above becomes a dataset
-(turn off **Recurse into subfolders** if each attached dataset is itself a single spatial
-dataset). Matching is greedy: a folder that is recognized is not descended into, and when
+Each root is walked and every folder matching one of the formats above becomes a dataset,
+as does every SpatialData store file (turn off **Recurse into subfolders** if each attached
+dataset is itself a single spatial dataset folder; leave it on for a dataset holding a
+store file). Matching is greedy: a folder that is recognized is not descended into, and when
 two formats match the same folder the more specific one wins, so a Visium HD run does not
 also register as the Visium-shaped matrix it contains.
 

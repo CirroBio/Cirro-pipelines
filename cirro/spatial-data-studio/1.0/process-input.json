@@ -6,6 +6,7 @@
   "data_types": "$.dataset.params.discovery.data_types",
   "recurse": "$.dataset.params.discovery.recurse",
   "preprocess": "$.dataset.params.discovery.preprocess",
+  "table": "$.dataset.params.discovery.table",
   "min_reads_per_cell": "$.dataset.params.analysis.min_reads_per_cell",
   "max_reads_per_cell": "$.dataset.params.analysis.max_reads_per_cell",
   "min_cells_per_gene": "$.dataset.params.analysis.min_cells_per_gene",
