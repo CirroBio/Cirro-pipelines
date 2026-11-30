@@ -56,7 +56,8 @@
                 "cosmx",
                 "curio",
                 "steinbock",
-                "mcmicro"
+                "mcmicro",
+                "spatialdata"
               ],
               "enumNames": [
                 "10X Xenium",
@@ -66,7 +67,8 @@
                 "NanoString CosMx",
                 "Curio Seeker",
                 "Steinbock (imaging mass cytometry)",
-                "MCMICRO (multiplexed tissue imaging)"
+                "MCMICRO (multiplexed tissue imaging)",
+                "SpatialData store (.zarr.zip or .zarr)"
               ]
             },
             "uniqueItems": true
@@ -82,6 +84,11 @@
             "title": "Run preprocessing recipes",
             "default": true,
             "description": "Run each data type's preprocessing recipes after loading. Off loads and publishes the data unanalyzed."
+          },
+          "table": {
+            "type": "string",
+            "title": "Table",
+            "description": "The table each checkpoint opens on, for a SpatialData store holding several; leave empty for the store's first table by name. A dataset without a table of this name fails to read. (SpatialData store)"
           }
         }
       },
@@ -117,7 +124,7 @@
             "type": "string",
             "title": "Cluster key",
             "default": "leiden",
-            "description": "obs column the clustering writes, and the labels the neighborhood analysis groups by. (all types)"
+            "description": "obs column the clustering writes, and the labels the neighborhood analysis groups by. (all types but SpatialData store)"
           },
           "resolution": {
             "type": "number",
@@ -142,13 +149,13 @@
             "type": "number",
             "title": "Neighborhood resolution",
             "default": 0.1,
-            "description": "Leiden resolution for cellular neighborhoods; higher gives more, smaller niches. (all types)"
+            "description": "Leiden resolution for cellular neighborhoods; higher gives more, smaller niches. (all types but SpatialData store)"
           },
           "neighborhood_key": {
             "type": "string",
             "title": "Neighborhood key",
             "default": "cellular_neighborhood",
-            "description": "obs column the neighborhood labels are written to. (all types)"
+            "description": "obs column the neighborhood labels are written to. (all types but SpatialData store)"
           }
         }
       },
