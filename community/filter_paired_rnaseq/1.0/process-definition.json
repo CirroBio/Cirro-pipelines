@@ -11,7 +11,8 @@
     "process-hutch-ngscheckmate-1-0",
     "hutch-gig-map-align-pangenome-1-0",
     "hutch-sourmash-tax",
-    "process-nf-core-mag-3_0"
+    "process-nf-core-mag-3_0",
+    "process-nf-core-mag-5-5"
   ],
   "dataType": "Paired RNAseq (FASTQ)",
   "name": "Filter RNA Sequences",
