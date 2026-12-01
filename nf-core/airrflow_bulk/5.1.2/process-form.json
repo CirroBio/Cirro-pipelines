@@ -1,0 +1,304 @@
+{
+  "form": {
+    "type": "object",
+    "required": ["input"],
+    "properties": {
+      "input": {
+        "title": "Samples",
+        "description": "One row per sample: its R1 and R2 FASTQs and the metadata used to group samples for clonal analysis.",
+        "type": "string",
+        "schema": "pipeline_samplesheet"
+      },
+      "protocol": {
+        "title": "Library Protocol",
+        "type": "object",
+        "required": ["kit"],
+        "properties": {
+          "kit": {
+            "title": "Kit",
+            "description": "A kit preset sets the primers, UMI layout and assembly settings for that kit. Presets are for human samples.",
+            "type": "string",
+            "enum": [
+              "nebnext_umi_bcr",
+              "nebnext_umi_tcr",
+              "takara_smarter_umi_bcr",
+              "takara_smarter_umi_tcr",
+              "takara_smartseq_umi_bcr",
+              "takara_smartseq_umi_tcr",
+              "custom"
+            ],
+            "enumNames": [
+              "NEBNext Immune Sequencing (AbSeq), BCR",
+              "NEBNext Immune Sequencing (AbSeq), TCR",
+              "Takara SMARTer Human BCR (UMI)",
+              "Takara SMARTer Human TCR (UMI)",
+              "Takara SMART-Seq Human BCR (UMI)",
+              "Takara SMART-Seq Human TCR (UMI)",
+              "Custom primers"
+            ],
+            "default": "nebnext_umi_bcr"
+          }
+        },
+        "dependencies": {
+          "kit": {
+            "oneOf": [
+              {"properties": {"kit": {"const": "nebnext_umi_bcr"}}},
+              {"properties": {"kit": {"const": "nebnext_umi_tcr"}}},
+              {"properties": {"kit": {"const": "takara_smarter_umi_bcr"}}},
+              {"properties": {"kit": {"const": "takara_smarter_umi_tcr"}}},
+              {"properties": {"kit": {"const": "takara_smartseq_umi_bcr"}}},
+              {"properties": {"kit": {"const": "takara_smartseq_umi_tcr"}}},
+              {
+                "required": ["library_generation_method", "cprimers"],
+                "properties": {
+                  "kit": {"const": "custom"},
+                  "library_generation_method": {
+                    "title": "Library generation method",
+                    "type": "string",
+                    "enum": ["specific_pcr_umi", "specific_pcr", "dt_5p_race_umi", "dt_5p_race"],
+                    "enumNames": [
+                      "Multiplex V-gene PCR, with UMIs",
+                      "Multiplex V-gene PCR, no UMIs",
+                      "5' RACE, with UMIs",
+                      "5' RACE, no UMIs"
+                    ],
+                    "default": "specific_pcr_umi"
+                  },
+                  "cprimers": {
+                    "title": "C-region primers (FASTA)",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.(fa|fasta)$"
+                  },
+                  "vprimers": {
+                    "title": "V-region primers (FASTA)",
+                    "description": "Needed for multiplex V-gene PCR",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.(fa|fasta)$"
+                  },
+                  "race_linker": {
+                    "title": "5' RACE template-switch linker (FASTA)",
+                    "description": "Optional, for 5' RACE",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.(fa|fasta)$"
+                  },
+                  "internal_cregion_sequences": {
+                    "title": "Internal C-region sequences (FASTA)",
+                    "description": "Optional; when given, reads are aligned to them to assign the isotype",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.(fa|fasta)$"
+                  },
+                  "cprimer_position": {
+                    "title": "Read holding the C-region primer",
+                    "type": "string",
+                    "enum": ["R1", "R2"],
+                    "default": "R1"
+                  },
+                  "cprimer_start": {
+                    "title": "C-region primer start position",
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "vprimer_start": {
+                    "title": "V-region primer start position",
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "umi_position": {
+                    "title": "Read holding the UMI",
+                    "description": "Ignored for methods without UMIs, and when the UMI is in an I1 file",
+                    "type": "string",
+                    "enum": ["R1", "R2"],
+                    "default": "R1"
+                  },
+                  "umi_length": {
+                    "title": "UMI length",
+                    "description": "Required for methods with UMIs",
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "umi_start": {
+                    "title": "UMI start position",
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "annotation": {
+        "title": "V(D)J Annotation",
+        "type": "object",
+        "properties": {
+          "germline_reference": {
+            "title": "Germline reference",
+            "type": "string",
+            "enum": ["cirro", "imgt", "airrc-imgt"],
+            "enumNames": [
+              "nf-core's AIRR-C/IMGT bundle, hosted by Cirro",
+              "Latest IMGT, downloaded at run time",
+              "Latest AIRR-C (human, mouse) with IMGT for other loci, downloaded at run time"
+            ],
+            "default": "cirro"
+          },
+          "productive_only": {
+            "title": "Keep only productive sequences",
+            "type": "boolean",
+            "default": true
+          },
+          "remove_chimeric": {
+            "title": "Remove chimeric sequences",
+            "type": "boolean",
+            "default": false
+          },
+          "detect_contamination": {
+            "title": "Flag sequences shared across subjects (possible contamination)",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "clonal_analysis": {
+        "title": "Clonal Analysis",
+        "type": "object",
+        "properties": {
+          "clonal_threshold": {
+            "title": "Clonal threshold",
+            "description": "\"auto\" picks the junction distance threshold from the data (BCR). TCR kit presets use 0, which you can override with a number here.",
+            "type": "string",
+            "pattern": "^(auto|[0-9]*\\.?[0-9]+)$",
+            "default": "auto"
+          },
+          "cloneby": {
+            "title": "Define clones within",
+            "description": "Samples column that groups sequences for clone definition",
+            "type": "string",
+            "default": "subject_id"
+          },
+          "crossby": {
+            "title": "Compare clones across",
+            "description": "Samples column that groups sequences for clone overlap",
+            "type": "string",
+            "default": "subject_id"
+          },
+          "lineage_trees": {
+            "title": "Build B-cell lineage trees",
+            "type": "boolean",
+            "default": false
+          },
+          "genotyping": {
+            "title": "Infer each subject's V-gene genotype",
+            "type": "boolean",
+            "default": false
+          },
+          "skip_report": {
+            "title": "Skip the repertoire report",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    }
+  },
+  "ui": {},
+  "structuredInputs": {
+    "pipeline_samplesheet": {
+      "fileFormat": "TSV",
+      "defaultSourceFile": "samplesheet.csv",
+      "schema": {
+        "title": "Samples",
+        "description": "One row per sample, with unique sample IDs. Blank tissue, sex, age and provider are written as NA.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "sample_id": {
+              "type": "string",
+              "title": "Sample",
+              "pattern": "^\\S+$",
+              "errorMessage": "Sample ID must be provided and cannot contain spaces"
+            },
+            "filename_R1": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R1)",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fq.gz or .fastq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "filename_R2": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R2)",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fq.gz or .fastq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "filename_I1": {
+              "type": "string",
+              "format": "file-path",
+              "title": "Index FASTQ (I1)",
+              "description": "Only when the UMI is read in I1; then every row needs one",
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped FASTQ (.fq.gz or .fastq.gz) with no spaces in its name"
+            },
+            "subject_id": {
+              "type": "string",
+              "title": "Subject",
+              "pattern": "^\\S+$",
+              "errorMessage": "Subject ID must be provided and cannot contain spaces"
+            },
+            "species": {
+              "type": "string",
+              "title": "Species",
+              "enum": ["human", "mouse"]
+            },
+            "pcr_target_locus": {
+              "type": "string",
+              "title": "Locus",
+              "enum": ["IG", "TR"],
+              "enumNames": ["IG (BCR)", "TR (TCR)"]
+            },
+            "tissue": {
+              "type": "string",
+              "title": "Tissue"
+            },
+            "sex": {
+              "type": "string",
+              "title": "Sex"
+            },
+            "age": {
+              "type": "string",
+              "title": "Age"
+            },
+            "biomaterial_provider": {
+              "type": "string",
+              "title": "Provider"
+            },
+            "intervention": {
+              "type": "string",
+              "title": "Intervention"
+            },
+            "collection_time_point_relative": {
+              "type": "string",
+              "title": "Time Point"
+            },
+            "cell_subset": {
+              "type": "string",
+              "title": "Cell Subset"
+            }
+          },
+          "required": ["sample_id", "filename_R1", "filename_R2", "subject_id", "species", "pcr_target_locus"]
+        }
+      }
+    }
+  }
+}

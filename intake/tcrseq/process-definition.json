@@ -1,6 +1,6 @@
 {
   "id": "tcrseq",
-  "childProcessIds": [],
+  "childProcessIds": ["process-nf-core-airrflow-bulk-5-1-2"],
   "name": "TCRseq / BCRseq (Paired FASTQ)",
   "desc": "FASTQ files generated from sequencing of TCR/BCR loci",
   "executor": "INGEST",
