@@ -27,7 +27,8 @@
     "process-nf-core-mag-3_0",
     "process-nf-core-ampliseq-2-4-0",
     "process-nf-core-ampliseq-2-9-0",
-    "process-nf-core-atacseq-2-0"
+    "process-nf-core-atacseq-2-0",
+    "process-nf-core-smrnaseq-2-4-1"
   ],
   "dataType": "Public Dataset (FASTQ)",
   "name": "Public Download",
