@@ -137,7 +137,7 @@ class ProfilerParams(unittest.TestCase):
 
     def test_bracken_keeps_its_kraken2_report(self):
         params = preprocess.profiler_params(pd.DataFrame({"tool": ["bracken"]}))
-        self.assertEqual(params, {"run_bracken": True, "bracken_save_intermediatekraken2": True})
+        self.assertEqual(params, {"run_bracken": True, "run_kraken2": True, "bracken_save_intermediatekraken2": True})
 
 
 class TaxonomyParams(unittest.TestCase):

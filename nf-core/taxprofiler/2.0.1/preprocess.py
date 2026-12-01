@@ -136,6 +136,8 @@ def profiler_params(databases: pd.DataFrame) -> dict:
 
     params = {f"run_{tool}": True for tool in sorted(set(databases["tool"]))}
     if "run_bracken" in params:
+        # taxprofiler refuses run_bracken without run_kraken2, even with no Kraken2-only rows
+        params["run_kraken2"] = True
         params["bracken_save_intermediatekraken2"] = True
     return params
 
