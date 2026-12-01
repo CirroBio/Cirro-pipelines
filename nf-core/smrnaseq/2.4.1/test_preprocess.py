@@ -71,30 +71,33 @@ class ReferenceParams(unittest.TestCase):
 class MirnaParams(unittest.TestCase):
 
     def test_mirbase_always_sets_all_three_files(self):
-        params = preprocess.mirna_params("mirbase", "hsa", REFS, {}, None)
-        self.assertEqual(params["mature"], "s3://refs/smrnaseq/mirbase-22.1/mature.fa")
-        self.assertEqual(params["hairpin"], "s3://refs/smrnaseq/mirbase-22.1/hairpin.fa")
-        self.assertEqual(params["mirna_gtf"], "s3://refs/smrnaseq/mirbase-22.1/hsa.gff3")
+        params = preprocess.mirna_params("mirbase", "hsa", REFS, None, {}, None)
+        self.assertEqual(params["mature"], "s3://refs/smrnaseq/mirbase-23.1/mature.fa")
+        self.assertEqual(params["hairpin"], "s3://refs/smrnaseq/mirbase-23.1/hairpin.fa")
+        self.assertEqual(params["mirna_gtf"], "s3://refs/smrnaseq/mirbase-23.1/hsa.gff3")
         self.assertIsNone(params["mirgenedb"])
         self.assertIsNone(params["mirgenedb_gff"])
 
-    def test_species_without_a_shared_gff_uses_mirbase_download(self):
-        params = preprocess.mirna_params("mirbase", "ssc", REFS, {}, None)
-        self.assertEqual(params["mirna_gtf"], "https://mirbase.org/download/CURRENT/genomes/ssc.gff3")
+    def test_species_without_a_shared_gff_needs_the_users_gff(self):
+        with self.assertRaisesRegex(ValueError, "No shared miRBase GFF3 for species 'ssc'"):
+            preprocess.mirna_params("mirbase", "ssc", REFS, None, {}, None)
+        params = preprocess.mirna_params("mirbase", "ssc", REFS, "s3://b/data/ssc.gff3", {}, None)
+        self.assertEqual(params["mirna_gtf"], "s3://b/data/ssc.gff3")
+        self.assertEqual(params["mature"], "s3://refs/smrnaseq/mirbase-23.1/mature.fa")
 
     def test_mirgenedb_uses_the_users_files(self):
-        params = preprocess.mirna_params("mirgenedb", "hsa", REFS, MIRGENEDB_FILES, "")
+        params = preprocess.mirna_params("mirgenedb", "hsa", REFS, None, MIRGENEDB_FILES, "")
         self.assertTrue(params["mirgenedb"])
         self.assertEqual(params["mirgenedb_species"], "Hsa")
         self.assertEqual(params["mirgenedb_gff"], "s3://b/data/hsa.gff")
 
     def test_mirgenedb_species_given(self):
-        params = preprocess.mirna_params("mirgenedb", "hsa", REFS, MIRGENEDB_FILES, "Mmu")
+        params = preprocess.mirna_params("mirgenedb", "hsa", REFS, None, MIRGENEDB_FILES, "Mmu")
         self.assertEqual(params["mirgenedb_species"], "Mmu")
 
     def test_mirgenedb_needs_all_three_files(self):
         with self.assertRaisesRegex(ValueError, "missing: mirgenedb_gff"):
-            preprocess.mirna_params("mirgenedb", "hsa", REFS, {**MIRGENEDB_FILES, "mirgenedb_gff": None}, "")
+            preprocess.mirna_params("mirgenedb", "hsa", REFS, None, {**MIRGENEDB_FILES, "mirgenedb_gff": None}, "")
 
 
 class KitParams(unittest.TestCase):

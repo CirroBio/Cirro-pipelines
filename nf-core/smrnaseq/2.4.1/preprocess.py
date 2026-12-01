@@ -24,10 +24,10 @@ GENOME_SPECIES = {
 
 # miRBase files, relative to the smrnaseq_references_base mapped in process-input.json.
 # smrnaseq's own defaults for mature, hairpin and (for hsa) the GFF are tiny nf-core test
-# files, so every run must set all three.
-MIRBASE = "mirbase-22.1"
+# files, so every run must set all three. mirbase.org serves its species GFF3s wrapped in
+# HTML, which mirtop cannot read, so only the cleaned, staged GFFs are used.
+MIRBASE = "mirbase-23.1"
 MIRBASE_GFF_SPECIES = set(GENOME_SPECIES.values())
-MIRBASE_GFF_URL = "https://mirbase.org/download/CURRENT/genomes/{species}.gff3"
 
 # Adapter and clipping settings of smrnaseq's conf/protocol_*.config profiles
 KITS = {
@@ -82,13 +82,17 @@ def reference_params(genome: str, fasta: str, species: str, bowtie_index: str) -
     }
 
 
-def mirna_params(database: str, species: str, references_base: str,
+def mirna_params(database: str, species: str, references_base: str, user_gff: str,
                  mirgenedb_files: dict, mirgenedb_species: str) -> dict:
     """miRNA database params; None means remove the param."""
 
     mirbase = join_uri(references_base, MIRBASE)
-    gff = (f"{mirbase}/{species}.gff3" if species in MIRBASE_GFF_SPECIES
-           else MIRBASE_GFF_URL.format(species=species))
+    if user_gff:
+        gff = user_gff
+    elif species in MIRBASE_GFF_SPECIES:
+        gff = f"{mirbase}/{species}.gff3"
+    else:
+        raise ValueError(f"No shared miRBase GFF3 for species {species!r}: add the species' miRBase GFF3 to the genome")
     params = {
         "mature": f"{mirbase}/mature.fa",
         "hairpin": f"{mirbase}/hairpin.fa",
@@ -170,6 +174,7 @@ if __name__ == "__main__":
         ds.params.get("mirna_database"),
         reference["mirtrace_species"],
         ds.params["smrnaseq_references_base"],
+        ds.params.get("mirna_gtf"),
         {name: ds.params.get(name) for name in ["mirgenedb_mature", "mirgenedb_hairpin", "mirgenedb_gff"]},
         ds.params.get("mirgenedb_species"),
     ))

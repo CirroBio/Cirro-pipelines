@@ -57,6 +57,13 @@
                     "description": "Optional; built from the FASTA when left empty (an hour or more for a mammalian genome)",
                     "type": "string",
                     "format": "directory-path"
+                  },
+                  "mirna_gtf": {
+                    "title": "miRBase GFF3 for that Species",
+                    "description": "Needed only for species other than hsa, mmu, rno, dre, dme, cel and ath; download it from miRBase",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.gff3?$"
                   }
                 }
               }

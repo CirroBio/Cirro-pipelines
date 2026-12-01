@@ -7,6 +7,7 @@
   "fasta": "$.dataset.params.reference.fasta",
   "mirtrace_species": "$.dataset.params.reference.mirtrace_species",
   "bowtie_index": "$.dataset.params.reference.bowtie_index",
+  "mirna_gtf": "$.dataset.params.reference.mirna_gtf",
   "mirna_database": "$.dataset.params.mirna.mirna_database",
   "mirgenedb_mature": "$.dataset.params.mirna.mirgenedb_mature",
   "mirgenedb_hairpin": "$.dataset.params.mirna.mirgenedb_hairpin",
