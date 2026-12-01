@@ -8,6 +8,7 @@
     "process-nf-core-bacass-short-read-2-1-0",
     "process-nf-core-bacass-hybrid-2-1-0",
     "process-hutch-filter-paired-dnaseq-1-0",
+    "process-nf-core-hlatyping-2-2-0",
     "process-nf-core-methylseq-4-2",
     "process-hutch-fastqc-1_0",
     "process-nf-core-fastquorum-1",
