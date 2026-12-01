@@ -34,12 +34,13 @@
   "desc": "Pipeline to fetch metadata and raw FASTQ files from public databases",
   "executor": "NEXTFLOW",
   "category": "Data Download",
-  "documentationUrl": "https://github.com/nf-core/fetchngs/releases/tag/1.10.0",
+  "documentationUrl": "https://github.com/nf-core/fetchngs/releases/tag/1.13.0",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",
     "uri": "nf-core/fetchngs",
-    "version": "1.12.0"
+    "version": "1.13.0",
+    "executorVersion": "25.10.4"
   },
   "usesSampleSheet": false,
   "computeDefaults": [
