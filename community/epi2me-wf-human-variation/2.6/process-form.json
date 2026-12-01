@@ -12,13 +12,13 @@
             "type": "boolean",
             "title": "Structural variants (SV)",
             "description": "Call structural variants with Sniffles2.",
-            "default": false
+            "default": true
           },
           "snp": {
             "type": "boolean",
             "title": "Small variants (SNP)",
             "description": "Call small variants with Clair3.",
-            "default": false
+            "default": true
           },
           "cnv": {
             "type": "boolean",
