@@ -21,7 +21,8 @@
     "process-hutch-scrub-human-1-0",
     "hutch-gig-map-align-pangenome-1-0",
     "hutch-sourmash-tax",
-    "process-nf-core-mag-3_0"
+    "process-nf-core-mag-3_0",
+    "process-nf-core-taxprofiler-2-0-1"
   ],
   "dataType": "Paired DNAseq (FASTQ)",
   "name": "Filter DNA Sequences",

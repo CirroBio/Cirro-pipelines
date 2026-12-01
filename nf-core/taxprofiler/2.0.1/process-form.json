@@ -1,0 +1,289 @@
+{
+  "form": {
+    "type": "object",
+    "required": ["input"],
+    "properties": {
+      "input": {
+        "title": "Samples",
+        "description": "One row per sequencing run. Runs that share a sample name are merged into one profile.",
+        "type": "string",
+        "schema": "pipeline_samplesheet"
+      },
+      "shared_databases": {
+        "title": "Shared Databases",
+        "description": "Databases hosted by Cirro. Every profiler with a database (here or in Your Databases) is run.",
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": ["kraken2_standard_8", "metaphlan_vjun23", "sylph_gtdb_r220"],
+          "enumNames": [
+            "Kraken2 + Bracken: Standard-8 (archaea, bacteria, viral, plasmid, human, UniVec_Core; 8 GB)",
+            "MetaPhlAn 4: vJun23 CHOCOPhlAnSGB",
+            "sylph: GTDB r220"
+          ]
+        },
+        "default": ["kraken2_standard_8"]
+      },
+      "databases": {
+        "title": "Your Databases",
+        "description": "Databases from your own project, for any supported profiler. Optional when a shared database is selected.",
+        "type": "string",
+        "schema": "profiler_databases"
+      },
+      "sylph_taxonomy": {
+        "title": "sylph Taxonomy File",
+        "description": "Only for your own sylph database: the sylph-tax taxonomy that matches it. The shared GTDB database brings its own.",
+        "type": "string",
+        "format": "file-path",
+        "pattern": "\\.tsv(\\.gz)?$"
+      },
+      "preprocessing": {
+        "title": "Read Preprocessing",
+        "type": "object",
+        "properties": {
+          "perform_shortread_qc": {
+            "title": "Trim and filter short reads",
+            "type": "boolean",
+            "default": true
+          },
+          "shortread_qc_tool": {
+            "title": "Short-read trimming tool",
+            "type": "string",
+            "enum": ["fastp", "adapterremoval"],
+            "default": "fastp"
+          },
+          "shortread_qc_mergepairs": {
+            "title": "Merge overlapping read pairs",
+            "type": "boolean",
+            "default": false
+          },
+          "perform_shortread_complexityfilter": {
+            "title": "Remove low-complexity short reads",
+            "type": "boolean",
+            "default": false
+          },
+          "perform_longread_qc": {
+            "title": "Trim adapters and filter long reads",
+            "type": "boolean",
+            "default": true
+          },
+          "perform_shortread_redundancyestimation": {
+            "title": "Estimate sequencing coverage of the metagenome (Nonpareil)",
+            "type": "boolean",
+            "default": false
+          },
+          "perform_runmerging": {
+            "title": "Merge runs of the same sample",
+            "description": "Gives one profile per sample instead of one per run",
+            "type": "boolean",
+            "default": true
+          },
+          "save_analysis_ready_fastqs": {
+            "title": "Save the preprocessed reads",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "host_removal": {
+        "title": "Host Read Removal",
+        "type": "object",
+        "properties": {
+          "host": {
+            "title": "Remove reads from",
+            "type": "string",
+            "enum": ["none", "human", "custom"],
+            "enumNames": ["Nothing", "Human (GRCh38)", "A genome I provide"],
+            "default": "none"
+          }
+        },
+        "dependencies": {
+          "host": {
+            "oneOf": [
+              {"properties": {"host": {"const": "none"}}},
+              {"properties": {"host": {"const": "human"}}},
+              {
+                "required": ["hostremoval_reference"],
+                "properties": {
+                  "host": {"const": "custom"},
+                  "hostremoval_reference": {
+                    "title": "Host Genome FASTA",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.(fa|fasta|fna)(\\.gz)?$"
+                  },
+                  "shortread_hostremoval_index": {
+                    "title": "Bowtie2 Index of that Genome",
+                    "description": "Optional; built from the FASTA when left empty",
+                    "type": "string",
+                    "format": "directory-path",
+                    "process": ["process-cirro-genome-index-bowtie2-1-0", "genome_bowtie2_index"]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "profiling": {
+        "title": "Profiler Options",
+        "type": "object",
+        "properties": {
+          "kaiju_taxon_rank": {
+            "title": "Kaiju: rank to summarize at",
+            "type": "string",
+            "enum": ["phylum", "class", "order", "family", "genus", "species"],
+            "default": "species"
+          },
+          "ganon_report_type": {
+            "title": "ganon: report type",
+            "type": "string",
+            "enum": ["abundance", "reads", "matches", "dist", "corr"],
+            "default": "reads"
+          },
+          "sylph_data_type": {
+            "title": "sylph: abundance to report",
+            "type": "string",
+            "enum": ["relative_abundance", "sequence_abundance", "ANI"],
+            "enumNames": ["Taxonomic abundance", "Sequence abundance", "ANI"],
+            "default": "relative_abundance"
+          }
+        }
+      },
+      "output_tables": {
+        "title": "Combined Tables",
+        "description": "Each profiler's results are combined across samples into one table per database",
+        "type": "object",
+        "properties": {
+          "taxpasta_add_name": {
+            "title": "Add taxon names",
+            "type": "boolean",
+            "default": true
+          },
+          "taxpasta_add_rank": {
+            "title": "Add taxon ranks",
+            "type": "boolean",
+            "default": true
+          },
+          "taxpasta_add_lineage": {
+            "title": "Add the full lineage of each taxon",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    }
+  },
+  "ui": {
+    "shared_databases": {
+      "ui:widget": "checkboxes"
+    }
+  },
+  "structuredInputs": {
+    "pipeline_samplesheet": {
+      "fileFormat": "CSV",
+      "defaultSourceFile": "samplesheet.csv",
+      "schema": {
+        "title": "Samples",
+        "description": "One row per sequencing run: a pair of FASTQs, one FASTQ (single-end or long reads), or one FASTA of pre-merged reads.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "sample": {
+              "type": "string",
+              "title": "Sample",
+              "pattern": "^\\S+$",
+              "errorMessage": "Sample name must be provided and cannot contain spaces"
+            },
+            "run_accession": {
+              "type": "string",
+              "title": "Run",
+              "description": "Distinguishes runs of the same sample. Leave blank to number them.",
+              "pattern": "^\\S*$",
+              "errorMessage": "Run names cannot contain spaces"
+            },
+            "instrument_platform": {
+              "type": "string",
+              "title": "Platform",
+              "description": "Leave blank for Illumina",
+              "enum": ["ILLUMINA", "OXFORD_NANOPORE", "PACBIO_SMRT", "BGISEQ", "DNBSEQ", "ION_TORRENT", "ABI_SOLID", "COMPLETE_GENOMICS", "HELICOS", "LS454", "CAPILLARY"]
+            },
+            "fastq_1": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R1)",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fq.gz or .fastq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "fastq_2": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R2)",
+              "description": "Leave blank for single-end or long reads",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fq.gz or .fastq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "fasta": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTA",
+              "description": "Only for reads already merged into a FASTA; leave the FASTQ columns blank",
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.(fasta|fas|fna|fa)\\.gz$",
+              "errorMessage": "Must be a gzipped FASTA (.fa.gz, .fna.gz, .fas.gz or .fasta.gz) with no spaces in its name"
+            }
+          },
+          "required": ["sample"]
+        }
+      }
+    },
+    "profiler_databases": {
+      "fileFormat": "CSV",
+      "schema": {
+        "title": "Your Databases",
+        "description": "One row per database. The same database can appear twice with different settings, under different names.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "title": "Profiler",
+              "description": "bracken runs Kraken2 and then Bracken on a Kraken2 database built with Bracken files",
+              "enum": ["kraken2", "bracken", "metaphlan", "sylph", "centrifuge", "kaiju", "diamond", "ganon", "kmcp", "krakenuniq", "malt", "motus", "metacache"],
+              "enumNames": ["Kraken2", "Kraken2 + Bracken", "MetaPhlAn", "sylph", "Centrifuge", "Kaiju", "DIAMOND", "ganon", "KMCP", "KrakenUniq", "MALT", "mOTUs", "MetaCache"]
+            },
+            "db_name": {
+              "type": "string",
+              "title": "Name",
+              "description": "Unique per profiler; used in output file names",
+              "pattern": "^[A-Za-z0-9_.-]+$",
+              "errorMessage": "Use only letters, digits, '_', '.' and '-'"
+            },
+            "db_params": {
+              "type": "string",
+              "title": "Profiler Arguments",
+              "description": "Optional. For Bracken, KMCP and sylph, put the second step's arguments after a ';'"
+            },
+            "db_type": {
+              "type": "string",
+              "title": "Reads",
+              "description": "Leave blank to use it for short and long reads",
+              "enum": ["short", "long", "short;long"],
+              "enumNames": ["Short reads", "Long reads", "Both"]
+            },
+            "db_path": {
+              "type": "string",
+              "format": "path",
+              "title": "Database",
+              "description": "The database folder, its .tar.gz, or its single file (.dmnd, .syldb)"
+            }
+          },
+          "required": ["tool", "db_name", "db_path"]
+        }
+      }
+    }
+  }
+}
