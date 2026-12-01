@@ -2,7 +2,9 @@
   "id": "ingest_aligned_bam",
   "childProcessIds": [
     "process-nf-core-sarek-call-variants-3-2",
-    "process-nf-core-sarek-call-variants-3-3"
+    "process-nf-core-sarek-call-variants-3-3",
+    "process-nf-core-oncoanalyser-wgts-3-0-0",
+    "process-nf-core-oncoanalyser-targeted-3-0-0"
   ],
   "name": "Aligned BAM",
   "desc": "Aligned genomic sequences in BAM format",

@@ -2,7 +2,9 @@
   "id": "process-nf-core-sarek-align-3-2",
   "childProcessIds": [
     "process-nf-core-sarek-call-variants-3-2",
-    "process-nf-core-sarek-call-variants-3-3"
+    "process-nf-core-sarek-call-variants-3-3",
+    "process-nf-core-oncoanalyser-wgts-3-0-0",
+    "process-nf-core-oncoanalyser-targeted-3-0-0"
   ],
   "dataType": "Aligned Reads (BAM/CRAM)",
   "name": "Align Reads (nf-core/sarek)",
