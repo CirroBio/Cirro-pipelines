@@ -140,6 +140,14 @@ def profiler_params(databases: pd.DataFrame) -> dict:
     return params
 
 
+def taxonomy_params(annotate: bool, shared_base: str) -> dict:
+    """Give taxpasta the NCBI taxonomy only when the tables get names, ranks or lineages.
+
+    taxpasta loads the whole taxdump (names.dmp alone is over 300 MB) whenever it is set.
+    """
+    return {"taxpasta_taxonomy_dir": join_uri(shared_base, SHARED_TAXDUMP) if annotate else None}
+
+
 def host_params(host: str, references_base: str, reference: str, index: str) -> dict:
     """Host removal params for the form's choice; None means remove the param."""
 
@@ -190,7 +198,10 @@ if __name__ == "__main__":
 
     if "sylph_gtdb_r220" in shared and not ds.params.get("sylph_taxonomy"):
         ds.add_param("sylph_taxonomy", join_uri(shared_base, SHARED_SYLPH_TAXONOMY), overwrite=True)
-    ds.add_param("taxpasta_taxonomy_dir", join_uri(shared_base, SHARED_TAXDUMP), overwrite=True)
+    set_params(ds, taxonomy_params(
+        any(ds.params.get(f"taxpasta_add_{part}") for part in ["name", "rank", "lineage"]),
+        shared_base,
+    ))
 
     set_params(ds, host_params(
         ds.params.get("host"),

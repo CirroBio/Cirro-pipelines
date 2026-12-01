@@ -140,6 +140,14 @@ class ProfilerParams(unittest.TestCase):
         self.assertEqual(params, {"run_bracken": True, "bracken_save_intermediatekraken2": True})
 
 
+class TaxonomyParams(unittest.TestCase):
+
+    def test_taxdump_only_when_tables_are_annotated(self):
+        self.assertEqual(preprocess.taxonomy_params(True, SHARED_BASE),
+                         {"taxpasta_taxonomy_dir": "s3://refs/taxprofiler/2026-12/taxdump/"})
+        self.assertEqual(preprocess.taxonomy_params(False, SHARED_BASE), {"taxpasta_taxonomy_dir": None})
+
+
 class HostParams(unittest.TestCase):
 
     def test_none_removes_host_params(self):
