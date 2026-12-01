@@ -17,7 +17,8 @@
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",
     "uri": "nf-core/demultiplex",
-    "version": "1.6.1"
+    "version": "1.8.0",
+    "executorVersion": "25.10.4"
   },
   "usesSampleSheet": false,
   "allowMultipleSources": true,
