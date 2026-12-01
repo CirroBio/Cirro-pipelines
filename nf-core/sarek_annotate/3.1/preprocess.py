@@ -124,7 +124,7 @@ def set_annotation_params(ds: PreprocessDataset):
             ds.logger.info(f"SpliceAI: enabled for {genome}")
 
 
-_DEFAULT_WORKFLOW_VERSION = "3.8.1"
+_DEFAULT_WORKFLOW_VERSION = "3.12.0"
 
 # Params set by Cirro infrastructure that must not be overridden by user-supplied extra JSON.
 _PROTECTED_PARAMS = frozenset({
