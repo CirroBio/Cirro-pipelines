@@ -17,8 +17,10 @@ SCREENING_PARAMS = ["run_arg_screening", "run_amp_screening", "run_bgc_screening
 # Each is the form the pipeline's own download step produces, so it is used as-is.
 SHARED_DATABASES = {
     "arg_amrfinderplus_db": "amrfinderplus/amrfinderdb.tar.gz",
-    # The folder name tells the pipeline the CARD annotation step has already run
-    "arg_rgi_db": "card/card_database_processed",
+    # Raw CARD data. funcscan 4.0.0 means to skip its annotation step for a folder named
+    # card_database_processed, but its check never matches a path, so the step always runs
+    # (about a minute) and fails if the input folder already has that name.
+    "arg_rgi_db": "card/card_db",
     "arg_deeparg_db": "deeparg/db",
     "bgc_antismash_db": "antismash/antismash_db",
     "bgc_deepbgc_db": "deepbgc/deepbgc_db",
