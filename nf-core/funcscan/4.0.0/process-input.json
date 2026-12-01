@@ -1,0 +1,18 @@
+{
+  "outdir": "$.dataset.dataPath",
+  "input": "$.structuredInputs.pipeline_samplesheet.path",
+  "funcscan_databases_base": "$.referencesBucketUri|/funcscan/2026-12/",
+  "run_arg_screening": "$.dataset.params.screening.run_arg_screening",
+  "run_amp_screening": "$.dataset.params.screening.run_amp_screening",
+  "run_bgc_screening": "$.dataset.params.screening.run_bgc_screening",
+  "run_cazyme_screening": "$.dataset.params.screening.run_cazyme_screening",
+  "run_taxa_classification": "$.dataset.params.screening.run_taxa_classification",
+  "annotation_tool": "$.dataset.params.annotation.annotation_tool",
+  "annotation_bakta_db": "$.dataset.params.annotation.annotation_bakta_db",
+  "arg_skip_deeparg": "$.dataset.params.options.arg_skip_deeparg",
+  "bgc_antismash_taxon": "$.dataset.params.options.bgc_antismash_taxon",
+  "bgc_mincontiglength": "$.dataset.params.options.bgc_mincontiglength",
+  "bgc_skip_deepbgc": "$.dataset.params.options.bgc_skip_deepbgc",
+  "amp_hmmsearch_models": "$.dataset.params.options.amp_hmmsearch_models",
+  "amp_ampcombi_db_id": "DRAMP"
+}

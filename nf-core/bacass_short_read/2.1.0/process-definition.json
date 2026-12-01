@@ -1,6 +1,6 @@
 {
   "id": "process-nf-core-bacass-short-read-2-1-0",
-  "childProcessIds": [],
+  "childProcessIds": ["process-nf-core-funcscan-4-0-0"],
   "dataType": "Assembled Genomes (nf-core/bacass)",
   "name": "De Novo Assembly - Short Reads (nf-core/bacass)",
   "desc": "Simple bacterial genome assembly and annotation (v2.4.0)",
