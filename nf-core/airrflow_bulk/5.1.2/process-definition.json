@@ -2,7 +2,7 @@
   "id": "process-nf-core-airrflow-bulk-5-1-2",
   "childProcessIds": ["process-nf-core-airrflow-assembled-5-1-2"],
   "dataType": "Immune Repertoire (nf-core/airrflow)",
-  "name": "Immune Repertoire, Bulk AIRR-seq (nf-core/airrflow)",
+  "name": "Bulk Immune Repertoire (nf-core/airrflow)",
   "desc": "Assemble, annotate and clone B-cell and T-cell receptor sequences from bulk targeted AIRR-seq reads with the Immcantation framework",
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "nf-core",
