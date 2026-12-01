@@ -95,7 +95,7 @@ class DatabaseParams(unittest.TestCase):
     def test_shared_paths_sit_under_the_base(self):
         params = preprocess.database_params(BASE, "pyrodigal", None)
         self.assertEqual(params["arg_rgi_db"], "s3://refs/funcscan/2026-12/card/card_database_processed")
-        self.assertEqual(params["amp_ampcombi_db"], "s3://refs/funcscan/2026-12/ampcombi/amp_DRAMP_database")
+        self.assertEqual(params["amp_ampcombi_db"], "s3://refs/funcscan/2026-12/ampcombi/amp_APD_database")
         self.assertEqual(set(params) - {"annotation_bakta_db"}, set(preprocess.SHARED_DATABASES))
 
     def test_bakta_db_only_for_bakta(self):

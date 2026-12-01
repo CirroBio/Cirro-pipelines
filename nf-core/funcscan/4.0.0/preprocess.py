@@ -23,7 +23,7 @@ SHARED_DATABASES = {
     "bgc_antismash_db": "antismash/antismash_db",
     "bgc_deepbgc_db": "deepbgc/deepbgc_db",
     "cazyme_dbcan_db": "dbcan/dbcan_db",
-    "amp_ampcombi_db": "ampcombi/amp_DRAMP_database",
+    "amp_ampcombi_db": "ampcombi/amp_APD_database",
     "taxa_classification_mmseqs_db": "mmseqs/mmseqs_database",
 }
 SHARED_BAKTA_DB = "bakta/db-light"

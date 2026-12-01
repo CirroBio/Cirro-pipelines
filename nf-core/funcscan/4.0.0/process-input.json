@@ -14,5 +14,5 @@
   "bgc_mincontiglength": "$.dataset.params.options.bgc_mincontiglength",
   "bgc_skip_deepbgc": "$.dataset.params.options.bgc_skip_deepbgc",
   "amp_hmmsearch_models": "$.dataset.params.options.amp_hmmsearch_models",
-  "amp_ampcombi_db_id": "DRAMP"
+  "amp_ampcombi_db_id": "APD"
 }

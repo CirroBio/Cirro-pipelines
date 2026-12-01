@@ -20,7 +20,7 @@
             "default": true
           },
           "run_amp_screening": {
-            "title": "Antimicrobial peptides (Macrel, AMPlify, ampir; classified against DRAMP)",
+            "title": "Antimicrobial peptides (Macrel, AMPlify, ampir; classified against APD)",
             "type": "boolean",
             "default": true
           },
