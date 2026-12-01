@@ -1,0 +1,241 @@
+{
+  "ui": {},
+  "form": {
+    "type": "object",
+    "required": [
+      "input_options"
+    ],
+    "properties": {
+      "input_options": {
+        "type": "object",
+        "title": "Input Options",
+        "required": [
+          "fastq"
+        ],
+        "properties": {
+          "fastq": {
+            "type": "string",
+            "title": "Reads",
+            "format": "directory-path",
+            "process": [
+              "nanopore_fastq",
+              "custom_dataset"
+            ],
+            "description": "Folder of nanopore FASTQ files, such as a whole FASTQ dataset. A folder of barcode sub-folders (barcode01, barcode02, ...) is analyzed as multiplexed, one sample per barcode."
+          },
+          "primers": {
+            "type": "string",
+            "title": "Primers",
+            "format": "file-path",
+            "pattern": "\\.tsv$",
+            "description": "TSV of primer pairs used to locate the insert in the assembly. If omitted, inserts are not searched for."
+          },
+          "approx_size": {
+            "type": "integer",
+            "title": "Approximate plasmid size (bp)",
+            "default": 7000,
+            "description": "Approximate size of the plasmid in base pairs. A sample sheet column `approx_size` overrides it per sample."
+          },
+          "assm_coverage": {
+            "type": "integer",
+            "title": "Assembly coverage",
+            "default": 60,
+            "description": "Fold coverage the reads are subsampled to for each assembly."
+          },
+          "analyse_unclassified": {
+            "type": "boolean",
+            "title": "Analyse unclassified reads",
+            "default": false,
+            "description": "Also analyze the 'unclassified' sub-folder of multiplexed input."
+          }
+        }
+      },
+      "reference_genome_options": {
+        "type": "object",
+        "title": "Reference Options",
+        "properties": {
+          "insert_reference": {
+            "type": "string",
+            "title": "Insert reference",
+            "format": "file-path",
+            "pattern": "\\.(fa|fasta|fna)(\\.gz)?$",
+            "description": "Optional FASTA of the expected insert, compared with the consensus insert in the report."
+          },
+          "full_reference": {
+            "type": "string",
+            "title": "Full plasmid reference",
+            "format": "file-path",
+            "pattern": "\\.(fa|fasta|fna)(\\.gz)?$",
+            "description": "Optional FASTA of the full plasmid, compared with the assembled construct."
+          },
+          "host_reference": {
+            "type": "string",
+            "title": "Host reference",
+            "format": "file-path",
+            "pattern": "\\.(fa|fasta|fna)(\\.gz)?$",
+            "description": "Optional host genome FASTA. Reads that map to it are discarded before assembly."
+          },
+          "regions_bedfile": {
+            "type": "string",
+            "title": "Host regions to mask",
+            "format": "file-path",
+            "pattern": "\\.bed$",
+            "description": "Optional BED of host reference regions to mask during filtering. Used only with a host reference."
+          }
+        }
+      },
+      "sample_options": {
+        "type": "object",
+        "title": "Sample Options",
+        "properties": {
+          "sample_sheet": {
+            "type": "string",
+            "title": "Sample sheet",
+            "format": "file-path",
+            "pattern": "\\.csv$",
+            "description": "CSV mapping barcodes to sample aliases (columns `barcode`, `alias`, and optionally `type` and `approx_size`), for multiplexed input."
+          },
+          "sample": {
+            "type": "string",
+            "title": "Sample name",
+            "description": "Sample name for non-multiplexed input (a flat folder of FASTQ files)."
+          }
+        }
+      },
+      "output_options": {
+        "type": "object",
+        "title": "Output Options",
+        "properties": {
+          "prefix": {
+            "type": "string",
+            "title": "Output file prefix",
+            "description": "Prefix attached to every output file name."
+          }
+        }
+      },
+      "advanced_options": {
+        "type": "object",
+        "title": "Advanced Options",
+        "properties": {
+          "override_basecaller_cfg": {
+            "type": "string",
+            "title": "Override basecaller model",
+            "enum": [
+              "dna_r10.4.1_e8.2_400bps_sup@v5.2.0",
+              "dna_r10.4.1_e8.2_400bps_hac@v5.2.0",
+              "dna_r10.4.1_e8.2_400bps_sup@v5.0.0",
+              "dna_r10.4.1_e8.2_400bps_hac@v5.0.0",
+              "dna_r10.4.1_e8.2_400bps_sup@v4.3.0",
+              "dna_r10.4.1_e8.2_400bps_hac@v4.3.0",
+              "dna_r10.4.1_e8.2_400bps_sup@v4.2.0",
+              "dna_r10.4.1_e8.2_400bps_hac@v4.2.0",
+              "dna_r10.4.1_e8.2_260bps_hac@v4.1.0",
+              "dna_r10.4.1_e8.2_260bps_sup@v4.1.0",
+              "dna_r10.4.1_e8.2_400bps_hac@v4.1.0",
+              "dna_r10.4.1_e8.2_400bps_sup@v4.1.0",
+              "dna_r10.4.1_e8.2_260bps_hac@v4.0.0",
+              "dna_r10.4.1_e8.2_260bps_sup@v4.0.0",
+              "dna_r10.4.1_e8.2_400bps_hac@v4.0.0",
+              "dna_r10.4.1_e8.2_400bps_sup@v4.0.0",
+              "dna_r10.4.1_e8.2_400bps_hac@v3.5.2",
+              "dna_r10.4.1_e8.2_400bps_sup@v3.5.2",
+              "dna_r9.4.1_e8_fast@v3.4",
+              "dna_r9.4.1_e8_hac@v3.3",
+              "dna_r9.4.1_e8_sup@v3.3",
+              "dna_r10.4.1_e8.2_400bps_hac_prom",
+              "dna_r9.4.1_450bps_hac_prom",
+              "dna_r10.3_450bps_hac",
+              "dna_r10.3_450bps_hac_prom",
+              "dna_r10.4.1_e8.2_260bps_hac",
+              "dna_r10.4.1_e8.2_260bps_hac_prom",
+              "dna_r10.4.1_e8.2_400bps_hac",
+              "dna_r9.4.1_450bps_hac",
+              "dna_r9.4.1_e8.1_hac",
+              "dna_r9.4.1_e8.1_hac_prom"
+            ],
+            "description": "Basecaller model used to select the Medaka polishing model. Normally detected from the reads; set it only when detection fails."
+          },
+          "medaka_model_path": {
+            "type": "string",
+            "title": "Custom Medaka model",
+            "format": "file-path",
+            "pattern": "\\.(tar\\.gz|hdf)$",
+            "description": "Optional Medaka model file, used instead of automatic model selection."
+          },
+          "assembly_tool": {
+            "type": "string",
+            "title": "Assembler",
+            "enum": [
+              "flye",
+              "canu"
+            ],
+            "enumNames": [
+              "Flye",
+              "Canu"
+            ],
+            "default": "flye"
+          },
+          "flye_quality": {
+            "type": "string",
+            "title": "Flye read quality",
+            "enum": [
+              "nano-hq",
+              "nano-corr",
+              "nano-raw"
+            ],
+            "default": "nano-hq",
+            "description": "nano-hq for SUP or Q20 reads (<5% error), nano-corr for corrected reads, nano-raw for older, noisier reads."
+          },
+          "canu_fast": {
+            "type": "boolean",
+            "title": "Canu fast mode",
+            "default": false,
+            "description": "Faster Canu assembly, which may be less contiguous. Used only with Canu."
+          },
+          "large_construct": {
+            "type": "boolean",
+            "title": "Large construct",
+            "default": false,
+            "description": "Assemble large constructs such as BACs (50,000-300,000 bp). Skips size filtering and the insert alignment."
+          },
+          "non_uniform_coverage": {
+            "type": "boolean",
+            "title": "Non-uniform coverage",
+            "default": false,
+            "description": "Run Flye in metagenome mode, for reads with highly non-uniform coverage."
+          },
+          "trim_length": {
+            "type": "integer",
+            "title": "Trim length (bp)",
+            "default": 0,
+            "description": "Bases trimmed from both ends of each read. 0 disables trimming."
+          },
+          "min_quality": {
+            "type": "integer",
+            "title": "Minimum read quality",
+            "default": 9,
+            "description": "Minimum average read quality score used for assembly."
+          },
+          "cutsite_mismatch": {
+            "type": "integer",
+            "title": "Cutsite mismatches",
+            "default": 1,
+            "description": "Mismatches allowed when locating the cutsite in the reference. 0 allows exact matches only."
+          },
+          "expected_coverage": {
+            "type": "number",
+            "title": "Expected coverage (%)",
+            "default": 95,
+            "description": "Minimum alignment coverage between assembly and reference for a pass in the report."
+          },
+          "expected_identity": {
+            "type": "number",
+            "title": "Expected identity (%)",
+            "default": 99,
+            "description": "Minimum alignment identity between assembly and reference for a pass in the report."
+          }
+        }
+      }
+    }
+  }
+}
