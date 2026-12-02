@@ -17,7 +17,7 @@
     "type": "object",
     "properties": {
       "data": {
-        "title": "Feature Matrix",
+        "title": "Input Data",
         "type": "object",
         "description": "A feature matrix and the sample metadata that describes its samples. A combined multi-omics dataset's <modality>/raw.csv or <modality>/prepared.csv and its samples.csv can be used as they are.",
         "required": [
@@ -29,7 +29,7 @@
           "matrix": {
             "type": "string",
             "title": "Feature Matrix",
-            "description": "CSV or TSV table with a row per feature: the first column holds feature IDs, then a column per sample, named by its sample ID",
+            "description": "CSV or TSV table with a row per feature: the first column holds feature IDs, then a column per sample, named by its sample ID.",
             "format": "file-path",
             "pattern": "\\.(csv|tsv)$",
             "errorMessage": "Must be an uncompressed CSV or TSV table (.csv or .tsv)"
