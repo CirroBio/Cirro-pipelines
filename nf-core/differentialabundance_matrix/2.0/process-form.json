@@ -1,0 +1,105 @@
+{
+  "ui": {
+    "study_design": {
+      "covariates": {
+        "ui:placeholder": "batch,sex"
+      },
+      "numeric_covariates": {
+        "ui:placeholder": "age"
+      },
+      "random_effect": {
+        "ui:placeholder": "subject_id"
+      }
+    }
+  },
+  "form": {
+    "title": "Differential Abundance Analysis Parameters",
+    "type": "object",
+    "properties": {
+      "data": {
+        "title": "Feature Matrix",
+        "type": "object",
+        "description": "A feature matrix and the sample metadata that describes its samples. A combined multi-omics dataset's <modality>/raw.csv or <modality>/prepared.csv and its samples.csv can be used as they are.",
+        "required": [
+          "matrix",
+          "sample_metadata",
+          "values"
+        ],
+        "properties": {
+          "matrix": {
+            "type": "string",
+            "title": "Feature Matrix",
+            "description": "CSV or TSV table with a row per feature: the first column holds feature IDs, then a column per sample, named by its sample ID",
+            "format": "file-path",
+            "pattern": "\\.(csv|tsv)$",
+            "errorMessage": "Must be an uncompressed CSV or TSV table (.csv or .tsv)"
+          },
+          "sample_metadata": {
+            "type": "string",
+            "title": "Sample Metadata",
+            "description": "CSV or TSV table with a row per sample: the first column holds sample IDs as in the matrix, then a column per variable. Matrix samples missing from it are left out.",
+            "format": "file-path",
+            "pattern": "\\.(csv|tsv)$",
+            "errorMessage": "Must be an uncompressed CSV or TSV table (.csv or .tsv)"
+          },
+          "values": {
+            "type": "string",
+            "title": "Values",
+            "description": "Raw counts are tested with DESeq2. Log-scale values, such as log intensities or log-CPM, are tested with limma. With repeated measures, both are tested with dream.",
+            "enum": [
+              "counts",
+              "log_abundance"
+            ],
+            "enumNames": [
+              "Raw counts",
+              "Log-scale abundance"
+            ],
+            "default": "counts"
+          }
+        }
+      },
+      "study_design": {
+        "title": "Study Design",
+        "type": "object",
+        "description": "Variables are named by their column in the sample metadata. Samples missing a value for any of them are left out.",
+        "required": [
+          "variable",
+          "reference",
+          "target"
+        ],
+        "properties": {
+          "variable": {
+            "type": "string",
+            "title": "Variable Column",
+            "description": "Column holding the groups to compare"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference Value",
+            "description": "Group the target is compared to; features higher in the target have positive fold changes"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target Value",
+            "description": "Group compared to the reference"
+          },
+          "covariates": {
+            "type": "string",
+            "title": "Categorical Covariates (optional)",
+            "description": "Comma-separated columns to adjust for, each fitted as groups, such as batch or sex"
+          },
+          "numeric_covariates": {
+            "type": "string",
+            "title": "Numeric Covariates (optional)",
+            "description": "Comma-separated columns to adjust for, each fitted as a number, such as age"
+          },
+          "random_effect": {
+            "type": "string",
+            "title": "Repeated Measures (optional)",
+            "description": "Column naming the unit measured more than once, such as subject_id. Fits a mixed model with dream, with a random intercept for each unit."
+          }
+        }
+      }
+    }
+  }
+}
