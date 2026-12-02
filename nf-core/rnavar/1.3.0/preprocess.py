@@ -146,6 +146,19 @@ def annotation_params(genome_source: str, annotation_tools: list) -> dict:
     return {"tools": ",".join(annotation_tools)}
 
 
+def filter_thresholds(params: dict) -> dict:
+    """Pass the QD and FS thresholds as decimals.
+
+    rnavar writes them into GATK filter expressions ("QD < 2"); GATK's JEXL then compares a
+    decimal QD against a whole number and fails ("For input string: 24.25"). A float keeps
+    the decimal point through params.json ("QD < 2.0"), as in rnavar's own defaults.
+    """
+    return {
+        key: float(params[key]) if params.get(key) is not None else None
+        for key in ("gatk_vf_qd_filter", "gatk_vf_fs_filter")
+    }
+
+
 def set_params(ds: PreprocessDataset, params: dict):
     for key, value in params.items():
         if value is None:
@@ -187,6 +200,7 @@ if __name__ == "__main__":
     ))
     set_params(ds, annotation_params(genome_source, annotation_tools))
     ds.add_param("skip_variantfiltration", not ds.params.get("variant_filtration", True), overwrite=True)
+    set_params(ds, filter_thresholds(ds.params))
 
     for helper in ["genome_source", "annotation_file", "annotation_tools", "base_recalibration", "variant_filtration"]:
         ds.remove_param(helper, force=True)

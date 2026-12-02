@@ -5,6 +5,7 @@ preprocess.py imports the Cirro SDK only when it runs, so this is a plain
 """
 import importlib.util
 import io
+import json
 import unittest
 from pathlib import Path
 
@@ -169,6 +170,17 @@ class AnnotationParams(unittest.TestCase):
     def test_annotation_needs_a_human_genome(self):
         with self.assertRaisesRegex(ValueError, "need Human GRCh38 or GRCh37"):
             preprocess.annotation_params("star_dataset", ["vep"])
+
+
+class FilterThresholds(unittest.TestCase):
+
+    def test_whole_numbers_become_decimals(self):
+        thresholds = preprocess.filter_thresholds({"gatk_vf_qd_filter": 2, "gatk_vf_fs_filter": 30})
+        self.assertEqual(thresholds, {"gatk_vf_qd_filter": 2.0, "gatk_vf_fs_filter": 30.0})
+        self.assertEqual(json.dumps(thresholds), '{"gatk_vf_qd_filter": 2.0, "gatk_vf_fs_filter": 30.0}')
+
+    def test_missing_values_are_removed(self):
+        self.assertEqual(preprocess.filter_thresholds({}), {"gatk_vf_qd_filter": None, "gatk_vf_fs_filter": None})
 
 
 if __name__ == "__main__":
