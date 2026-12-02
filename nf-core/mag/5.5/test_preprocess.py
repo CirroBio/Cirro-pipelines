@@ -175,5 +175,14 @@ class DatabaseParams(unittest.TestCase):
         self.assertEqual(params["gtdb_db"], "s3://refs/mag/5.5/gtdbtk/gtdbtk_r232_data.tar.gz")
 
 
+class HostParams(unittest.TestCase):
+
+    def test_none_keeps_every_read(self):
+        self.assertEqual(preprocess.host_params("none"), {"host_genome": None})
+
+    def test_a_genome_is_passed_on(self):
+        self.assertEqual(preprocess.host_params("GRCh38"), {"host_genome": "GRCh38"})
+
+
 if __name__ == "__main__":
     unittest.main()

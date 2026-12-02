@@ -145,6 +145,12 @@ def database_params(params: dict, mag_references_base: str, references_base: str
     }
 
 
+def host_params(host_genome) -> dict:
+    """The pipeline removes host reads whenever host_genome is set, so "none" removes the param."""
+
+    return {"host_genome": None if host_genome in (None, "", "none") else host_genome}
+
+
 def set_params(ds: PreprocessDataset, params: dict):
     for key, value in params.items():
         if value is None:
@@ -160,6 +166,7 @@ if __name__ == "__main__":
     ds = PreprocessDataset.from_running()
 
     set_params(ds, database_params(ds.params, ds.params["mag_references_base"], ds.references_base))
+    set_params(ds, host_params(ds.params.get("host_genome")))
     for helper in HELPER_PARAMS:
         ds.remove_param(helper, force=True)
 

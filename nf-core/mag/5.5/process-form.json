@@ -84,6 +84,7 @@
                         "help_text": "Host read removal is done with Bowtie2. Both the iGenomes FASTA file as well as corresponding, already pre-built Bowtie 2 index files will be used.",
                         "description": "Name of iGenomes reference for host contamination removal.",
                         "enum": [
+                            "none",
                             "TAIR10",
                             "EB2",
                             "UMD3.1",
@@ -124,6 +125,7 @@
                             "AGPv3"
                         ],
                         "enumNames": [
+                            "None (keep all reads)",
                             "Arabidopsis thaliana (TAIR10)",
                             "Bacillus subtilis 168 (EB2)",
                             "Bos taurus (UMD3.1)",
