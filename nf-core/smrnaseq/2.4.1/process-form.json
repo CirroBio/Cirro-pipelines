@@ -79,7 +79,7 @@
             "title": "Database",
             "type": "string",
             "enum": ["mirbase", "mirgenedb"],
-            "enumNames": ["miRBase 22.1 (hosted by Cirro)", "MirGeneDB (files from your project)"],
+            "enumNames": ["miRBase 23.1 (hosted by Cirro)", "MirGeneDB (files from your project)"],
             "default": "mirbase"
           }
         },
@@ -259,11 +259,6 @@
         "properties": {
           "skip_mirdeep": {
             "title": "Skip novel miRNA discovery (miRDeep2)",
-            "type": "boolean",
-            "default": false
-          },
-          "save_reference": {
-            "title": "Save the Bowtie 1 index built for this run",
             "type": "boolean",
             "default": false
           }

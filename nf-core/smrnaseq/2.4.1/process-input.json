@@ -30,6 +30,5 @@
   "ncrna": "$.dataset.params.contamination.ncrna",
   "pirna": "$.dataset.params.contamination.pirna",
   "other_contamination": "$.dataset.params.contamination.other_contamination",
-  "skip_mirdeep": "$.dataset.params.options.skip_mirdeep",
-  "save_reference": "$.dataset.params.options.save_reference"
+  "skip_mirdeep": "$.dataset.params.options.skip_mirdeep"
 }
