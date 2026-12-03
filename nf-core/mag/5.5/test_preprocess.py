@@ -121,10 +121,8 @@ class DatabaseParams(unittest.TestCase):
         "run_checkm2": False,
         "busco_db": "busco/bacteria_odb10.2024-01-08.tar.gz",
         "checkm_db": "s3://refs/checkm/checkm_data_2015_01_16/",
-        "cat_db": "s3://refs/CAT/CAT_prepare_20210107.tar.gz",
         "metaeuk_db": "mmseqs/2024-05-10/UniRef90/",
         "run_gtdb": False,
-        "run_cat": False,
     }
 
     def params(self, **changes):
@@ -141,18 +139,16 @@ class DatabaseParams(unittest.TestCase):
             "checkm2_db": None,
             "skip_gtdbtk": True,
             "gtdb_db": None,
-            "cat_db": None,
             "genomad_db": None,
             "metaeuk_db": "s3://refs/mmseqs/2024-05-10/UniRef90/",
         })
 
     def test_every_database_on(self):
-        params = self.params(run_checkm=True, run_checkm2=True, run_gtdb=True, run_cat=True, run_virus_identification=True)
+        params = self.params(run_checkm=True, run_checkm2=True, run_gtdb=True, run_virus_identification=True)
         self.assertEqual(params["checkm_db"], "s3://refs/checkm/checkm_data_2015_01_16/")
         self.assertEqual(params["checkm2_db"], "s3://refs/mag/5.5/checkm2/checkm2_db_v3.dmnd")
         self.assertEqual(params["gtdb_db"], "s3://refs/mag/5.5/gtdbtk/gtdbtk_r232_data.tar.gz")
         self.assertFalse(params["skip_gtdbtk"])
-        self.assertEqual(params["cat_db"], "s3://refs/CAT/CAT_prepare_20210107.tar.gz")
         self.assertEqual(params["genomad_db"], "s3://refs/mag/5.5/genomad/genomad_db_v1.9/")
 
     def test_skip_binqc_turns_every_qc_tool_off(self):

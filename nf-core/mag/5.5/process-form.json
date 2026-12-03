@@ -253,12 +253,6 @@
                 "type": "object",
                 "description": "Taxonomic classification of bins is off by default. Read-level profiling (Kraken2) is no longer part of nf-core/mag; use nf-core/taxprofiler for it.",
                 "properties": {
-                    "run_cat": {
-                        "type": "boolean",
-                        "description": "Classify bins with CAT/BAT, against the CAT database of 2021-01-07.",
-                        "title": "Run CAT",
-                        "default": false
-                    },
                     "run_gtdb": {
                         "type": "boolean",
                         "description": "Classify bins with GTDB-Tk 2.7 against GTDB release 232. Needs bin QC (BUSCO, CheckM or CheckM2).",

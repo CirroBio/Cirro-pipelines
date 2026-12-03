@@ -19,7 +19,7 @@ DEFAULT_SHORT_READS_PLATFORM = "ILLUMINA"
 DEFAULT_LONG_READS_PLATFORM = "OXFORD_NANOPORE"
 
 # Form-only switches, consumed here
-HELPER_PARAMS = ["mag_references_base", "run_gtdb", "run_cat", "skip_metaeuk"]
+HELPER_PARAMS = ["mag_references_base", "run_gtdb", "skip_metaeuk"]
 
 
 def join_uri(base: str, path: str) -> str:
@@ -138,7 +138,6 @@ def database_params(params: dict, mag_references_base: str, references_base: str
         "checkm2_db": join_uri(mag_references_base, CHECKM2_DB) if run_checkm2 else None,
         "skip_gtdbtk": not run_gtdb,
         "gtdb_db": join_uri(mag_references_base, GTDB_DB) if run_gtdb else None,
-        "cat_db": params.get("cat_db") if params.get("run_cat") else None,
         "genomad_db": join_uri(mag_references_base, GENOMAD_DB) if params.get("run_virus_identification") else None,
         # MetaEuk runs whenever it has a database, so skipping it means passing none
         "metaeuk_db": None if params.get("skip_metaeuk") else absolute_reference(params.get("metaeuk_db"), references_base),
