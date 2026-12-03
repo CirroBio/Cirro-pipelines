@@ -1,0 +1,179 @@
+{
+  "form": {
+    "type": "object",
+    "required": ["input"],
+    "properties": {
+      "input": {
+        "title": "Genomes",
+        "description": "One row per assembly (contigs or genome bins). Add the protein FASTA and GenBank file to reuse an existing annotation.",
+        "type": "string",
+        "schema": "pipeline_samplesheet"
+      },
+      "screening": {
+        "title": "Screening",
+        "description": "Pick at least one",
+        "type": "object",
+        "properties": {
+          "run_arg_screening": {
+            "title": "Antimicrobial resistance genes (AMRFinderPlus, RGI/CARD, DeepARG, fARGene, ABRicate)",
+            "type": "boolean",
+            "default": true
+          },
+          "run_amp_screening": {
+            "title": "Antimicrobial peptides (Macrel, AMPlify, ampir; classified against APD)",
+            "type": "boolean",
+            "default": true
+          },
+          "run_bgc_screening": {
+            "title": "Biosynthetic gene clusters (antiSMASH, DeepBGC, GECCO)",
+            "type": "boolean",
+            "default": false
+          },
+          "run_cazyme_screening": {
+            "title": "Carbohydrate-active enzymes (dbCAN)",
+            "type": "boolean",
+            "default": false
+          },
+          "run_taxa_classification": {
+            "title": "Classify contigs taxonomically (MMseqs2 against Kalamari)",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "annotation": {
+        "title": "Gene Calling",
+        "description": "Used for rows without a protein FASTA and GenBank file",
+        "type": "object",
+        "properties": {
+          "annotation_tool": {
+            "title": "Gene caller",
+            "type": "string",
+            "enum": ["pyrodigal", "prodigal", "prokka", "bakta"],
+            "enumNames": ["Pyrodigal", "Prodigal", "Prokka", "Bakta"],
+            "default": "pyrodigal"
+          }
+        },
+        "dependencies": {
+          "annotation_tool": {
+            "oneOf": [
+              {"properties": {"annotation_tool": {"const": "pyrodigal"}}},
+              {"properties": {"annotation_tool": {"const": "prodigal"}}},
+              {"properties": {"annotation_tool": {"const": "prokka"}}},
+              {
+                "properties": {
+                  "annotation_tool": {"const": "bakta"},
+                  "annotation_bakta_db": {
+                    "title": "Bakta Database",
+                    "description": "Optional; a Bakta database folder in your project, such as the full database. The shared light database is used when left empty.",
+                    "type": "string",
+                    "format": "directory-path"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "options": {
+        "title": "Options",
+        "type": "object",
+        "properties": {
+          "arg_skip_deeparg": {
+            "title": "Skip DeepARG (the slowest resistance gene tool)",
+            "type": "boolean",
+            "default": false
+          },
+          "bgc_antismash_taxon": {
+            "title": "antiSMASH: organisms screened",
+            "type": "string",
+            "enum": ["bacteria", "fungi"],
+            "enumNames": ["Bacteria", "Fungi"],
+            "default": "bacteria"
+          },
+          "bgc_mincontiglength": {
+            "title": "BGC screening: minimum contig length (bp)",
+            "type": "integer",
+            "minimum": 1,
+            "default": 3000
+          },
+          "bgc_skip_deepbgc": {
+            "title": "Skip DeepBGC",
+            "type": "boolean",
+            "default": false
+          },
+          "amp_hmmsearch_models": {
+            "title": "AMP screening: your own HMM",
+            "description": "Optional; an HMMER profile of the peptide family to search for",
+            "type": "string",
+            "format": "file-path",
+            "pattern": "\\.hmm(\\.gz)?$"
+          }
+        }
+      }
+    }
+  },
+  "ui": {},
+  "structuredInputs": {
+    "pipeline_samplesheet": {
+      "fileFormat": "CSV",
+      "defaultSourceFile": "samplesheet.csv",
+      "schema": {
+        "title": "Genomes",
+        "description": "One row per assembly. Leave the annotation columns blank to have genes called; when given, Protein FASTA and GenBank go together.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "sample": {
+              "type": "string",
+              "title": "Sample",
+              "pattern": "^\\S+$",
+              "errorMessage": "Sample name must be provided and cannot contain spaces"
+            },
+            "fasta": {
+              "type": "string",
+              "format": "file-path",
+              "title": "Contigs FASTA",
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.(fasta|fas|fna|fa)(\\.gz)?$",
+              "errorMessage": "Must be a FASTA (.fa, .fna, .fas or .fasta, optionally .gz) with no spaces in its name"
+            },
+            "protein": {
+              "type": "string",
+              "format": "file-path",
+              "title": "Protein FASTA",
+              "description": "Optional; from an existing annotation",
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.(faa|fasta)(\\.gz)?$",
+              "errorMessage": "Must be a protein FASTA (.faa or .fasta, optionally .gz) with no spaces in its name"
+            },
+            "gbk": {
+              "type": "string",
+              "format": "file-path",
+              "title": "GenBank",
+              "description": "Optional; from the same annotation as the protein FASTA",
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.(gbk|gbff)(\\.gz)?$",
+              "errorMessage": "Must be a GenBank file (.gbk or .gbff, optionally .gz) with no spaces in its name"
+            },
+            "gff": {
+              "type": "string",
+              "format": "file-path",
+              "title": "GFF",
+              "description": "Optional; lets dbCAN find CAZyme gene clusters. Needs the protein FASTA too.",
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.(gff|gff3)(\\.gz)?$",
+              "errorMessage": "Must be a GFF (.gff or .gff3, optionally .gz) with no spaces in its name"
+            },
+            "gff_type": {
+              "type": "string",
+              "title": "GFF Type",
+              "description": "Which tool made the GFF; needed when a GFF is given",
+              "enum": ["NCBI_prok", "prodigal", "NCBI_euk", "JGI"],
+              "enumNames": ["NCBI (prokaryote)", "Prodigal", "NCBI (eukaryote)", "JGI"]
+            }
+          },
+          "required": ["sample", "fasta"]
+        }
+      }
+    }
+  }
+}
