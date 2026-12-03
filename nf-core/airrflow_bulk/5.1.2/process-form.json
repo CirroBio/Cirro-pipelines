@@ -185,8 +185,8 @@
             "default": "subject_id"
           },
           "crossby": {
-            "title": "Compare clones across",
-            "description": "Samples column that groups sequences for clone overlap",
+            "title": "Threshold comparison groups",
+            "description": "Samples column whose groups are compared to find the clonal threshold when it is set automatically",
             "type": "string",
             "default": "subject_id"
           },
