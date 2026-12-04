@@ -55,3 +55,8 @@ if __name__ == '__main__':
     ds.logger.info(samplesheet.to_csv())
     # Write to the dataset's config/ folder (mapped in process-input.json)
     samplesheet.to_csv(ds.params["input"], index=False)
+
+    # The form's fields are in the manifest now. demultiplex >= 1.8.0 reads its own
+    # flowcell_id as a single-flowcell run, which fails alongside an input manifest
+    for param in ["flowcell_id", "run_folder", "samplesheet", "lane"]:
+        ds.remove_param(param, force=True)
