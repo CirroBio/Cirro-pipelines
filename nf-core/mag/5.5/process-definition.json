@@ -1,0 +1,31 @@
+{
+  "id": "process-nf-core-mag-5-5",
+  "childProcessIds": ["process-nf-core-funcscan-4-0-0"],
+  "name": "Metagenome-Assembled Genomes (nf-core/mag)",
+  "desc": "Assembly and binning of metagenomes",
+  "executor": "NEXTFLOW",
+  "executionModes": ["STANDARD"],
+  "pipelineTypeOverride": "nf-core",
+  "category": "Microbial Analysis",
+  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis/#metagenome-assembled-genome-nf-coremag",
+  "code": {
+    "repository": "GITHUBPUBLIC",
+    "script": "main.nf",
+    "uri": "nf-core/mag",
+    "version": "5.5.0",
+    "executorVersion": "26.04.0"
+  },
+  "allowMultipleSources": true,
+  "usesSampleSheet": false,
+  "computeDefaults": [
+    {
+      "executor": "NEXTFLOW",
+      "json": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-compute.config",
+      "name": "Default"
+    }
+  ],
+  "paramMapJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-input.json",
+  "preProcessScript": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/preprocess.py",
+  "formJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-form.json",
+  "webOptimizationJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-output.json"
+}

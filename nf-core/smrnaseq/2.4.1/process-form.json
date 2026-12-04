@@ -1,0 +1,309 @@
+{
+  "form": {
+    "type": "object",
+    "required": ["input"],
+    "properties": {
+      "input": {
+        "title": "Samples",
+        "description": "One row per FASTQ file (single-end) or pair of FASTQ files. Small RNA libraries are usually single-end.",
+        "type": "string",
+        "schema": "pipeline_samplesheet"
+      },
+      "reference": {
+        "title": "Reference Genome",
+        "type": "object",
+        "required": ["genome"],
+        "properties": {
+          "genome": {
+            "title": "Genome",
+            "type": "string",
+            "enum": ["GRCh38", "GRCh37", "GRCm38", "Rnor_6.0", "GRCz10", "BDGP6", "WBcel235", "TAIR10", "custom"],
+            "enumNames": [
+              "Human (GRCh38)",
+              "Human (GRCh37)",
+              "Mouse (GRCm38)",
+              "Rat (Rnor_6.0)",
+              "Zebrafish (GRCz10)",
+              "Fruit fly (BDGP6)",
+              "C. elegans (WBcel235)",
+              "Arabidopsis (TAIR10)",
+              "A genome I provide"
+            ],
+            "default": "GRCh38"
+          }
+        },
+        "dependencies": {
+          "genome": {
+            "oneOf": [
+              {"properties": {"genome": {"enum": ["GRCh38", "GRCh37", "GRCm38", "Rnor_6.0", "GRCz10", "BDGP6", "WBcel235", "TAIR10"]}}},
+              {
+                "required": ["fasta", "mirtrace_species"],
+                "properties": {
+                  "genome": {"const": "custom"},
+                  "fasta": {
+                    "title": "Genome FASTA",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.(fa|fasta|fna)(\\.gz)?$"
+                  },
+                  "mirtrace_species": {
+                    "title": "miRBase Species Code",
+                    "description": "Three-letter miRBase code, e.g. hsa, mmu, rno",
+                    "type": "string",
+                    "pattern": "^[a-z]{3,4}$"
+                  },
+                  "bowtie_index": {
+                    "title": "Bowtie 1 Index of that Genome",
+                    "description": "Optional; built from the FASTA when left empty (an hour or more for a mammalian genome)",
+                    "type": "string",
+                    "format": "directory-path"
+                  },
+                  "mirna_gtf": {
+                    "title": "miRBase GFF3 for that Species",
+                    "description": "Needed only for species other than hsa, mmu, rno, dre, dme, cel and ath; download it from miRBase",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.gff3?$"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "mirna": {
+        "title": "miRNA Database",
+        "type": "object",
+        "properties": {
+          "mirna_database": {
+            "title": "Database",
+            "type": "string",
+            "enum": ["mirbase", "mirgenedb"],
+            "enumNames": ["miRBase 23.1 (hosted by Cirro)", "MirGeneDB (files from your project)"],
+            "default": "mirbase"
+          }
+        },
+        "dependencies": {
+          "mirna_database": {
+            "oneOf": [
+              {"properties": {"mirna_database": {"const": "mirbase"}}},
+              {
+                "required": ["mirgenedb_mature", "mirgenedb_hairpin", "mirgenedb_gff"],
+                "properties": {
+                  "mirna_database": {"const": "mirgenedb"},
+                  "mirgenedb_mature": {
+                    "title": "MirGeneDB Mature miRNA FASTA",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.(fa|fasta)(\\.gz)?$"
+                  },
+                  "mirgenedb_hairpin": {
+                    "title": "MirGeneDB Precursor FASTA",
+                    "description": "The 'pre' sequences, which the GFF's coordinates refer to",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.(fa|fasta)(\\.gz)?$"
+                  },
+                  "mirgenedb_gff": {
+                    "title": "MirGeneDB GFF",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.gff3?$"
+                  },
+                  "mirgenedb_species": {
+                    "title": "MirGeneDB Species Code",
+                    "description": "Capitalized, e.g. Hsa. Leave blank to use the genome's species.",
+                    "type": "string",
+                    "pattern": "^([A-Z][a-z]{2,3})?$"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "trimming": {
+        "title": "Adapter Trimming",
+        "type": "object",
+        "properties": {
+          "kit": {
+            "title": "Library Kit",
+            "type": "string",
+            "enum": ["illumina", "nextflex", "qiaseq", "cats", "auto-detect", "custom"],
+            "enumNames": [
+              "Illumina TruSeq Small RNA",
+              "NEXTflex Small RNA",
+              "QIAseq miRNA",
+              "CATS Small RNA",
+              "Detect the adapter (fastp)",
+              "Custom adapter and clipping"
+            ],
+            "default": "illumina"
+          },
+          "fastp_min_length": {
+            "title": "Minimum read length after trimming",
+            "type": "integer",
+            "default": 17
+          },
+          "fastp_max_length": {
+            "title": "Maximum read length after trimming",
+            "type": "integer",
+            "default": 100
+          }
+        },
+        "dependencies": {
+          "kit": {
+            "oneOf": [
+              {"properties": {"kit": {"enum": ["illumina", "nextflex", "qiaseq", "cats", "auto-detect"]}}},
+              {
+                "required": ["three_prime_adapter"],
+                "properties": {
+                  "kit": {"const": "custom"},
+                  "three_prime_adapter": {
+                    "title": "3' adapter sequence",
+                    "type": "string",
+                    "pattern": "^[ACGTN]+$"
+                  },
+                  "clip_r1": {
+                    "title": "Bases to remove from the 5' end",
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0
+                  },
+                  "three_prime_clip_r1": {
+                    "title": "Bases to remove from the 3' end after trimming",
+                    "type": "integer",
+                    "minimum": 0,
+                    "default": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "umi": {
+        "title": "UMIs",
+        "type": "object",
+        "properties": {
+          "with_umi": {
+            "title": "Deduplicate reads by UMI",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "dependencies": {
+          "with_umi": {
+            "oneOf": [
+              {"properties": {"with_umi": {"const": false}}},
+              {
+                "required": ["umitools_bc_pattern"],
+                "properties": {
+                  "with_umi": {"const": true},
+                  "umitools_extract_method": {
+                    "title": "UMI pattern type",
+                    "type": "string",
+                    "enum": ["string", "regex"],
+                    "default": "string"
+                  },
+                  "umitools_bc_pattern": {
+                    "title": "UMI pattern",
+                    "description": "e.g. NNNNNN for a 6 nt UMI at the start of the read. QIAseq: .+(?P<discard_1>AACTGTAGGCACCATCAAT){s<=2}(?P<umi_1>.{12})(?P<discard_2>.*) as a regex",
+                    "type": "string"
+                  },
+                  "umi_discard_read": {
+                    "title": "Discard a read after UMI extraction",
+                    "description": "Paired-end only",
+                    "type": "integer",
+                    "enum": [1, 2],
+                    "enumNames": ["Read 1", "Read 2"]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "contamination": {
+        "title": "Contamination Filtering",
+        "type": "object",
+        "properties": {
+          "filter_contamination": {
+            "title": "Remove reads matching other RNA classes before quantification",
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "dependencies": {
+          "filter_contamination": {
+            "oneOf": [
+              {"properties": {"filter_contamination": {"const": false}}},
+              {
+                "properties": {
+                  "filter_contamination": {"const": true},
+                  "rrna": {"title": "rRNA FASTA", "type": "string", "format": "file-path", "pattern": "\\.(fa|fasta)(\\.gz)?$"},
+                  "trna": {"title": "tRNA FASTA", "type": "string", "format": "file-path", "pattern": "\\.(fa|fasta)(\\.gz)?$"},
+                  "cdna": {"title": "cDNA FASTA", "type": "string", "format": "file-path", "pattern": "\\.(fa|fasta)(\\.gz)?$"},
+                  "ncrna": {"title": "ncRNA FASTA", "type": "string", "format": "file-path", "pattern": "\\.(fa|fasta)(\\.gz)?$"},
+                  "pirna": {"title": "piRNA FASTA", "type": "string", "format": "file-path", "pattern": "\\.(fa|fasta)(\\.gz)?$"},
+                  "other_contamination": {"title": "Other FASTA", "type": "string", "format": "file-path", "pattern": "\\.(fa|fasta)(\\.gz)?$"}
+                }
+              }
+            ]
+          }
+        }
+      },
+      "options": {
+        "title": "Other Options",
+        "type": "object",
+        "properties": {
+          "skip_mirdeep": {
+            "title": "Skip novel miRNA discovery (miRDeep2)",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    }
+  },
+  "ui": {},
+  "structuredInputs": {
+    "pipeline_samplesheet": {
+      "fileFormat": "CSV",
+      "defaultSourceFile": "samplesheet.csv",
+      "schema": {
+        "title": "Samples",
+        "description": "One row per FASTQ file (single-end) or pair of FASTQ files. Rows with the same sample name are merged by the pipeline.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "sample": {
+              "type": "string",
+              "title": "Sample",
+              "pattern": "^\\S+$",
+              "errorMessage": "Sample name must be provided and cannot contain spaces"
+            },
+            "fastq_1": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R1)",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fq.gz or .fastq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "fastq_2": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R2)",
+              "description": "Leave blank for single-end reads",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fq.gz or .fastq.gz) with no spaces in its name, not an I1/I2 index read"
+            }
+          },
+          "required": ["sample", "fastq_1"]
+        }
+      }
+    }
+  }
+}

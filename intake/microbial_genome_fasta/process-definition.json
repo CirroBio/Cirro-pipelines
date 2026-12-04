@@ -7,7 +7,8 @@
     "hutch-anvio-pangenome-1_0",
     "hutch-gig-map-align-genomes-1-0",
     "hutch_octapus_1_0",
-    "hutch-gig-map-build-pangenome-custom-1-0"
+    "hutch-gig-map-build-pangenome-custom-1-0",
+    "process-nf-core-funcscan-4-0-0"
   ],
   "name": "Microbial Genome (FASTA)",
   "desc": "Nucleotide sequence of one or more microbial genomes",

@@ -1,11 +1,11 @@
 {
   "id": "process-nf-core-bacass-long-read-2-1-0",
-  "childProcessIds": [],
+  "childProcessIds": ["process-nf-core-funcscan-4-0-0"],
   "dataType": "Assembled Genomes (nf-core/bacass)",
   "name": "De Novo Assembly - Long Reads (nf-core/bacass)",
-  "desc": "Simple bacterial genome assembly and annotation (v2.4.0)",
+  "desc": "Simple bacterial genome assembly and annotation (v2.7.0)",
   "executor": "NEXTFLOW",
-  "executionModes": ["STANDARD", "HEALTHOMICS"],
+  "executionModes": ["STANDARD"],
   "pipelineTypeOverride": "nf-core",
   "category": "Microbial Analysis",
   "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#de-novo-assembly-nf-corebacass",
@@ -13,7 +13,8 @@
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",
     "uri": "nf-core/bacass",
-    "version": "2.4.0"
+    "version": "2.7.0",
+    "executorVersion": "25.10.4"
   },
   "allowMultipleSources": true,
   "usesSampleSheet": false,

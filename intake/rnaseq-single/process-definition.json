@@ -5,7 +5,8 @@
     "process-nf-core-rnaseq-3_1",
     "process-hutch-fastqc-1_0",
     "hutch-gig-map-align-pangenome-1-0",
-    "hutch-sourmash-tax"
+    "hutch-sourmash-tax",
+    "process-nf-core-smrnaseq-2-4-1"
   ],
   "name": "Single-End RNAseq (FASTQ)",
   "desc": "FASTQ files generated from single-end sequencing of RNA libraries",
