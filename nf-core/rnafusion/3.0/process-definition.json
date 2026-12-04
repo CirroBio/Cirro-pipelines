@@ -1,7 +1,7 @@
 {
   "id": "process-nf-core-rnafusion-3_0",
   "childProcessIds": [],
-  "name": "RNA Fusion (nf-core/rnafusion)",
+  "name": "RNA Fusion (nf-core/rnafusion) - legacy",
   "desc": "Detect gene fusion events from RNAseq data",
   "executor": "NEXTFLOW",
   "executionModes": ["STANDARD", "HEALTHOMICS"],

@@ -13,6 +13,7 @@
     "process-nf-core-sarek-3-2",
     "process-nf-core-sarek-align-3-2",
     "process-nf-core-rnafusion-3_0",
+    "process-nf-core-rnafusion-4-2",
     "process-nf-core-chipseq-2-0",
     "process-hutch-ngscheckmate-1-0",
     "process-hutch-filter-paired-rnaseq-1-0",
@@ -26,8 +27,10 @@
     "process-hutch-germline-wgs-dragen-1-0",
     "process-hutch-somatic-wgs-dragen-1-0",
     "process-nf-core-mag-3_0",
+    "process-nf-core-mag-5-5",
     "process-nf-core-ampliseq-2-4-0",
     "process-nf-core-ampliseq-2-9-0",
+    "process-nf-core-ampliseq-3-1",
     "process-nf-core-atacseq-2-0"
   ],
   "dataType": "Public Dataset (FASTQ)",
