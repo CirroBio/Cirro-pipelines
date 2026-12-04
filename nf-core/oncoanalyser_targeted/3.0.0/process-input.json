@@ -1,0 +1,11 @@
+{
+  "outdir": "$.dataset.dataPath",
+  "input": "$.structuredInputs.pipeline_samplesheet.path",
+  "mode": "targeted",
+  "panel": "$.dataset.params.panel",
+  "genome": "$.dataset.params.genome",
+  "custom_panel_resources": "$.dataset.params.custom_panel_resources",
+  "umi_type": "$.dataset.params.umi_type",
+  "sequencing_platform": "$.dataset.params.sequencing_platform",
+  "oncoanalyser_references_base": "$.referencesBucketUri|/oncoanalyser/3.0.0/"
+}
