@@ -1,0 +1,17 @@
+{
+  "outdir": "$.dataset.dataPath",
+  "input": "$.structuredInputs.pipeline_samplesheet.path",
+  "mode": "assembled",
+  "airrflow_references_base": "$.referencesBucketUri|/airrflow/2026-12/",
+  "reassign": "$.dataset.params.annotation.reassign",
+  "germline_reference": "$.dataset.params.annotation.germline_reference",
+  "productive_only": "$.dataset.params.annotation.productive_only",
+  "remove_chimeric": "$.dataset.params.annotation.remove_chimeric",
+  "detect_contamination": "$.dataset.params.annotation.detect_contamination",
+  "clonal_threshold": "$.dataset.params.clonal_analysis.clonal_threshold",
+  "cloneby": "$.dataset.params.clonal_analysis.cloneby",
+  "crossby": "$.dataset.params.clonal_analysis.crossby",
+  "lineage_trees": "$.dataset.params.clonal_analysis.lineage_trees",
+  "genotyping": "$.dataset.params.clonal_analysis.genotyping",
+  "skip_report": "$.dataset.params.clonal_analysis.skip_report"
+}

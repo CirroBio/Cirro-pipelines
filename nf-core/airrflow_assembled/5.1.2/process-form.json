@@ -1,0 +1,182 @@
+{
+  "form": {
+    "type": "object",
+    "required": ["input"],
+    "properties": {
+      "input": {
+        "title": "Samples",
+        "description": "One row per file of assembled sequences, with the metadata used to group samples for clonal analysis.",
+        "type": "string",
+        "schema": "pipeline_samplesheet"
+      },
+      "annotation": {
+        "title": "V(D)J Annotation",
+        "type": "object",
+        "properties": {
+          "reassign": {
+            "title": "Re-assign V(D)J genes with IgBLAST",
+            "description": "Untick only for tables airrflow has already annotated, to re-run clonal analysis",
+            "type": "boolean",
+            "default": true
+          },
+          "germline_reference": {
+            "title": "Germline reference",
+            "type": "string",
+            "enum": ["cirro", "imgt", "airrc-imgt"],
+            "enumNames": [
+              "nf-core's AIRR-C/IMGT bundle, hosted by Cirro",
+              "Latest IMGT, downloaded at run time",
+              "Latest AIRR-C (human, mouse) with IMGT for other loci, downloaded at run time"
+            ],
+            "default": "cirro"
+          },
+          "productive_only": {
+            "title": "Keep only productive sequences",
+            "type": "boolean",
+            "default": true
+          },
+          "remove_chimeric": {
+            "title": "Remove chimeric sequences (bulk samples only)",
+            "type": "boolean",
+            "default": false
+          },
+          "detect_contamination": {
+            "title": "Flag sequences shared across subjects (possible contamination)",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "clonal_analysis": {
+        "title": "Clonal Analysis",
+        "type": "object",
+        "properties": {
+          "clonal_threshold": {
+            "title": "Clonal threshold",
+            "description": "\"auto\" picks the junction distance threshold from the data; use 0 for TCRs",
+            "type": "string",
+            "pattern": "^(auto|[0-9]*\\.?[0-9]+)$",
+            "default": "auto"
+          },
+          "cloneby": {
+            "title": "Define clones within",
+            "description": "Samples column that groups sequences for clone definition",
+            "type": "string",
+            "default": "subject_id"
+          },
+          "crossby": {
+            "title": "Threshold comparison groups",
+            "description": "Samples column whose groups are compared to find the clonal threshold when it is set automatically",
+            "type": "string",
+            "default": "subject_id"
+          },
+          "lineage_trees": {
+            "title": "Build B-cell lineage trees",
+            "type": "boolean",
+            "default": false
+          },
+          "genotyping": {
+            "title": "Infer each subject's V-gene genotype",
+            "type": "boolean",
+            "default": false
+          },
+          "skip_report": {
+            "title": "Skip the repertoire report",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    }
+  },
+  "ui": {},
+  "structuredInputs": {
+    "pipeline_samplesheet": {
+      "fileFormat": "TSV",
+      "defaultSourceFile": "samplesheet.csv",
+      "schema": {
+        "title": "Samples",
+        "description": "One row per file, with unique sample IDs. Blank Single Cell means TRUE; blank tissue, sex, age and provider are written as NA.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "sample_id": {
+              "type": "string",
+              "title": "Sample",
+              "pattern": "^\\S+$",
+              "errorMessage": "Sample ID must be provided and cannot contain spaces"
+            },
+            "filename": {
+              "type": "string",
+              "format": "file-path",
+              "title": "Sequences",
+              "description": "Cell Ranger's airr_rearrangement.tsv, a FASTA of assembled bulk sequences, or an airrflow *collapse-pass.tsv",
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.(tsv|fasta|fa)$",
+              "errorMessage": "Must be an uncompressed .tsv, .fasta or .fa file with no spaces in its name",
+              "process": [
+                "process-hutch-cellranger-vdj-1-0",
+                "process-hutch-cellranger-multi-1-0",
+                "process-nf-core-airrflow-bulk-5-1-2",
+                "process-nf-core-airrflow-assembled-5-1-2"
+              ]
+            },
+            "subject_id": {
+              "type": "string",
+              "title": "Subject",
+              "pattern": "^\\S+$",
+              "errorMessage": "Subject ID must be provided and cannot contain spaces"
+            },
+            "species": {
+              "type": "string",
+              "title": "Species",
+              "enum": ["human", "mouse"]
+            },
+            "pcr_target_locus": {
+              "type": "string",
+              "title": "Locus",
+              "enum": ["IG", "TR"],
+              "enumNames": ["IG (BCR)", "TR (TCR)"]
+            },
+            "single_cell": {
+              "type": "string",
+              "title": "Single Cell",
+              "enum": ["TRUE", "FALSE"],
+              "enumNames": ["Yes", "No (bulk)"]
+            },
+            "tissue": {
+              "type": "string",
+              "title": "Tissue"
+            },
+            "sex": {
+              "type": "string",
+              "title": "Sex"
+            },
+            "age": {
+              "type": "string",
+              "title": "Age"
+            },
+            "biomaterial_provider": {
+              "type": "string",
+              "title": "Provider"
+            },
+            "intervention": {
+              "type": "string",
+              "title": "Intervention"
+            },
+            "collection_time_point_relative": {
+              "type": "string",
+              "title": "Time Point"
+            },
+            "cell_subset": {
+              "type": "string",
+              "title": "Cell Subset"
+            }
+          },
+          "required": ["sample_id", "filename", "subject_id", "species", "pcr_target_locus"]
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "process-hutch-cellranger-vdj-1-0",
-  "childProcessIds": [],
+  "childProcessIds": ["process-nf-core-airrflow-assembled-5-1-2"],
   "dataType": "Single-Cell Data (vdj)",
   "name": "CellRanger V(D)J",
   "desc": "Analysis of 10X single-cell sequencing of V(D)J",
