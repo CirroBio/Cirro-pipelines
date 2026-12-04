@@ -1,6 +1,7 @@
 {
   "id": "process-nf-core-sarek-align-3-2",
   "childProcessIds": [
+    "process-nf-core-hlatyping-2-2-0",
     "process-nf-core-sarek-call-variants-3-2",
     "process-nf-core-sarek-call-variants-3-3"
   ],

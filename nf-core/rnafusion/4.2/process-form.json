@@ -1,0 +1,129 @@
+{
+  "form": {
+    "title": "nf-core/rnafusion",
+    "description": "Detect and visualize gene fusions in RNA sequencing data.",
+    "type": "object",
+    "required": ["input"],
+    "properties": {
+      "input": {
+        "title": "Samples",
+        "description": "One row per FASTQ file or pair. Rows with the same sample name, such as one per lane, are merged by the pipeline.",
+        "type": "string",
+        "schema": "pipeline_samplesheet"
+      },
+      "reference": {
+        "title": "Reference Genome",
+        "description": "Human GRCh38 with GENCODE v46 annotation, from the references Cirro hosts. The fusion-report databases leave out COSMIC, which needs its own license.",
+        "type": "object",
+        "properties": {
+          "genome": {
+            "title": "Reference Genome",
+            "type": "string",
+            "enum": ["GRCh38"],
+            "enumNames": ["Homo sapiens (GRCh38, GENCODE v46)"],
+            "default": "GRCh38"
+          }
+        }
+      },
+      "tool_selection": {
+        "title": "Fusion Detection",
+        "type": "object",
+        "required": ["tools"],
+        "properties": {
+          "tools": {
+            "title": "Fusion detection tools",
+            "description": "Pick one or more. Reports summarize the fusions every picked tool finds.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["arriba", "starfusion", "fusioncatcher", "ctatsplicing", "stringtie"],
+              "enumNames": ["Arriba", "STAR-Fusion", "FusionCatcher", "CTAT-Splicing (cancer splicing variants)", "StringTie (transcript assembly)"]
+            },
+            "default": ["arriba", "starfusion"]
+          },
+          "reports": {
+            "title": "Build fusion-report and FusionInspector reports",
+            "type": "boolean",
+            "default": true
+          },
+          "tools_cutoff": {
+            "title": "Tools a fusion must be found by",
+            "description": "Fusions found by fewer of the picked tools are left out of FusionInspector",
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          }
+        }
+      },
+      "processing": {
+        "title": "Read Processing and QC",
+        "type": "object",
+        "properties": {
+          "trim": {
+            "title": "Trim reads with fastp",
+            "type": "boolean",
+            "default": false
+          },
+          "qc": {
+            "title": "Run QC (Salmon quantification and Picard RNA-seq metrics)",
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    }
+  },
+  "ui": {
+    "tool_selection": {
+      "tools": {
+        "ui:widget": "checkboxes"
+      }
+    }
+  },
+  "structuredInputs": {
+    "pipeline_samplesheet": {
+      "fileFormat": "CSV",
+      "defaultSourceFile": "samplesheet.csv",
+      "schema": {
+        "title": "Samplesheet",
+        "description": "One row per FASTQ file (single-end) or pair (paired-end). Rows with the same sample name are merged by the pipeline.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "sample": {
+              "type": "string",
+              "title": "Sample",
+              "pattern": "^\\S+$",
+              "errorMessage": "Sample name must be provided and cannot contain spaces"
+            },
+            "fastq_1": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R1)",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fastq.gz or .fq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "fastq_2": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R2)",
+              "description": "Leave blank for single-end reads",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fastq.gz or .fq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "strandedness": {
+              "type": "string",
+              "title": "Strandedness",
+              "description": "Leave blank if unknown",
+              "enum": ["forward", "reverse", "unstranded", "unknown"]
+            }
+          },
+          "required": ["sample", "fastq_1"]
+        }
+      }
+    }
+  }
+}

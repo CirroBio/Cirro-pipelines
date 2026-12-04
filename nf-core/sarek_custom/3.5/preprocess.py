@@ -158,7 +158,7 @@ def check_one_normal_per_tumor_patient(samplesheet: pd.DataFrame):
         )
 
 
-# The offered callers sarek 3.8.1 runs on a tumor: paired callers against the normal of
+# The offered callers sarek 3.8.1 to 3.12.0 run on a tumor: paired callers against the normal of
 # its patient, tumor-only callers when its patient has no normal
 # (subworkflows/local/bam_variant_calling_somatic_all and _tumor_only_all)
 _PAIRED_CALLERS = frozenset({"cnvkit", "freebayes", "manta", "mutect2", "strelka", "tiddit"})
@@ -242,7 +242,7 @@ def pon_copy_uri(params: dict) -> str | None:
     return f"{params['input'].rsplit('/', 1)[0]}/pon_{pon_name}"
 
 
-_DEFAULT_WORKFLOW_VERSION = "3.8.1"
+_DEFAULT_WORKFLOW_VERSION = "3.12.0"
 
 # Params set by Cirro infrastructure that must not be overridden by user-supplied extra JSON.
 _PROTECTED_PARAMS = frozenset({
