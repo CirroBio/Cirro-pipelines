@@ -1,6 +1,6 @@
 {
   "id": "process-nf-core-mag-5-5",
-  "childProcessIds": [],
+  "childProcessIds": ["process-nf-core-funcscan-4-0-0"],
   "name": "Metagenome-Assembled Genomes (nf-core/mag)",
   "desc": "Assembly and binning of metagenomes",
   "executor": "NEXTFLOW",
