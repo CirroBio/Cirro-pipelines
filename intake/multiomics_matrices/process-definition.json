@@ -1,0 +1,49 @@
+{
+  "id": "multiomics_matrices",
+  "childProcessIds": [
+    "hutch-multiomics-factors-1_0",
+    "hutch-multiomics-predict-1_0",
+    "hutch-multiomics-subtypes-1_0",
+    "hutch-multiomics-associate-1_0"
+  ],
+  "name": "Multi-omics matrices",
+  "desc": "A samples sheet and one feature-by-sample matrix per omics layer, in CSV or TSV format",
+  "executor": "INGEST",
+  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-statistical-analysis/",
+  "code": {
+    "repository": "NA",
+    "uri": ""
+  },
+  "computeDefaults": [],
+  "paramMapJson": "",
+  "formJson": "",
+  "webOptimizationJson": "",
+  "fileRequirementsMessage": "Upload one samples sheet (samples.csv or samples.tsv) with sample IDs in a sample_id or sample column, or in its first column, and an optional subject_id column. Its other columns are the variables. Add one matrix per omics layer beside it, named for the layer (rna.csv, proteins.tsv.gz), with features in rows and samples in columns or the other way round. Name the sheet samples.csv rather than samplesheet.csv, which an upload reads as Cirro's own sample sheet.",
+  "fileMappingRules": [
+    {
+      "description": "Samples sheet",
+      "min": 1,
+      "max": 1,
+      "isSample": false,
+      "fileNamePatterns": [
+        {
+          "exampleName": "samples.csv",
+          "description": "Samples sheet named samples, sample_sheet, samplesheet or metadata (.csv, .tsv or .txt)",
+          "sampleMatchingPattern": "(?i)(samples|sample_sheet|samplesheet|metadata)\\.(csv|tsv|txt)(\\.gz)?"
+        }
+      ]
+    },
+    {
+      "description": "Omics layer matrices",
+      "min": 1,
+      "isSample": false,
+      "fileNamePatterns": [
+        {
+          "exampleName": "rna.csv",
+          "description": "One matrix per omics layer (.csv, .tsv or .txt, optionally gzipped)",
+          "sampleMatchingPattern": "(?i)(?!(samples|sample_sheet|samplesheet|metadata)\\.(csv|tsv|txt)(\\.gz)?$).+\\.(csv|tsv|txt)(\\.gz)?"
+        }
+      ]
+    }
+  ]
+}
