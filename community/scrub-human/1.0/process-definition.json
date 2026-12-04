@@ -23,7 +23,8 @@
     "hutch-sourmash-tax",
     "hutch-gig-map-align-reads-1-0",
     "process-nf-core-mag-3_0",
-    "process-nf-core-mag-5-5"
+    "process-nf-core-mag-5-5",
+    "process-nf-core-taxprofiler-2-0-1"
   ],
   "dataType": "Paired DNAseq (Human Removed)",
   "name": "Scrub Human Sequences",

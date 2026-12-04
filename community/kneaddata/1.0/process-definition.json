@@ -19,7 +19,8 @@
     "process-nf-core-bacass-short-read-2-1-0",
     "process-nf-core-bacass-hybrid-2-1-0",
     "process-nf-core-mag-3_0",
-    "process-nf-core-mag-5-5"
+    "process-nf-core-mag-5-5",
+    "process-nf-core-taxprofiler-2-0-1"
   ],
   "dataType": "Decontaminated Metagenome (KneadData)",
   "name": "Decontaminate Metagenome (KneadData)",

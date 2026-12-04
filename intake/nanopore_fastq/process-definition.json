@@ -1,6 +1,6 @@
 {
   "id": "nanopore_fastq",
-  "childProcessIds": ["process-nf-core-mag-5-5", "process-nf-core-ampliseq-3-1"],
+  "childProcessIds": ["process-nf-core-mag-5-5", "process-nf-core-ampliseq-3-1", "process-nf-core-taxprofiler-2-0-1"],
   "name": "Nanopore Sequencing (FASTQ)",
   "desc": "Oxford Nanopore Technologies (ONT) sequencing data in FASTQ format",
   "executor": "INGEST",
