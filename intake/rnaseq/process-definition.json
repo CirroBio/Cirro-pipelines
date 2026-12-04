@@ -2,6 +2,7 @@
   "id": "rnaseq",
   "childProcessIds": [
     "process-hutch-filter-paired-rnaseq-1-0",
+    "process-nf-core-hlatyping-2-2-0",
     "process-nf-core-rnaseq-3",
     "process-nf-core-rnaseq-3_1",
     "process-nf-core-rnasplice-dev",

@@ -2,6 +2,7 @@
   "id": "process-hutch-filter-paired-rnaseq-1-0",
   "childProcessIds": [
     "process-hutch-fastqc-1_0",
+    "process-nf-core-hlatyping-2-2-0",
     "process-nf-core-rnaseq-3",
     "process-nf-core-rnaseq-3_1",
     "process-hutch-immune-clonotypes-1_0",
