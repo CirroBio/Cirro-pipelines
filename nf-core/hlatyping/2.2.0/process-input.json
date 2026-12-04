@@ -1,0 +1,9 @@
+{
+  "outdir": "$.dataset.dataPath",
+  "input": "$.structuredInputs.pipeline_samplesheet.path",
+  "tools": "optitype",
+  "solver": "glpk",
+  "enumerations": "$.dataset.params.optitype_options.enumerations",
+  "beta": "$.dataset.params.optitype_options.beta",
+  "save_merged_fastq": "$.dataset.params.optitype_options.save_merged_fastq"
+}

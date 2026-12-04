@@ -3,6 +3,7 @@
   "childProcessIds": [
     "process-hutch-fastqc-1_0",
     "process-nf-core-cutandrun-2-0",
+    "process-nf-core-hlatyping-2-2-0",
     "process-nf-core-sarek-3-1",
     "process-nf-core-sarek-3-2",
     "process-nf-core-sarek-align-3-2",
@@ -22,6 +23,7 @@
     "hutch-sourmash-tax",
     "hutch-gig-map-align-reads-1-0",
     "process-nf-core-mag-3_0",
+    "process-nf-core-mag-5-5",
     "process-nf-core-taxprofiler-2-0-1"
   ],
   "dataType": "Paired DNAseq (Human Removed)",

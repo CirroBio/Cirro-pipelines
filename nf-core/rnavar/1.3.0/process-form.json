@@ -1,0 +1,316 @@
+{
+  "form": {
+    "type": "object",
+    "required": ["input"],
+    "properties": {
+      "input": {
+        "title": "Samples",
+        "description": "One row per sample, from FASTQ (aligned with STAR here) or from a BAM or CRAM already aligned with STAR, such as nf-core/rnaseq's markdup.sorted.bam files. FASTQ rows that share a sample name are merged.",
+        "type": "string",
+        "schema": "pipeline_samplesheet"
+      },
+      "reference": {
+        "title": "Reference Genome",
+        "description": "BAM and CRAM files must have been aligned to this same genome",
+        "type": "object",
+        "required": ["genome_source"],
+        "properties": {
+          "genome_source": {
+            "title": "Genome",
+            "type": "string",
+            "enum": ["GRCh38", "GRCh37", "star_dataset", "custom"],
+            "enumNames": [
+              "Human GRCh38 (NCBI, iGenomes)",
+              "Human GRCh37 (Ensembl, iGenomes)",
+              "A STAR genome index dataset",
+              "My own FASTA and annotation"
+            ],
+            "default": "GRCh38"
+          }
+        },
+        "dependencies": {
+          "genome_source": {
+            "oneOf": [
+              {"properties": {"genome_source": {"const": "GRCh38"}}},
+              {"properties": {"genome_source": {"const": "GRCh37"}}},
+              {
+                "required": ["star_index"],
+                "properties": {
+                  "genome_source": {"const": "star_dataset"},
+                  "star_index": {
+                    "title": "STAR Genome Index",
+                    "description": "Its genome.fasta and genome.gtf are used as the reference",
+                    "type": "string",
+                    "format": "directory-path",
+                    "process": ["process-cirro-genome-index-star-1-0", "genome_star_index"]
+                  },
+                  "dbsnp": {
+                    "title": "Known Variants (dbSNP)",
+                    "description": "Optional. Base recalibration needs this or Known Indels",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.vcf\\.gz$"
+                  },
+                  "known_indels": {
+                    "title": "Known Indels",
+                    "description": "Optional. Base recalibration needs this or Known Variants",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.vcf\\.gz$"
+                  }
+                }
+              },
+              {
+                "required": ["fasta", "annotation_file"],
+                "properties": {
+                  "genome_source": {"const": "custom"},
+                  "fasta": {
+                    "title": "Genome FASTA",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.(fa|fna|fasta)(\\.gz)?$"
+                  },
+                  "annotation_file": {
+                    "title": "Gene Annotation (GTF or GFF3)",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.(gtf|gff3?)$"
+                  },
+                  "star_index": {
+                    "title": "STAR Genome Index",
+                    "description": "Optional; built from the FASTA and annotation when left empty",
+                    "type": "string",
+                    "format": "directory-path",
+                    "process": ["process-cirro-genome-index-star-1-0", "genome_star_index"]
+                  },
+                  "dbsnp": {
+                    "title": "Known Variants (dbSNP)",
+                    "description": "Optional. Base recalibration needs this or Known Indels",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.vcf\\.gz$"
+                  },
+                  "known_indels": {
+                    "title": "Known Indels",
+                    "description": "Optional. Base recalibration needs this or Known Variants",
+                    "type": "string",
+                    "format": "file-path",
+                    "pattern": "\\.vcf\\.gz$"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "variant_calling": {
+        "title": "Variant Calling",
+        "type": "object",
+        "properties": {
+          "base_recalibration": {
+            "title": "Recalibrate base qualities (GATK BQSR)",
+            "description": "Human genomes use the GATK bundle's dbSNP and Mills indels. Skipped for other genomes unless known variants or indels are given",
+            "type": "boolean",
+            "default": true
+          },
+          "gatk_hc_call_conf": {
+            "title": "Minimum calling confidence (Phred)",
+            "type": "integer",
+            "minimum": 0,
+            "default": 20
+          },
+          "generate_gvcf": {
+            "title": "Also write a GVCF per sample",
+            "type": "boolean",
+            "default": false
+          },
+          "variant_filtration": {
+            "title": "Flag variants with GATK VariantFiltration",
+            "type": "boolean",
+            "default": true
+          },
+          "gatk_vf_qd_filter": {
+            "title": "Filter: minimum QualByDepth (QD)",
+            "type": "number",
+            "default": 2
+          },
+          "gatk_vf_fs_filter": {
+            "title": "Filter: maximum FisherStrand (FS)",
+            "type": "number",
+            "default": 30
+          },
+          "gatk_vf_window_size": {
+            "title": "Filter: SNP cluster window (bases)",
+            "type": "integer",
+            "minimum": 1,
+            "default": 35
+          },
+          "gatk_vf_cluster_size": {
+            "title": "Filter: SNPs that make a cluster",
+            "type": "integer",
+            "minimum": 2,
+            "default": 3
+          }
+        }
+      },
+      "alignment": {
+        "title": "Alignment (FASTQ rows only)",
+        "type": "object",
+        "properties": {
+          "star_twopass": {
+            "title": "STAR two-pass mapping",
+            "type": "boolean",
+            "default": true
+          },
+          "read_length": {
+            "title": "Read length",
+            "description": "Sets the splice-junction overhang when the STAR index is built here",
+            "type": "integer",
+            "minimum": 1,
+            "default": 150
+          },
+          "remove_duplicates": {
+            "title": "Remove duplicates instead of marking them",
+            "type": "boolean",
+            "default": false
+          },
+          "seq_platform": {
+            "title": "Sequencing platform",
+            "description": "Read-group PL tag, unless the row sets its own",
+            "type": "string",
+            "default": "illumina"
+          },
+          "seq_center": {
+            "title": "Sequencing center",
+            "description": "Read-group CN tag, unless the row sets its own",
+            "type": "string",
+            "pattern": "^\\S*$"
+          },
+          "save_align_intermeds": {
+            "title": "Save the aligned BAM files",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "annotation": {
+        "title": "Variant Annotation",
+        "description": "Human GRCh38 and GRCh37 only, using Cirro's shared VEP 115 and snpEff caches",
+        "type": "object",
+        "properties": {
+          "annotation_tools": {
+            "title": "Annotate variants with",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": ["vep", "snpeff"],
+              "enumNames": ["Ensembl VEP", "snpEff"]
+            },
+            "default": []
+          }
+        }
+      }
+    }
+  },
+  "ui": {
+    "annotation": {
+      "annotation_tools": {
+        "ui:widget": "checkboxes"
+      }
+    },
+    "alignment": {
+      "seq_center": {
+        "ui:placeholder": "My_Center"
+      }
+    }
+  },
+  "structuredInputs": {
+    "pipeline_samplesheet": {
+      "fileFormat": "CSV",
+      "schema": {
+        "title": "Samples",
+        "description": "Fill exactly one of FASTQ (R1), BAM, CRAM or VCF in each row. VCF rows are only annotated, so they need an annotation tool.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "sample": {
+              "type": "string",
+              "title": "Sample",
+              "pattern": "^\\S+$",
+              "errorMessage": "Sample name must be provided and cannot contain spaces"
+            },
+            "fastq_1": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R1)",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fq.gz or .fastq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "fastq_2": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R2)",
+              "description": "Leave blank for single-end reads",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fq.gz or .fastq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "bam": {
+              "type": "string",
+              "format": "file-path",
+              "title": "BAM",
+              "pattern": "\\.bam$"
+            },
+            "bai": {
+              "type": "string",
+              "format": "file-path",
+              "title": "BAM Index",
+              "description": "Optional; made when left blank",
+              "pattern": "\\.bai$"
+            },
+            "cram": {
+              "type": "string",
+              "format": "file-path",
+              "title": "CRAM",
+              "pattern": "\\.cram$"
+            },
+            "crai": {
+              "type": "string",
+              "format": "file-path",
+              "title": "CRAM Index",
+              "description": "Optional; made when left blank",
+              "pattern": "\\.crai$"
+            },
+            "vcf": {
+              "type": "string",
+              "format": "file-path",
+              "title": "VCF (annotate only)",
+              "pattern": "\\.vcf\\.gz$"
+            },
+            "tbi": {
+              "type": "string",
+              "format": "file-path",
+              "title": "VCF Index",
+              "pattern": "\\.vcf\\.gz\\.tbi$"
+            },
+            "seq_platform": {
+              "type": "string",
+              "title": "Platform",
+              "description": "FASTQ rows only; blank uses the form's setting",
+              "pattern": "^\\S*$"
+            },
+            "seq_center": {
+              "type": "string",
+              "title": "Center",
+              "description": "FASTQ rows only; blank uses the form's setting",
+              "pattern": "^\\S*$"
+            }
+          },
+          "required": ["sample"]
+        }
+      }
+    }
+  }
+}

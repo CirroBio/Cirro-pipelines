@@ -4,6 +4,8 @@
     "hutch-pacbio-hifi-16S",
     "process-nf-core-bacass-long-read-2-1-0",
     "process-nf-core-bacass-hybrid-2-1-0",
+    "process-nf-core-mag-5-5",
+    "process-nf-core-ampliseq-3-1",
     "process-nf-core-taxprofiler-2-0-1"
   ],
   "name": "Long Read Sequencing (FASTQ)",

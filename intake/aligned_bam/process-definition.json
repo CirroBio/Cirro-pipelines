@@ -1,6 +1,7 @@
 {
   "id": "ingest_aligned_bam",
   "childProcessIds": [
+    "process-nf-core-hlatyping-2-2-0",
     "process-nf-core-sarek-call-variants-3-2",
     "process-nf-core-sarek-call-variants-3-3"
   ],

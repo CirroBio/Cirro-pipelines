@@ -460,7 +460,7 @@ def require_analysis_type_binding(ds: PreprocessDataset):
     )
 
 
-_DEFAULT_WORKFLOW_VERSION = "3.8.1"
+_DEFAULT_WORKFLOW_VERSION = "3.12.0"
 
 # Params that the extra JSON input field must never override.
 # Includes both Cirro framework params (input/outdir) and Cirro-computed values
