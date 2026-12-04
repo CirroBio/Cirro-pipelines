@@ -1,0 +1,12 @@
+{
+  "outdir": "$.dataset.dataPath",
+  "input": "$.structuredInputs.pipeline_samplesheet.path",
+  "genome": "$.dataset.params.reference.genome",
+  "genomes_base": "$.referencesBucketUri|/rnafusion/4.2",
+  "no_cosmic": true,
+  "tools": "$.dataset.params.tool_selection.tools",
+  "reports": "$.dataset.params.tool_selection.reports",
+  "tools_cutoff": "$.dataset.params.tool_selection.tools_cutoff",
+  "trim": "$.dataset.params.processing.trim",
+  "qc": "$.dataset.params.processing.qc"
+}

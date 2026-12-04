@@ -8,6 +8,7 @@
     "process-nf-core-bacass-short-read-2-1-0",
     "process-nf-core-bacass-hybrid-2-1-0",
     "process-hutch-filter-paired-dnaseq-1-0",
+    "process-nf-core-hlatyping-2-2-0",
     "process-nf-core-methylseq-4-2",
     "process-hutch-fastqc-1_0",
     "process-nf-core-fastquorum-1",
@@ -25,7 +26,11 @@
     "hutch-gig-map-align-reads-1-0",
     "hutch-gig-map-align-pangenome-1-0",
     "hutch-sourmash-tax",
-    "process-nf-core-mag-3_0"
+    "process-nf-core-mag-3_0",
+    "process-nf-core-mag-5-5",
+    "process-nf-core-taxprofiler-2-0-1",
+    "process-nf-core-oncoanalyser-wgts-3-0-0",
+    "process-nf-core-oncoanalyser-targeted-3-0-0"
   ],
   "name": "Paired DNAseq (FASTQ)",
   "desc": "FASTQ files generated from paired-end sequencing of DNA libraries",

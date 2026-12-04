@@ -1,0 +1,8 @@
+{
+  "outdir": "$.dataset.dataPath",
+  "input": "$.structuredInputs.pipeline_samplesheet.path",
+  "mode": "wgts",
+  "genome": "GRCh38_hmf",
+  "sequencing_platform": "$.dataset.params.sequencing_platform",
+  "oncoanalyser_references_base": "$.referencesBucketUri|/oncoanalyser/3.0.0/"
+}

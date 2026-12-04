@@ -2,7 +2,8 @@
   "id": "process-nf-core-rnaseq-3_1",
   "childProcessIds": [
     "process-hutch-bulk-rna-lymphocyctes-1_0",
-    "process-nf-core-differentialabundance-2_0"
+    "process-nf-core-differentialabundance-2_0",
+    "process-nf-core-rnavar-1-3-0"
   ],
   "dataType": "Gene Expression Summary (nf-core/rnaseq)",
   "name": "Quantify Gene Expression (nf-core/rnaseq)",
@@ -15,7 +16,8 @@
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",
     "uri": "nf-core/rnaseq",
-    "version": "User Defined"
+    "version": "User Defined",
+    "executorVersion": "25.10.4"
   },
   "allowMultipleSources": true,
   "usesSampleSheet": false,

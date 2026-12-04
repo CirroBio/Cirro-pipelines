@@ -1,0 +1,120 @@
+{
+  "ui": {},
+  "form": {
+    "title": "Cancer Panel Analysis (nf-core/oncoanalyser)",
+    "type": "object",
+    "required": ["input", "panel"],
+    "properties": {
+      "input": {
+        "title": "Samples",
+        "description": "One row per file or folder. A patient's tumor DNA, optional normal DNA and optional tumor RNA rows share a Group. A FASTQ pair is one row (R1 and R2); Info sets library_id:<id>;lane:<n> when a sample has several pairs (defaults: the sample name, lanes 001, 002, ...). BAMs and CRAMs must be aligned to the panel's Hartwig genome (GRCh37_hmf for TSO500). To start from an earlier run, add rows for its outputs (redux_dir, purple_dir, ...) for the same samples.",
+        "type": "string",
+        "schema": "pipeline_samplesheet"
+      },
+      "panel": {
+        "title": "Panel",
+        "description": "TSO500 runs on GRCh37: oncoanalyser 3.0.0 has no GRCh38 TSO500 resources.",
+        "type": "string",
+        "enum": ["tso500", "custom"],
+        "enumNames": ["Illumina TSO500 (built in, GRCh37)", "Custom panel (your own resource files)"],
+        "default": "tso500"
+      },
+      "sequencing_platform": {
+        "title": "Sequencing Platform",
+        "type": "string",
+        "enum": ["illumina", "sbx", "ultima"],
+        "enumNames": ["Illumina", "Roche SBX", "Ultima"],
+        "default": "illumina"
+      }
+    },
+    "dependencies": {
+      "panel": {
+        "oneOf": [
+          {
+            "properties": {
+              "panel": {"enum": ["tso500"]}
+            }
+          },
+          {
+            "properties": {
+              "panel": {"enum": ["custom"]},
+              "genome": {
+                "title": "Genome",
+                "description": "The genome your panel resources were made for",
+                "type": "string",
+                "enum": ["GRCh38_hmf", "GRCh37_hmf"],
+                "enumNames": ["Homo sapiens (GRCh38, Hartwig)", "Homo sapiens (GRCh37, Hartwig)"],
+                "default": "GRCh38_hmf"
+              },
+              "custom_panel_resources": {
+                "title": "Panel Resources Folder",
+                "description": "A folder holding the panel's files, found by name: driver_genes*.tsv or DriverGenePanel*.tsv, one .bed(.gz), cobalt_normalisation*.tsv or *region_normalisation*.tsv, pon_artefacts*.tsv(.gz) or *somatic_artefacts*.tsv(.gz); for RNA also tpm_normalisation*.csv or *gene_normalisation*.csv, *exp_counts*.csv and *exp_gc_ratios*.csv; optionally ms_model_error_rates*.tsv and known_umis*.tsv. Made with oncoanalyser's panel_resource_creation mode.",
+                "type": "string",
+                "format": "directory-path"
+              },
+              "umi_type": {
+                "title": "UMI Type",
+                "description": "Sets oncoanalyser's UMI handling for this kit. MSK needs a known_umis file in the panel folder.",
+                "type": "string",
+                "enum": ["none", "twist", "kapa", "msk", "tso500"],
+                "enumNames": ["No UMIs", "Twist", "KAPA", "MSK-IMPACT", "TSO500-style (duplex delimiter +)"],
+                "default": "none"
+              }
+            },
+            "required": ["genome", "custom_panel_resources"]
+          }
+        ]
+      }
+    }
+  },
+  "structuredInputs": {
+    "pipeline_samplesheet": {
+      "fileFormat": "CSV",
+      "schema": {
+        "title": "Samples",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "group_id": {"type": "string", "title": "Group", "pattern": "^\\S+$"},
+            "subject_id": {"type": "string", "title": "Subject (default: Group)", "pattern": "^\\S*$"},
+            "sample_id": {"type": "string", "title": "Sample", "pattern": "^\\S+$"},
+            "sample_type": {
+              "type": "string",
+              "title": "Sample Type",
+              "enum": ["tumor", "normal", "tumor_normal"],
+              "enumNames": ["Tumor", "Normal", "Tumor/normal (earlier joint outputs)"]
+            },
+            "sequence_type": {
+              "type": "string",
+              "title": "Sequence Type",
+              "enum": ["dna", "rna", "dna_rna"],
+              "enumNames": ["DNA", "RNA", "DNA + RNA (earlier SAGE append or LILAC outputs)"]
+            },
+            "filetype": {
+              "type": "string",
+              "title": "File Type",
+              "enum": [
+                "fastq", "bam", "cram", "bai", "crai", "bam_redux", "cram_redux", "redux_dir",
+                "amber_dir", "bamtools_dir", "cobalt_dir", "esvee_dir", "isofox_dir", "lilac_dir",
+                "linx_anno_dir", "linx_plot_dir", "pave_dir", "peach_dir", "purple_dir", "qsee_dir",
+                "sage_append_dir", "sage_dir", "sage_plot_dir"
+              ],
+              "enumNames": [
+                "FASTQ pair", "BAM", "CRAM", "BAM index (BAI)", "CRAM index (CRAI)", "REDUX BAM", "REDUX CRAM", "REDUX folder",
+                "AMBER folder", "BamTools folder", "COBALT folder", "ESVEE folder", "Isofox folder", "LILAC folder",
+                "LINX annotation folder", "LINX plot folder", "PAVE folder", "PEACH folder", "PURPLE folder", "QSee folder",
+                "SAGE append folder", "SAGE folder", "SAGE plot folder"
+              ]
+            },
+            "info": {"type": "string", "title": "Info", "pattern": "^\\S*$"},
+            "filepath": {"type": "string", "format": "path", "title": "File or Folder (FASTQ R1)"},
+            "filepath_2": {"type": "string", "format": "file-path", "title": "FASTQ R2", "pattern": "\\.f(ast)?q(\\.gz)?$"}
+          },
+          "required": ["group_id", "sample_id", "sample_type", "sequence_type", "filetype", "filepath"]
+        }
+      }
+    }
+  }
+}

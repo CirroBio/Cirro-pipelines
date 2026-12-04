@@ -1,0 +1,94 @@
+{
+  "form": {
+    "type": "object",
+    "required": ["input"],
+    "properties": {
+      "input": {
+        "title": "Samples",
+        "description": "One row per FASTQ file, pair of FASTQ files, or BAM. Rows that share a sample name are merged.",
+        "type": "string",
+        "schema": "pipeline_samplesheet"
+      },
+      "optitype_options": {
+        "title": "OptiType Options",
+        "type": "object",
+        "properties": {
+          "enumerations": {
+            "title": "Number of solutions to report",
+            "description": "Reports the best solution and the next-best ones, ranked",
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "beta": {
+            "title": "Homozygosity penalty (beta)",
+            "description": "Weight of the regularisation term that favours homozygous calls; OptiType's default suits most data",
+            "type": "number",
+            "minimum": 0,
+            "default": 0.009
+          },
+          "save_merged_fastq": {
+            "title": "Save the merged FASTQs of samples with several runs",
+            "type": "boolean",
+            "default": false
+          }
+        }
+      }
+    }
+  },
+  "ui": {},
+  "structuredInputs": {
+    "pipeline_samplesheet": {
+      "fileFormat": "CSV",
+      "defaultSourceFile": "samplesheet.csv",
+      "schema": {
+        "title": "Samples",
+        "description": "Give FASTQ (R1, and R2 for paired-end) or a BAM in each row, not both. A BAM is converted back to reads, so any alignment works.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "sample": {
+              "type": "string",
+              "title": "Sample",
+              "pattern": "^\\S+$",
+              "errorMessage": "Sample name must be provided and cannot contain spaces"
+            },
+            "fastq_1": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R1)",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fq.gz or .fastq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "fastq_2": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R2)",
+              "description": "Leave blank for single-end reads",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fq.gz or .fastq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "bam": {
+              "type": "string",
+              "format": "file-path",
+              "title": "BAM",
+              "description": "Instead of FASTQ",
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.bam$",
+              "errorMessage": "Must be a .bam file with no spaces in its name"
+            },
+            "seq_type": {
+              "type": "string",
+              "title": "Sequencing Type",
+              "description": "Selects the HLA reference reads are mapped to",
+              "enum": ["dna", "rna"],
+              "enumNames": ["DNA", "RNA"]
+            }
+          },
+          "required": ["sample", "seq_type"]
+        }
+      }
+    }
+  }
+}
