@@ -12,13 +12,13 @@
             "type": "boolean",
             "title": "Somatic small variants (SNV/indel)",
             "description": "Call somatic small variants with ClairS, or with ClairS-TO when no normal sample is given.",
-            "default": false
+            "default": true
           },
           "sv": {
             "type": "boolean",
             "title": "Somatic structural variants (SV)",
             "description": "Call somatic structural variants with Severus.",
-            "default": false
+            "default": true
           },
           "mod": {
             "type": "boolean",

@@ -1,0 +1,32 @@
+{
+    "id": "process-epi2me-wf-clone-validation-1",
+    "childProcessIds": [],
+    "parentProcessIds": ["custom_dataset", "nanopore_fastq"],
+    "dataType": "Plasmid Clone Validation (Nanopore)",
+    "name": "Plasmid Clone Validation (wf-clone-validation/v1.8.4)",
+    "desc": "De novo assembly and validation of plasmid clones from Nanopore sequencing using the EPI2ME wf-clone-validation workflow. Assembles each sample with Flye or Canu, polishes with Medaka, annotates the construct with pLannotate, and optionally locates the insert with primers and compares the assembly with a reference.",
+    "executor": "NEXTFLOW",
+    "category": "DNA Sequencing",
+    "allowMultipleSources": true,
+    "executionModes": ["HEALTHOMICS"],
+    "usesSampleSheet": false,
+    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-nanopore-sequencing/#plasmid-clone-validation",
+    "code": {
+      "repository": "GITHUBPUBLIC",
+      "uri": "epi2me-labs/wf-clone-validation",
+      "version": "v1.8.4",
+      "script": "main.nf"
+    },
+    "computeDefaults": [
+      {
+        "executor": "NEXTFLOW",
+        "json": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-compute.config",
+        "name": "Default"
+      }
+    ],
+    "paramMapJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-input.json",
+    "preProcessScript": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/preprocess.py",
+    "formJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-form.json",
+    "webOptimizationJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-output.json",
+    "fileMappingRules": []
+  }

@@ -1,7 +1,7 @@
 {
     "id": "process-epi2me-wf-human-variation-2",
     "childProcessIds": [],
-    "parentProcessIds": ["custom_dataset", "ingest_aligned_bam"],
+    "parentProcessIds": ["custom_dataset", "ingest_aligned_bam", "ingest_unaligned_bam"],
     "dataType": "Germline Variant Calling (Nanopore)",
     "name": "Nanopore Variant Calling (wf-human-variation/v2.8.1)",
     "desc": "Germline variant calling from Nanopore sequencing data using the EPI2ME wf-human-variation workflow. This workflow performs alignment, variant calling, and annotation of structural variants (SVs), single nucleotide polymorphisms (SNPs), copy number variants (CNVs), and short tandem repeats (STRs).",
