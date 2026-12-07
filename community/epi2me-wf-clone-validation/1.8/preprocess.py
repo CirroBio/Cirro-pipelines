@@ -15,11 +15,11 @@ def drop_empty_params(ds: "PreprocessDataset"):
             ds.remove_param(key, force=True)
 
 
-def strip_fastq_slash(ds: "PreprocessDataset"):
-    """A whole dataset picked in the folder picker arrives as its data/ folder with
-    a trailing slash. Paths under it then carry `//`, and Nextflow stages a folder
-    at such a path as an empty one."""
-    ds.add_param("fastq", ds.params["fastq"].rstrip("/"), overwrite=True)
+def end_fastq_with_slash(ds: "PreprocessDataset"):
+    """HealthOmics reads an S3 value with no trailing slash as an object key, and fails
+    the run before any task when no such object exists. The workflow opens the folder
+    with file() and joins nothing onto it as text, so one slash is safe on Batch too."""
+    ds.add_param("fastq", ds.params["fastq"].rstrip("/") + "/", overwrite=True)
 
 
 def check_sample_options(ds: "PreprocessDataset"):
@@ -38,7 +38,7 @@ if __name__ == "__main__":
     ds = PreprocessDataset.from_running()
 
     drop_empty_params(ds)
-    strip_fastq_slash(ds)
+    end_fastq_with_slash(ds)
     check_sample_options(ds)
 
     # The HealthOmics pre-process Lambda reads params.json from the working directory and

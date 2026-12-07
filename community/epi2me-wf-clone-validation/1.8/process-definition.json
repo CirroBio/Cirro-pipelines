@@ -13,8 +13,8 @@
     "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-nanopore-sequencing/#plasmid-clone-validation",
     "code": {
       "repository": "GITHUBPUBLIC",
-      "uri": "epi2me-labs/wf-clone-validation",
-      "version": "v1.8.4",
+      "uri": "CirroBio/wf-clone-validation",
+      "version": "v1.8.4-cirro.1",
       "script": "main.nf"
     },
     "computeDefaults": [

@@ -54,10 +54,16 @@ class TestPreprocess(unittest.TestCase):
         self.assertEqual(ds.params["large_construct"], False)
         self.assertEqual(ds.params["trim_length"], 0)
 
-    def test_fastq_trailing_slash_is_stripped(self):
+    def test_fastq_keeps_one_trailing_slash(self):
         ds = FakeDataset({"fastq": READS})
-        preprocess.strip_fastq_slash(ds)
-        self.assertEqual(ds.params["fastq"], "s3://bucket/datasets/reads-1/data")
+        preprocess.end_fastq_with_slash(ds)
+        self.assertEqual(ds.params["fastq"], READS)
+
+    def test_fastq_gets_exactly_one_trailing_slash(self):
+        for picked in ["s3://bucket/datasets/reads-1/data", "s3://bucket/datasets/reads-1/data//"]:
+            ds = FakeDataset({"fastq": picked})
+            preprocess.end_fastq_with_slash(ds)
+            self.assertEqual(ds.params["fastq"], READS)
 
     def test_sample_and_sample_sheet_conflict(self):
         ds = FakeDataset({"sample": "pA", "sample_sheet": "s3://bucket/sheet.csv"})

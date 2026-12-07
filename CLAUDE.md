@@ -63,6 +63,14 @@ and boto3 read neither. Build paths inside the folder in `preprocess.py`, after 
 the slash, not with a `|/...` suffix in `process-input.json` (see
 `cirro/spaceranger-count/1.0/preprocess.py`).
 
+A folder passed on to the workflow as a param must keep exactly one trailing slash
+(`value.rstrip("/") + "/"`): HealthOmics reads an S3 value without one as an object key,
+and fails the run before any task starts when no such object exists. That is safe on Batch
+as long as the workflow opens the folder with `file()` or `Channel.fromPath()` rather than
+joining text onto it. A workflow that joins text (`"${params.dir}/*.xml"`) gets `//` from the
+slash and cannot run on HealthOmics without it, so fix the workflow rather than stripping
+the slash (see `community/epi2me-wf-clone-validation/1.8/preprocess.py`).
+
 ---
 
 ### One File Picker for the Whole Form
