@@ -1,7 +1,9 @@
 # Plasmid Clone Validation (wf-clone-validation/v1.8.4)
 
 De novo assembly and validation of plasmid clones from Nanopore sequencing
-([epi2me-labs/wf-clone-validation](https://github.com/epi2me-labs/wf-clone-validation))
+
+Workflow repository: [CirroBio/wf-clone-validation](https://github.com/CirroBio/wf-clone-validation),
+a fork of [epi2me-labs/wf-clone-validation](https://github.com/epi2me-labs/wf-clone-validation)
 
 Oxford Nanopore Technologies provides an analysis workflow that assembles a plasmid from
 whole-plasmid sequencing reads, without a reference. For each sample it:
@@ -48,6 +50,8 @@ Output files may be aggregated including information for all samples or provided
 
 ## Workflow source
 
-`code.uri` points at the upstream workflow, `epi2me-labs/wf-clone-validation` at `v1.8.4`.
+`code.uri` points at the CirroBio fork, `CirroBio/wf-clone-validation` at `v1.8.4-cirro.1`:
+upstream v1.8.4 with the `report` process no longer declaring a script variable named after
+its `metadata` input, which Nextflow 25.10 refuses to compile.
 `process-compute.config` pulls its `ontresearch` images from the `public.ecr.aws/cirrobio`
 mirror, because HealthOmics cannot pull bare Docker Hub names, and pins the amd64 `wf-common` tag.
