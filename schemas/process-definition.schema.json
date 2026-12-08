@@ -192,6 +192,10 @@
       "description": "Path to Sample Sheet metadata file (used for ingest processes, defaults to samplesheet.csv).",
       "type": "string"
     },
+    "requiresInternet": {
+      "description": "Whether the pipeline requires Internet access to function (only applicable to HealthOmics)",
+      "type": "boolean"
+    },
     "fileRequirementsMessage": {
       "description": "Message to show when uploading (used for ingest processes).",
       "type": "string"
