@@ -1,10 +1,10 @@
 {
   "id": "multiomics_matrices",
   "childProcessIds": [
-    "hutch-multiomics-factors-1_0",
-    "hutch-multiomics-predict-1_0",
-    "hutch-multiomics-subtypes-1_0",
-    "hutch-multiomics-associate-1_0"
+    "process-multiomics-factors-1_0",
+    "process-multiomics-predict-1_0",
+    "process-multiomics-subtypes-1_0",
+    "process-multiomics-associate-1_0"
   ],
   "name": "Multi-omics matrices",
   "desc": "A samples sheet and one feature-by-sample matrix per omics layer, in CSV or TSV format",
