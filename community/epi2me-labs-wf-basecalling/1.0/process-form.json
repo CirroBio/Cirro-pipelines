@@ -345,8 +345,8 @@
         "title": "Reference Genome",
         "description": "If provided, reads will be aligned after basecalling",
         "type": "string",
-        "pathType": "references",
-        "file": "**/genome_fasta/**/genome.fasta"
+        "format": "file-path",
+        "pattern": "\\.(fa|fasta|fna)(\\.gz)?$"
       }
     }
   },
