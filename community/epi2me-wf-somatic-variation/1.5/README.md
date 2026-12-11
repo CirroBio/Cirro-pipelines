@@ -62,10 +62,11 @@ Output files may be aggregated including information for all samples or provided
 
 ## Workflow source
 
-`code.uri` points at the CirroBio fork, `CirroBio/wf-somatic-variation` at `v1.5.1-cirro.2`:
+`code.uri` points at the CirroBio fork, `CirroBio/wf-somatic-variation` at `v1.5.1-cirro.3`:
 upstream v1.5.1 with processes changed to emit only the files they create (staged inputs are
-no longer re-declared as outputs and re-uploaded per task), and `getParams` cacheable so
-`-resume` works (epi2me-labs/wf-human-variation PR #298).
+no longer re-declared as outputs and re-uploaded per task), `getParams` cacheable so
+`-resume` works (epi2me-labs/wf-human-variation PR #298), and only BAMs the workflow aligned
+are published (upstream also publishes a copy of any input BAM read from S3).
 
 Upstream keeps `lib/` as a symlink into a `wf-human-variation` git submodule, which does not
 survive a GitHub zipball. The fork replaces both with a real `lib/` directory, vendored as a git
