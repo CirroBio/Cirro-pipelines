@@ -1,0 +1,174 @@
+{
+  "ui": {
+    "skip_tools": {
+      "ui:widget": "checkboxes"
+    }
+  },
+  "form": {
+    "title": "Rare Disease Germline Analysis (nf-core/raredisease)",
+    "type": "object",
+    "required": ["input", "analysis_type"],
+    "properties": {
+      "input": {
+        "title": "Samples",
+        "description": "One row per FASTQ pair, BAM or CRAM, against GRCh38 (GATK/Broad hg38). Samples of one family share a Case, and Father and Mother name samples of the same case. BAMs and CRAMs must be duplicate-marked and aligned to the same GRCh38. A sample with several FASTQ pairs gets lanes 1, 2, ... unless Lane is filled in.",
+        "type": "string",
+        "schema": "pipeline_samplesheet"
+      },
+      "analysis_type": {
+        "title": "Analysis Type",
+        "type": "string",
+        "enum": ["wgs", "wes", "mito"],
+        "enumNames": ["Whole genome", "Exome", "Mitochondria only"],
+        "default": "wgs"
+      },
+      "sex_source": {
+        "title": "Sex Source",
+        "description": "Where each sample's sex comes from: the Sex column, ngs-bits' estimate where the column says Unknown, or ngs-bits' estimate for every sample",
+        "type": "string",
+        "enum": ["samplesheet", "auto", "estimated"],
+        "enumNames": ["Samples table", "Estimate where unknown", "Always estimate"],
+        "default": "samplesheet"
+      },
+      "vep_filters": {
+        "title": "Candidate Gene List (optional)",
+        "description": "Text file of HGNC IDs, one per line, for the clinical variant set. Leave empty to skip the clinical set; the full research set is always written",
+        "type": "string",
+        "format": "file-path",
+        "pattern": "\\.(txt|tsv|csv|list)$"
+      },
+      "skip_tools": {
+        "title": "Skip Steps",
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "enum": [
+            "fastp", "fastqc", "tiddit", "cnvnator", "manta", "smncopynumbercaller", "mitosalt",
+            "peddy", "ngsbits", "gatkcontamination", "verifybamid", "vcf2cytosure", "vep_sv"
+          ],
+          "enumNames": [
+            "fastp read trimming", "FastQC", "TIDDIT SV calling", "CNVnator CNV calling", "Manta SV calling",
+            "SMN copy number", "MitoSAlt mitochondrial deletions", "peddy relatedness and sex check",
+            "ngs-bits sex estimate", "GATK contamination estimate", "VerifyBamID contamination estimate",
+            "vcf2cytosure", "VEP annotation of SVs"
+          ]
+        },
+        "default": []
+      },
+      "spliceai_snv": {
+        "title": "SpliceAI SNV Scores (optional, licensed)",
+        "description": "Illumina's precomputed SpliceAI scores for GRCh38, renamed spliceai_snv.vcf.gz, with its .tbi beside it. Without them SpliceAI annotations are empty",
+        "type": "string",
+        "format": "file-path",
+        "pattern": "(^|/)spliceai_snv\\.vcf\\.gz$"
+      },
+      "spliceai_indel": {
+        "title": "SpliceAI Indel Scores (optional, licensed)",
+        "description": "The matching indel file, renamed spliceai_indel.vcf.gz, with its .tbi beside it",
+        "type": "string",
+        "format": "file-path",
+        "pattern": "(^|/)spliceai_indel\\.vcf\\.gz$"
+      },
+      "cadd_resources": {
+        "title": "CADD Annotation Folder (optional, licensed)",
+        "description": "CADD's GRCh38 annotation folder, for scoring indels. Leave empty to run without CADD",
+        "type": "string",
+        "format": "directory-path"
+      },
+      "cadd_prescored": {
+        "title": "CADD Prescored Folder (optional, licensed)",
+        "description": "CADD's GRCh38 prescored indel files, used with the annotation folder",
+        "type": "string",
+        "format": "directory-path"
+      }
+    },
+    "allOf": [
+      {
+        "if": {"properties": {"analysis_type": {"const": "wgs"}}},
+        "then": {
+          "properties": {
+            "target_bed": {
+              "title": "Target BED (optional)",
+              "description": "Regions for coverage QC (Picard HsMetrics)",
+              "type": "string",
+              "format": "file-path",
+              "pattern": "\\.bed$"
+            }
+          }
+        }
+      },
+      {
+        "if": {"properties": {"analysis_type": {"const": "wes"}}},
+        "then": {
+          "required": ["target_bed"],
+          "properties": {
+            "target_bed": {
+              "title": "Target BED",
+              "description": "The capture kit's target regions on GRCh38 (chr-prefixed contigs)",
+              "type": "string",
+              "format": "file-path",
+              "pattern": "\\.bed$"
+            },
+            "run_mt_for_wes": {
+              "title": "Run Mitochondrial Analysis",
+              "description": "Call mitochondrial variants from off-target exome reads",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        }
+      }
+    ]
+  },
+  "structuredInputs": {
+    "pipeline_samplesheet": {
+      "fileFormat": "CSV",
+      "defaultSourceFile": "samplesheet.csv",
+      "schema": {
+        "title": "Samples",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "sample": {"type": "string", "title": "Sample", "pattern": "^\\S+$"},
+            "lane": {"type": "string", "title": "Lane (FASTQ, optional)", "pattern": "^\\S*$"},
+            "fastq_1": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R1)",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$"
+            },
+            "fastq_2": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R2)",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$"
+            },
+            "bam": {"type": "string", "format": "file-path", "title": "BAM", "pattern": "\\.bam$"},
+            "bai": {"type": "string", "format": "file-path", "title": "BAM Index", "pattern": "\\.bai$"},
+            "cram": {"type": "string", "format": "file-path", "title": "CRAM", "pattern": "\\.cram$"},
+            "crai": {"type": "string", "format": "file-path", "title": "CRAM Index", "pattern": "\\.crai$"},
+            "sex": {
+              "type": "string",
+              "title": "Sex",
+              "enum": ["1", "2", "0", "other"],
+              "enumNames": ["Male", "Female", "Unknown", "Other"]
+            },
+            "phenotype": {
+              "type": "string",
+              "title": "Phenotype",
+              "enum": ["2", "1", "0"],
+              "enumNames": ["Affected", "Unaffected", "Missing"]
+            },
+            "paternal_id": {"type": "string", "title": "Father (sample)", "pattern": "^\\S*$"},
+            "maternal_id": {"type": "string", "title": "Mother (sample)", "pattern": "^\\S*$"},
+            "case_id": {"type": "string", "title": "Case", "pattern": "^\\S+$"}
+          },
+          "required": ["sample", "sex", "phenotype", "case_id"]
+        }
+      }
+    }
+  }
+}
