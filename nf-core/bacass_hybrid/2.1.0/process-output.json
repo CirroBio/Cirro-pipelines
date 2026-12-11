@@ -47,7 +47,7 @@
                       "delimiter": "\t"
                   }
               },
-              "source": "$data_directory/**prokka/[sample]/[sampleB]/[sampleC].tsv",
+              "source": "$data_directory/annotation/prokka/[sample]/[sampleB].tsv",
               "target": "Prokka_annotations.parquet",
               "concat": [
                   {
