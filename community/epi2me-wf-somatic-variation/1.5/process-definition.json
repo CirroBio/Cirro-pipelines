@@ -19,7 +19,7 @@
     "code": {
       "repository": "GITHUBPUBLIC",
       "uri": "CirroBio/wf-somatic-variation",
-      "version": "v1.5.1-cirro.2",
+      "version": "v1.5.1-cirro.3",
       "script": "main.nf"
     },
     "computeDefaults": [
