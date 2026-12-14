@@ -4,7 +4,8 @@ preprocess.py imports the Cirro SDK and boto3 only when it runs, so this is a pl
 `python -m unittest` that needs pandas and nothing else.
 
 The contrasts are the structured input Cirro writes from the run form: a CSV with CRLF
-line endings, a header from the form's columns, and one row per contrast. The sample
+line endings, a header from the columns the submitted rows carry, and one row per
+contrast. An optional column no row carries, such as blocking, is left out. The sample
 metadata is a CSV or TSV the user picks, with any columns.
 """
 import importlib.util
@@ -67,6 +68,12 @@ class CheckContrasts(unittest.TestCase):
             contrasts("treated_vs_control,condition,control,treated,", "blocked,condition,control,treated,batch"),
             SAMPLE_METADATA,
         )
+
+    def test_table_without_blocking_column_passes(self):
+        table = preprocess.read_contrasts(
+            io.StringIO("id,variable,reference,target\r\ntreated_vs_control,condition,control,treated\r\n")
+        )
+        preprocess.check_contrasts(table, SAMPLE_METADATA)
 
     def test_repeated_id_fails(self):
         with self.assertRaisesRegex(ValueError, "repeated: c1"):

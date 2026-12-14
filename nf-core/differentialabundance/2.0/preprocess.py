@@ -66,7 +66,9 @@ def check_contrasts(contrasts: pd.DataFrame, sample_metadata: pd.DataFrame):
         for value in (contrast.reference, contrast.target):
             if value not in values:
                 problems.append(f"{contrast.id}: no sample has {contrast.variable} = {value}")
-        for column in filter(None, contrast.blocking.split(";")):
+        # blocking is optional, and Cirro writes only the columns the submitted rows
+        # carry, so a table no one gave blocking columns has no blocking column
+        for column in filter(None, getattr(contrast, "blocking", "").split(";")):
             if column not in sample_metadata.columns:
                 problems.append(f"{contrast.id}: no blocking column {column} in the sample metadata")
     if problems:
