@@ -14,7 +14,7 @@ Workflow Engine: Nextflow
 Category: DNA Sequencing
 
 
-Documentation: [https://docs.cirro.bio/pipelines/catalog-dna-sequencing/#dna-variant-calling-nf-coresarek](https://docs.cirro.bio/pipelines/catalog-dna-sequencing/#dna-variant-calling-nf-coresarek)
+Documentation: [https://cirro.bio/docs/analyze/catalog/dna-sequencing/#dna-variant-calling-nf-coresarek](https://cirro.bio/docs/analyze/catalog/dna-sequencing/#dna-variant-calling-nf-coresarek)
 
 
 Source: [nf-core/sarek](nf-core/sarek)
