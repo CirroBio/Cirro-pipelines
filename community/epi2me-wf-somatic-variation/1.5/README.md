@@ -62,11 +62,13 @@ Output files may be aggregated including information for all samples or provided
 
 ## Workflow source
 
-`code.uri` points at the CirroBio fork, `CirroBio/wf-somatic-variation` at `v1.5.1-cirro.3`:
+`code.uri` points at the CirroBio fork, `CirroBio/wf-somatic-variation` at `v1.5.1-cirro.5`:
 upstream v1.5.1 with processes changed to emit only the files they create (staged inputs are
 no longer re-declared as outputs and re-uploaded per task), `getParams` cacheable so
 `-resume` works (epi2me-labs/wf-human-variation PR #298), and only BAMs the workflow aligned
-are published (upstream also publishes a copy of any input BAM read from S3).
+are published (upstream also publishes a copy of any input BAM read from S3). Small variants are
+called with HKU-BAL ClairS and ClairS-TO v0.5.1 instead of ONT's ClairS 0.2.0 build, which adds
+models for Dorado `dna_r10.4.1_e8.2_400bps_hac@v6.0.0`.
 
 Upstream keeps `lib/` as a symlink into a `wf-human-variation` git submodule, which does not
 survive a GitHub zipball. The fork replaces both with a real `lib/` directory, vendored as a git
@@ -80,3 +82,8 @@ the workflow's bare Docker Hub images into `public.ecr.aws/cirrobio`. Every tag 
 workflow's `nextflow.config` must exist under `public.ecr.aws/cirrobio/ontresearch/`, staged as a
 single amd64 manifest — a multi-arch index resolves to the wrong architecture through the
 HealthOmics image cache.
+
+The two ClairS images are the exception: the fork names them in full, so the rewrite leaves them
+alone. They are built from the fork's `docker/clairs` and `docker/clairs-to` and pushed as
+`public.ecr.aws/cirrobio/clairs` and `public.ecr.aws/cirrobio/clairs-to` with
+`docker build --platform linux/amd64 --provenance=false`.
