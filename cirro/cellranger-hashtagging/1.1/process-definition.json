@@ -10,7 +10,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "10X",
   "category": "Single-Cell Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-single-cell/#cellranger-hashtagging",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/single-cell/#cellranger-hashtagging",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/nf-cellranger-tools",

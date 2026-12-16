@@ -9,7 +9,7 @@
   "name": "Paired 16S (FASTQ)",
   "desc": "FASTQ files generated from paired-end sequencing of 16S amplicons (optional index reads)",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/",
   "code": {
     "repository": "NA",
     "uri": ""

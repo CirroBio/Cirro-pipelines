@@ -9,7 +9,7 @@
     "executor": "NEXTFLOW",
     "category": "DNA Sequencing",
     "pipelineTypeOverride": "GATK",
-    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#funcotator-variant-annotation-gatk",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#funcotator-variant-annotation-gatk",
     "code": {
       "repository": "GITHUBPUBLIC",
       "script": "main.nf",

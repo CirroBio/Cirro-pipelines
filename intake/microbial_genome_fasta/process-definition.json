@@ -13,7 +13,7 @@
   "name": "Microbial Genome (FASTA)",
   "desc": "Nucleotide sequence of one or more microbial genomes",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/",
   "code": {
     "repository": "NA",
     "uri": ""

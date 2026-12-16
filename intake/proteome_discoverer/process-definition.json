@@ -4,7 +4,7 @@
   "name": "Proteome Discoverer Results",
   "desc": "Analysis files produced using the Thermo Scientific Proteome Discoverer software",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-proteomics/",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/proteomics/",
   "code": {
     "repository": "NA",
     "uri": ""

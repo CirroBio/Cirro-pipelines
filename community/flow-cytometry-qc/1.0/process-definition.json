@@ -6,7 +6,7 @@
   "desc": "Quality control analysis of flow cytometry data",
   "category": "Flow Cytometry",
   "executor": "NEXTFLOW",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-flow-cytometry/#automated-quality-control-analysis",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/flow-cytometry/#automated-quality-control-analysis",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "FredHutch/nf-flow-cytometry-qc",

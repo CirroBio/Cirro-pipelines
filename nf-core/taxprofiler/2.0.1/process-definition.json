@@ -7,7 +7,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "nf-core",
   "category": "Microbial Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis/#taxonomic-profiling-nf-coretaxprofiler",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#taxonomic-profiling-nf-coretaxprofiler",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

@@ -9,7 +9,7 @@
   "desc": "Identify cells from microscopy image using the StarDist analysis module from QuPath",
   "executor": "NEXTFLOW",
   "category": "Image Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-spatial-analysis/#cell-segmentation-stardist",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/spatial-analysis/#cell-segmentation-stardist",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/nf-cell-segment",

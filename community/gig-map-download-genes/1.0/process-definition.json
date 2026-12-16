@@ -9,7 +9,7 @@
     "desc": "Fetch the amino acid sequences for all genes contained in a set of NCBI genomes (FASTA)",
     "executor": "NEXTFLOW",
     "category": "Microbial Analysis",
-    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis/#download-genomes",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#download-genomes",
     "code": {
         "repository": "GITHUBPUBLIC",
         "script": "download_genes.nf",

@@ -10,7 +10,7 @@
     "allowMultipleSources": true,
     "executionModes": ["HEALTHOMICS"],
     "usesSampleSheet": false,
-    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-nanopore-sequencing/#nanopore-variant-calling",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/nanopore-sequencing/#nanopore-variant-calling",
     "code": {
       "repository": "GITHUBPUBLIC",
       "uri": "CirroBio/wf-human-variation",

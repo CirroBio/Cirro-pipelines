@@ -9,7 +9,7 @@
   "executor": "CROMWELL",
   "pipelineTypeOverride": "GATK",
   "category": "DNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#gatk-variant-discovery-pre-processing",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#gatk-variant-discovery-pre-processing",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "processing-for-variant-discovery-gatk4.wdl",

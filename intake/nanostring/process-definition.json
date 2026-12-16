@@ -6,7 +6,7 @@
   "name": "Nanostring nCounter (RCC)",
   "desc": "Output files produced by the Nanostring nCounter platform",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-rna-sequencing/#nanostring-ncounter-nf-corenanostring",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/rna-sequencing/#nanostring-ncounter-nf-corenanostring",
   "code": {
     "repository": "NA",
     "uri": ""

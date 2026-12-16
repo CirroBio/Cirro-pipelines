@@ -6,7 +6,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "nf-core",
   "category": "DNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#methylation-bisulfite-sequencing-nf-coremethylseq",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#methylation-bisulfite-sequencing-nf-coremethylseq",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

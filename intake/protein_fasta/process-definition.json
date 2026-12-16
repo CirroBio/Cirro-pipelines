@@ -4,7 +4,7 @@
   "name": "Protein Sequence(s) (FASTA)",
   "desc": "Protein sequence(s) in amino acid FASTA format",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/",
   "code": {
     "repository": "NA",
     "uri": ""

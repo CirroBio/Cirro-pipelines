@@ -9,7 +9,7 @@
   "allowMultipleSources": true,
   "pipelineTypeOverride": "Community",
   "category": "Quality Control",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-quality-control/#quality-control-fastqc",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/quality-control/#quality-control-fastqc",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

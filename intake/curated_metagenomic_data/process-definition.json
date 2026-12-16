@@ -6,7 +6,7 @@
   "name": "Curated Metagenomic Data",
   "desc": "Data tables produced by the curatedMetagenomicData project",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#curated-metagenomic-data",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#curated-metagenomic-data",
   "code": {
     "repository": "NA",
     "uri": ""

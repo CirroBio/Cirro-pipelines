@@ -15,7 +15,7 @@
   "name": "10X Single-Cell (FASTQ)",
   "desc": "FASTQ files generated from the 10X single-cell sequencing platform",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-single-cell/",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/single-cell/",
   "code": {
     "repository": "NA",
     "uri": ""

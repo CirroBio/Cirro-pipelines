@@ -10,7 +10,7 @@
   "executor": "NEXTFLOW",
   "executionModes": ["STANDARD", "HEALTHOMICS"],
   "category": "Single-Cell Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-single-cell/#cellranger-gene-expression",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/single-cell/#cellranger-gene-expression",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/nf-cellranger-tools",

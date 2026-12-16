@@ -7,7 +7,7 @@
   "executor": "NEXTFLOW",
   "executionModes": ["STANDARD", "HEALTHOMICS"],
   "category": "Spatial Transcriptomics",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-spatial-analysis/#visium-spatial-transcriptomics",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/spatial-analysis/#visium-spatial-transcriptomics",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/nf-cellranger-tools",

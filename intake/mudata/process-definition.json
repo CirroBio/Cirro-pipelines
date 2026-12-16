@@ -6,7 +6,7 @@
   "name": "MuData (h5mu)",
   "desc": "Muon multimodal dataset in h5mu format",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-single-cell/",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/single-cell/",
   "code": {
     "repository": "NA",
     "uri": ""

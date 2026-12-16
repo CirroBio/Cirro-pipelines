@@ -5,7 +5,7 @@
     "desc": "Identify those genomes which contain an operon of interest",
     "executor": "NEXTFLOW",
     "category": "Microbial Analysis",
-    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis/#operon-contextulization-across-prokaryotes-to-uncover-synteny-octapus",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#operon-contextulization-across-prokaryotes-to-uncover-synteny-octapus",
     "code": {
         "repository": "GITHUBPUBLIC",
         "script": "main.nf",

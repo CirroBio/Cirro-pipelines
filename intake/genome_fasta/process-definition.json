@@ -6,7 +6,7 @@
   "name": "Nucleotide Sequences (FASTA)",
   "desc": "Genomic sequence(s) in nucleotide FASTA format",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/",
   "code": {
     "repository": "NA",
     "uri": ""

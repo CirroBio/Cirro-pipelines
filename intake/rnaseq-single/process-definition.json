@@ -11,7 +11,7 @@
   "name": "Single-End RNAseq (FASTQ)",
   "desc": "FASTQ files generated from single-end sequencing of RNA libraries",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-rna-sequencing/",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/rna-sequencing/",
   "code": {
     "repository": "NA",
     "uri": ""

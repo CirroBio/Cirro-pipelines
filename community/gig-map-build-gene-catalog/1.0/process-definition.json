@@ -7,7 +7,7 @@
     "executor": "NEXTFLOW",
     "executionModes": ["STANDARD", "HEALTHOMICS"],
     "category": "Microbial Analysis",
-    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis/#build-gene-catalog-gig-mapdeduplicate",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#build-gene-catalog-gig-mapdeduplicate",
     "code": {
         "repository": "GITHUBPUBLIC",
         "script": "deduplicate.nf",

@@ -7,7 +7,7 @@
   "desc": "Identification of microbial sequences within WGS datasets by alignment to the MetaPhlAn database",
   "executor": "NEXTFLOW",
   "category": "Microbial Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#taxonomic-classification-metaphlan4",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#taxonomic-classification-metaphlan4",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "FredHutch/metaphlan-nf",

@@ -11,7 +11,7 @@
   "name": "Long Read Sequencing (FASTQ)",
   "desc": "FASTQ files generated from PacBio or Oxford Nanopore Sequencing",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/",
   "code": {
     "repository": "NA",
     "uri": ""

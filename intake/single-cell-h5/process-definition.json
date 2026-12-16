@@ -4,7 +4,7 @@
   "name": "Single-Cell Dataset (Loom, Anndata, or Seurat)",
   "desc": "Single-cell datasets saved in Loom (.loom), Anndata (.h5ad), or Seurat (.h5seurat/.rds) formats",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-single-cell/",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/single-cell/",
   "code": {
     "repository": "NA",
     "uri": ""

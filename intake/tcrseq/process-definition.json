@@ -4,7 +4,7 @@
   "name": "TCRseq / BCRseq (Paired FASTQ)",
   "desc": "FASTQ files generated from sequencing of TCR/BCR loci",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/",
   "code": {
     "repository": "NA",
     "uri": ""

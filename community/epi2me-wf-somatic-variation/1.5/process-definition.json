@@ -15,7 +15,7 @@
     "allowMultipleSources": true,
     "executionModes": ["HEALTHOMICS"],
     "usesSampleSheet": false,
-    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-nanopore-sequencing/#nanopore-somatic-variant-calling",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/nanopore-sequencing/#nanopore-somatic-variant-calling",
     "code": {
       "repository": "GITHUBPUBLIC",
       "uri": "CirroBio/wf-somatic-variation",

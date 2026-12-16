@@ -9,7 +9,7 @@
   "desc": "Generate visualizations of multiplexed tissue imaging datasets. Initially developed for the HTAN Data Portal.",
   "executor": "NEXTFLOW",
   "category": "Image Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-image-analysis/#multiplexed-tissue-image-analysis-sage-bionetworks",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/image-analysis/#multiplexed-tissue-image-analysis-sage-bionetworks",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",
