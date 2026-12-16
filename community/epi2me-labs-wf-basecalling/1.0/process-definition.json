@@ -17,8 +17,8 @@
   "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-nanopore-sequencing/#nanopore-basecalling-dorado",
   "code": {
     "repository": "GITHUBPUBLIC",
-    "uri": "epi2me-labs/wf-basecalling",
-    "version": "v1.5.9",
+    "uri": "CirroBio/wf-basecalling",
+    "version": "v1.5.9-cirro.1",
     "script": "main.nf"
   },
   "computeDefaults": [
