@@ -6,7 +6,7 @@
   "name": "Relative Abundance Table (CSV)",
   "desc": "Tabular file summarizing relative abundance data",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-statistical-analysis/#relative-abundance-table",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/statistical-analysis/#relative-abundance-table",
   "code": {
     "repository": "NA",
     "uri": ""

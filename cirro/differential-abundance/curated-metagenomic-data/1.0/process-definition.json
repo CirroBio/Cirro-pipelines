@@ -6,7 +6,7 @@
     "desc": "Identify organisms which are differentially abundant between groups of microbiome samples",
     "executor": "NEXTFLOW",
     "category": "Statistical Analysis",
-    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#differential-abundance-analysis",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#differential-abundance-analysis",
     "code": {
         "repository": "GITHUBPUBLIC",
         "script": "curatedMetagenomicData.nf",

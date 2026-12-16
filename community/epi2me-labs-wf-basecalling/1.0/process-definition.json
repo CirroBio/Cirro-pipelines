@@ -14,7 +14,7 @@
   "category": "DNA Sequencing",
   "allowMultipleSources": true,
   "usesSampleSheet": false,
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-nanopore-sequencing/#nanopore-basecalling-dorado",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/nanopore-sequencing/#nanopore-basecalling-dorado",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/wf-basecalling",

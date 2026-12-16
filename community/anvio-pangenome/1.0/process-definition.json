@@ -7,7 +7,7 @@
     "executor": "NEXTFLOW",
     "executionModes": ["STANDARD", "HEALTHOMICS"],
     "category": "Microbial Analysis",
-    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#microbial-pangenome-anvio",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#microbial-pangenome-anvio",
     "code": {
         "repository": "GITHUBPUBLIC",
         "script": "main.nf",

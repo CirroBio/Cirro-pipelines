@@ -7,7 +7,7 @@
   "executor": "NEXTFLOW",
   "executionModes": ["STANDARD", "HEALTHOMICS"],
   "category": "Microbial Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#microbial-genome-annotation-prokka-gapseq",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#microbial-genome-annotation-prokka-gapseq",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "FredHutch/prokka-nf",

@@ -11,7 +11,7 @@
   "name": "VirScan (FASTQ)",
   "desc": "FASTQ files generated from VirScan analysis of peptide binding",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-targeted-sequencing/#virscan",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/targeted-sequencing/#virscan",
   "code": {
     "repository": "NA",
     "uri": ""

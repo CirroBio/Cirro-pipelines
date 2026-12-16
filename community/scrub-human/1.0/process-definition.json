@@ -32,7 +32,7 @@
   "executor": "NEXTFLOW",
   "executionModes": ["STANDARD", "HEALTHOMICS"],
   "category": "DNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#scrub-human-sequences",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#scrub-human-sequences",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "FredHutch/sra-human-scrubber-nf",

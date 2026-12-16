@@ -10,7 +10,7 @@
   "executor": "CROMWELL",
   "pipelineTypeOverride": "GATK",
   "category": "DNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#gatk-convert-paired-fastq-to-ubam",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#gatk-convert-paired-fastq-to-ubam",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "paired-fastq-to-unmapped-bam.wdl",

@@ -14,7 +14,7 @@
     "uri": "CirroBio/nf-sourmash",
     "version": "v0.1"
   },
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#taxonomic-classification-sourmash",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#taxonomic-classification-sourmash",
   "executor": "NEXTFLOW",
   "category": "Microbial Analysis",
   "allowMultipleSources": true,

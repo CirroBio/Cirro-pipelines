@@ -7,7 +7,7 @@
   "name": "Flow Cytometry (FCS)",
   "desc": "Measurements of fluorescent markers from single cells",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-flow-cytometry/",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/flow-cytometry/",
   "code": {
     "repository": "NA",
     "uri": ""

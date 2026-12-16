@@ -7,7 +7,7 @@
   "executor": "CROMWELL",
   "pipelineTypeOverride": "GATK",
   "category": "DNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#gatk-germline-short-variant-discovery",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#gatk-germline-short-variant-discovery",
   "code": {
     "repository": "AWS",
     "script": "haplotypecaller-gvcf-gatk4.wdl",

@@ -6,7 +6,7 @@
     "executor": "NEXTFLOW",
     "pipelineTypeOverride": "nf-core",
     "category": "DNA Sequencing",
-    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#generate-consensus-reads-from-umis-nf-corefastquorum",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#generate-consensus-reads-from-umis-nf-corefastquorum",
     "code": {
       "repository": "GITHUBPUBLIC",
       "script": "main.nf",

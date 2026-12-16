@@ -7,7 +7,7 @@
   "executionModes": ["STANDARD"],
   "pipelineTypeOverride": "nf-core",
   "category": "DNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#atac-seq-nf-coreatacseq",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#atac-seq-nf-coreatacseq",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

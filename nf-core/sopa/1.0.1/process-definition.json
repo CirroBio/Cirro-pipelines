@@ -13,7 +13,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "nf-core",
   "category": "Spatial Transcriptomics",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-spatial-analysis/#spatial-omics-nf-coresopa",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/spatial-analysis/#spatial-omics-nf-coresopa",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

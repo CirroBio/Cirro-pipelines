@@ -10,7 +10,7 @@
   "category": "Flow Cytometry",
   "allowMultipleSources": true,
   "usesSampleSheet": false,
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-flow-cytometry/#analyze-control-beads",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/flow-cytometry/#analyze-control-beads",
   "code": {
     "repository": "GITHUBPRIVATE",
     "uri": "CirroBio/nf-flowjo-gating",

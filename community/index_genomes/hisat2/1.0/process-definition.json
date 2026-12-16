@@ -10,7 +10,7 @@
   "executor": "NEXTFLOW",
   "executionModes": ["STANDARD", "HEALTHOMICS"],
   "category": "Reference Data",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-reference/#genome-index-hisat2",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/reference/#genome-index-hisat2",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/nf-index-genome",

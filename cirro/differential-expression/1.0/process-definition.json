@@ -14,7 +14,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "Community",
   "category": "Statistical Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-statistical-analysis/#differential-expression-analysis",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/statistical-analysis/#differential-expression-analysis",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/nf-differential-expression",

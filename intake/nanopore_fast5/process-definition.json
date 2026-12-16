@@ -6,7 +6,7 @@
   "name": "Nanopore Sequencing (FAST5)",
   "desc": "Oxford Nanopore Technologies (ONT) sequencing data in FAST5 format",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-nanopore-sequencing/#fast5-file-format",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/nanopore-sequencing/#fast5-file-format",
   "code": {
     "repository": "NA",
     "uri": ""

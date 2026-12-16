@@ -22,7 +22,7 @@
   "executionModes": ["STANDARD", "HEALTHOMICS"],
   "pipelineTypeOverride": "Community",
   "category": "Quality Control",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-quality-control/#filter-sequences",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/quality-control/#filter-sequences",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "FredHutch/star-filter-fastq",

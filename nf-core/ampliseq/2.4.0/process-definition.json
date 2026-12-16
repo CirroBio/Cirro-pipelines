@@ -9,7 +9,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "nf-core",
   "category": "Microbial Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#microbial-16s-nf-coreampliseq",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#microbial-16s-nf-coreampliseq",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

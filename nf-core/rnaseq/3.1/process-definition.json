@@ -11,7 +11,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "nf-core",
   "category": "RNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-rna-sequencing/#rnaseq-nf-corernaseq",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/rna-sequencing/#rnaseq-nf-corernaseq",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

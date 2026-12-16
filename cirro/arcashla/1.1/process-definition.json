@@ -13,7 +13,7 @@
     "desc": "Perform HLA typing from raw sequence reads using the arcasHLA utility",
     "executor": "NEXTFLOW",
     "category": "RNA Sequencing",
-    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-rna-sequencing/#hla-typing-arcashla",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/rna-sequencing/#hla-typing-arcashla",
     "code": {
         "repository": "GITHUBPUBLIC",
         "script": "main.nf",

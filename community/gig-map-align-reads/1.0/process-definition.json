@@ -9,7 +9,7 @@
   "executor": "NEXTFLOW",
   "executionModes": ["STANDARD", "HEALTHOMICS"],
   "category": "Microbial Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis/#align-to-gene-catalog-gig-mapalign_reads",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#align-to-gene-catalog-gig-mapalign_reads",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "align_reads.nf",

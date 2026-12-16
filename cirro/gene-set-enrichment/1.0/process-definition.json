@@ -10,7 +10,7 @@
   "desc": "Identification of enriched gene sets from differential expression results",
   "executor": "NEXTFLOW",
   "category": "Statistical Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-statistical-analysis/#gene-set-enrichment-analysis",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/statistical-analysis/#gene-set-enrichment-analysis",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/nf-gene-set-enrichment",

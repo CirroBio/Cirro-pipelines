@@ -7,7 +7,7 @@
   "executor": "NEXTFLOW",
   "executionModes": ["STANDARD", "HEALTHOMICS"],
   "category": "RNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-rna-sequencing/#immune-clonotypes",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/rna-sequencing/#immune-clonotypes",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "FredHutch/pw-bulk-rna-immune-clonotypes",

@@ -9,7 +9,7 @@
   "desc": "End-to-end processing pipeline for multiplexed whole slide imaging and tissue microarrays",
   "executor": "NEXTFLOW",
   "category": "Image Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-image-analysis/#mcmicro-multiple-choice-microscopy",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/image-analysis/#mcmicro-multiple-choice-microscopy",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

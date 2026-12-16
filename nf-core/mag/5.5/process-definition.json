@@ -7,7 +7,7 @@
   "executionModes": ["STANDARD"],
   "pipelineTypeOverride": "nf-core",
   "category": "Microbial Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis/#metagenome-assembled-genome-nf-coremag",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#metagenome-assembled-genome-nf-coremag",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

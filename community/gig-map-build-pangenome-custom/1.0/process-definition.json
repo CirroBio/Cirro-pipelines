@@ -6,7 +6,7 @@
     "desc": "Deduplicate and cluster the gene content of a collection of genomes",
     "executor": "NEXTFLOW",
     "category": "Microbial Analysis",
-    "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#microbial-pangenome-gig-map",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#microbial-pangenome-gig-map",
     "code": {
         "repository": "GITHUBPUBLIC",
         "script": "build_pangenome.nf",

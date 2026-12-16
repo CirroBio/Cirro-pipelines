@@ -11,7 +11,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "nf-core",
   "category": "DNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#align-reads-nf-coresarek",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#align-reads-nf-coresarek",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

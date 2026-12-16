@@ -21,7 +21,7 @@
   "desc": "Filter a set of FASTQ files, keeping the reads at the top of each file",
   "executor": "NEXTFLOW",
   "category": "RNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-rna-sequencing/#subset-rna-reads",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/rna-sequencing/#subset-rna-reads",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

@@ -7,7 +7,7 @@
   "executionModes": ["STANDARD"],
   "pipelineTypeOverride": "nf-core",
   "category": "RNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-rna-sequencing/#rna-fusion-nf-corernafusion",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/rna-sequencing/#rna-fusion-nf-corernafusion",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

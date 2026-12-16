@@ -7,7 +7,7 @@
   "executor": "NEXTFLOW",
   "executionModes": ["STANDARD", "HEALTHOMICS"],
   "category": "Microbial Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#microbial-metagenome-aligned-to-pangenome-gig-map",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#microbial-metagenome-aligned-to-pangenome-gig-map",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "align_pangenome.nf",

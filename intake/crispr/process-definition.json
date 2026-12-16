@@ -7,7 +7,7 @@
   "name": "CRISPR Screens (FASTQ)",
   "desc": "FASTQ files generated from sequencing CRISPR sgRNA libraries",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-targeted-sequencing/#crispr-screen-analysis",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/targeted-sequencing/#crispr-screen-analysis",
   "code": {
     "repository": "NA",
     "uri": ""

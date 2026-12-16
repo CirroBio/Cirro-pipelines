@@ -7,7 +7,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "nf-core",
   "category": "RNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-rna-sequencing/#small-rna-expression-nf-coresmrnaseq",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/rna-sequencing/#small-rna-expression-nf-coresmrnaseq",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

@@ -7,7 +7,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "nf-core",
   "category": "Targeted Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-targeted-sequencing/#immune-repertoire-bulk-airr-seq-nf-coreairrflow",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/targeted-sequencing/#immune-repertoire-bulk-airr-seq-nf-coreairrflow",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

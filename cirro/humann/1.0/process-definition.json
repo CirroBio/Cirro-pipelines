@@ -11,7 +11,7 @@
   "desc": "Prediction of metabolic pathways encoded by a microbial community using the HUMAnN v3 software suite",
   "executor": "NEXTFLOW",
   "category": "Microbial Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#metagenomic-pathways-humann",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#metagenomic-pathways-humann",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/nf-humann",

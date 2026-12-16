@@ -6,7 +6,7 @@
   "executor": "NEXTFLOW",
   "executionModes": ["STANDARD", "HEALTHOMICS"],
   "category": "DNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-quality-control/#source-tracking-ngscheckmate",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/quality-control/#source-tracking-ngscheckmate",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "FredHutch/nf-ngscheckmate",

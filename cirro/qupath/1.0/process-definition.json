@@ -15,7 +15,7 @@
     "HEALTHOMICS"
   ],
   "category": "Image Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-image-analysis/#qupath",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/image-analysis/#qupath",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

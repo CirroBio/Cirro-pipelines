@@ -7,7 +7,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "nf-core",
   "category": "Single-Cell Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-single-cell/#immune-repertoire-from-cell-ranger-vdj-nf-coreairrflow",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/single-cell/#immune-repertoire-from-cell-ranger-vdj-nf-coreairrflow",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

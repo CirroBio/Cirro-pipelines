@@ -33,7 +33,7 @@
   "desc": "Filter a set of FASTQ files, keeping the reads at the top of each file",
   "executor": "NEXTFLOW",
   "category": "DNA Sequencing",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#subset-dna-reads",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#subset-dna-reads",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

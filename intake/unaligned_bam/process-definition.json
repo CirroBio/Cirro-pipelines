@@ -8,7 +8,7 @@
   "name": "Unaligned BAM",
   "desc": "Genomic sequences in unaligned BAM format",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#uploading-bam-data",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#uploading-bam-data",
   "code": {
     "repository": "NA",
     "uri": ""

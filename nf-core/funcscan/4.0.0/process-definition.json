@@ -7,7 +7,7 @@
   "executor": "NEXTFLOW",
   "pipelineTypeOverride": "nf-core",
   "category": "Microbial Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis/#functional-gene-screening-nf-corefuncscan",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#functional-gene-screening-nf-corefuncscan",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

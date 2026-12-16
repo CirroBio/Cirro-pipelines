@@ -17,7 +17,7 @@
   "desc": "Project single-cell data into annotated reference space using Azimuth",
   "executor": "NEXTFLOW",
   "category": "Single-Cell Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-single-cell/#single-cell-azimuth-projection",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/single-cell/#single-cell-azimuth-projection",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

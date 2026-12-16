@@ -8,7 +8,7 @@
   "executionModes": ["STANDARD", "HEALTHOMICS"],
   "pipelineTypeOverride": "10X",
   "category": "Single-Cell Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-single-cell/#cellranger-flex",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/single-cell/#cellranger-flex",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/nf-cellranger-tools",

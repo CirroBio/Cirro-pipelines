@@ -4,7 +4,7 @@
   "name": "CRAM",
   "desc": "Genomic sequences in CRAM format",
   "executor": "INGEST",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-dna-sequencing/#uploading-bam-data",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/dna-sequencing/#uploading-bam-data",
   "code": {
     "repository": "NA",
     "uri": ""

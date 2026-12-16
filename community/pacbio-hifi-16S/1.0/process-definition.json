@@ -12,7 +12,7 @@
   },
   "allowMultipleSources": true,
   "usesSampleSheet": false,
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-microbial-analysis#pacbio-hifi-16s",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#pacbio-hifi-16s",
   "executor": "NEXTFLOW",
   "category": "Microbial Analysis",
   "computeDefaults": [

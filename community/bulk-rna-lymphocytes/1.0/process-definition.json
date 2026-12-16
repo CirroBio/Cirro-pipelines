@@ -6,7 +6,7 @@
   "desc": "Estimation of lyphocyte cell type proportional abundance from bulk RNA gene quantification.",
   "executor": "NEXTFLOW",
   "category": "Statistical Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-statistical-analysis/#lymphocyte-quantification",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/statistical-analysis/#lymphocyte-quantification",
   "code": {
     "repository": "GITHUBPUBLIC",
     "script": "main.nf",

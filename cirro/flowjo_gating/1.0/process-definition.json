@@ -9,7 +9,7 @@
   "executor": "NEXTFLOW",
   "category": "Flow Cytometry",
   "allowMultipleSources": true,
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-flow-cytometry/#apply-flowjo-gates",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/flow-cytometry/#apply-flowjo-gates",
   "code": {
     "repository": "GITHUBPRIVATE",
     "uri": "CirroBio/nf-flowjo-gating",

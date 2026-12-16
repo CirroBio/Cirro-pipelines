@@ -225,7 +225,7 @@ This is a minimal example for a Bowtie2 index process backed by `main_bowtie2.nf
   "desc": "Build a Bowtie2 index from a reference genome FASTA.",
   "executor": "NEXTFLOW",
   "category": "Reference Data",
-  "documentationUrl": "https://<DOCS_SITE>/pipelines/catalog-reference/#genome-index-bowtie2",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/reference/#genome-index-bowtie2",
 
   "code": {
     "repository": "GITHUBPUBLIC",
