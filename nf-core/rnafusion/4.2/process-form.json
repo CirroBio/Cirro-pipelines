@@ -37,8 +37,13 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "enum": ["arriba", "starfusion", "fusioncatcher", "ctatsplicing", "stringtie"],
-              "enumNames": ["Arriba", "STAR-Fusion", "FusionCatcher", "CTAT-Splicing (cancer splicing variants)", "StringTie (transcript assembly)"]
+              "oneOf": [
+                {"const": "arriba", "title": "Arriba"},
+                {"const": "starfusion", "title": "STAR-Fusion"},
+                {"const": "fusioncatcher", "title": "FusionCatcher"},
+                {"const": "ctatsplicing", "title": "CTAT-Splicing (cancer splicing variants)"},
+                {"const": "stringtie", "title": "StringTie (transcript assembly)"}
+              ]
             },
             "default": ["arriba", "starfusion"]
           },

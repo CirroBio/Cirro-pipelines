@@ -69,15 +69,10 @@
             "pattern": "^((arriba|fusioncatcher|starfusion)*,?)*$",
             "items": {
               "type": "string",
-              "enum": [
-                "arriba",
-                "fusioncatcher",
-                "starfusion"
-              ],
-              "enumNames": [
-                "Arriba",
-                "FusionCatcher",
-                "STAR-Fusion"
+              "oneOf": [
+                {"const": "arriba", "title": "Arriba"},
+                {"const": "fusioncatcher", "title": "FusionCatcher"},
+                {"const": "starfusion", "title": "STAR-Fusion"}
               ]
             },
             "uniqueItems": true

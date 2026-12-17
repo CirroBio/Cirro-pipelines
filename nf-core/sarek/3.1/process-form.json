@@ -147,25 +147,15 @@
                   "pattern": "^((cnvkit|deepvariant|freebayes|haplotypecaller|manta|mpileup|strelka|tiddit)*,?)*$",
                   "items": {
                     "type": "string",
-                    "enum": [
-                      "cnvkit",
-                      "deepvariant",
-                      "freebayes",
-                      "haplotypecaller",
-                      "manta",
-                      "mpileup",
-                      "strelka",
-                      "tiddit"
-                    ],
-                    "enumNames": [
-                      "CNVkit",
-                      "DeepVariant",
-                      "FreeBayes",
-                      "HaplotypeCaller",
-                      "Manta",
-                      "mpileup",
-                      "Strelka",
-                      "TIDDIT"
+                    "oneOf": [
+                      {"const": "cnvkit", "title": "CNVkit"},
+                      {"const": "deepvariant", "title": "DeepVariant"},
+                      {"const": "freebayes", "title": "FreeBayes"},
+                      {"const": "haplotypecaller", "title": "HaplotypeCaller"},
+                      {"const": "manta", "title": "Manta"},
+                      {"const": "mpileup", "title": "mpileup"},
+                      {"const": "strelka", "title": "Strelka"},
+                      {"const": "tiddit", "title": "TIDDIT"}
                     ]
                   },
                   "uniqueItems": true
@@ -190,27 +180,16 @@
                   "pattern": "^((ascat|controlfreec|cnvkit|freebayes|manta|msisensorpro|mutect2|strelka|tiddit)*,?)*$",
                   "items": {
                     "type": "string",
-                    "enum": [
-                      "ascat",
-                      "controlfreec",
-                      "cnvkit",
-                      "freebayes",
-                      "manta",
-                      "msisensorpro",
-                      "mutect2",
-                      "strelka",
-                      "tiddit"
-                    ],
-                    "enumNames": [
-                      "ASCAT",
-                      "Control-FREEC",
-                      "CNVkit",
-                      "FreeBayes",
-                      "Manta",
-                      "MSIsensorpro",
-                      "Mutect2",
-                      "Strelka",
-                      "TIDDIT"
+                    "oneOf": [
+                      {"const": "ascat", "title": "ASCAT"},
+                      {"const": "controlfreec", "title": "Control-FREEC"},
+                      {"const": "cnvkit", "title": "CNVkit"},
+                      {"const": "freebayes", "title": "FreeBayes"},
+                      {"const": "manta", "title": "Manta"},
+                      {"const": "msisensorpro", "title": "MSIsensorpro"},
+                      {"const": "mutect2", "title": "Mutect2"},
+                      {"const": "strelka", "title": "Strelka"},
+                      {"const": "tiddit", "title": "TIDDIT"}
                     ]
                   },
                   "uniqueItems": true
@@ -302,8 +281,10 @@
             "pattern": "^((vep|snpeff)*,?)*$",
             "items": {
               "type": "string",
-              "enum": ["vep", "snpeff"],
-              "enumNames": ["Variant Effect Predictor (VEP)", "snpEff"]
+              "oneOf": [
+                {"const": "vep", "title": "Variant Effect Predictor (VEP)"},
+                {"const": "snpeff", "title": "snpEff"}
+              ]
             },
             "uniqueItems": true
           }
