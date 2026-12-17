@@ -58,8 +58,10 @@
             "pattern": "^((vep|snpeff)*,?)*$",
             "items": {
               "type": "string",
-              "enum": ["vep", "snpeff"],
-              "enumNames": ["Variant Effect Predictor (VEP)", "snpEff"]
+              "oneOf": [
+                {"const": "vep", "title": "Variant Effect Predictor (VEP)"},
+                {"const": "snpeff", "title": "snpEff"}
+              ]
             },
             "uniqueItems": true,
             "default": ["vep", "snpeff"]

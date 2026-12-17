@@ -249,6 +249,10 @@ The top-level `"ui"` object mirrors the `form.properties` structure and contains
 }
 ```
 
+A checkbox array ignores `enumNames` on its `items` and shows the raw values, so label its
+options with `"items": {"type": "string", "oneOf": [{"const": "vep", "title": "Variant Effect Predictor (VEP)"}, ...]}`
+instead; the form still stores the `const` values.
+
 ---
 
 ### Conditional / Dependency Logic
