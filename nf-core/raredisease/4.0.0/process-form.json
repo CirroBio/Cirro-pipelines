@@ -43,15 +43,20 @@
         "uniqueItems": true,
         "items": {
           "type": "string",
-          "enum": [
-            "fastp", "fastqc", "tiddit", "cnvnator", "manta", "smncopynumbercaller", "mitosalt",
-            "peddy", "ngsbits", "gatkcontamination", "verifybamid", "vcf2cytosure", "vep_sv"
-          ],
-          "enumNames": [
-            "fastp read trimming", "FastQC", "TIDDIT SV calling", "CNVnator CNV calling", "Manta SV calling",
-            "SMN copy number", "MitoSAlt mitochondrial deletions", "peddy relatedness and sex check",
-            "ngs-bits sex estimate", "GATK contamination estimate", "VerifyBamID contamination estimate",
-            "vcf2cytosure", "VEP annotation of SVs"
+          "oneOf": [
+            {"const": "fastp", "title": "fastp read trimming"},
+            {"const": "fastqc", "title": "FastQC"},
+            {"const": "tiddit", "title": "TIDDIT SV calling"},
+            {"const": "cnvnator", "title": "CNVnator CNV calling"},
+            {"const": "manta", "title": "Manta SV calling"},
+            {"const": "smncopynumbercaller", "title": "SMN copy number"},
+            {"const": "mitosalt", "title": "MitoSAlt mitochondrial deletions"},
+            {"const": "peddy", "title": "peddy relatedness and sex check"},
+            {"const": "ngsbits", "title": "ngs-bits sex estimate"},
+            {"const": "gatkcontamination", "title": "GATK contamination estimate"},
+            {"const": "verifybamid", "title": "VerifyBamID contamination estimate"},
+            {"const": "vcf2cytosure", "title": "vcf2cytosure"},
+            {"const": "vep_sv", "title": "VEP annotation of SVs"}
           ]
         },
         "default": []
