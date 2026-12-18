@@ -44,8 +44,8 @@
               "format": "file-path",
               "title": "Assembly (FASTA)",
               "description": "Contigs shorter than 1,000 bp are dropped",
-              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.(fa|fasta|fna)(\\.gz)?$",
-              "errorMessage": "Must be a FASTA file (.fa, .fasta or .fna), optionally gzipped, with no spaces in its name"
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.(fa|fasta|fna|fsa)(\\.gz)?$",
+              "errorMessage": "Must be a FASTA file (.fa, .fasta, .fna or .fsa), optionally gzipped, with no spaces in its name"
             },
             "representative": {
               "type": "boolean",

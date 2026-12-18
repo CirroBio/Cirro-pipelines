@@ -68,7 +68,7 @@
                   },
                   "custom_database": {
                     "title": "Database Folder",
-                    "description": "Made by Build MIDAS Database, or uploaded as a MIDAS Database. It replaces the hosted database, so relative abundances are among its species only.",
+                    "description": "The folder holding genomes.tsv.tar.gz, made by Build MIDAS Database or uploaded as a MIDAS Database. It replaces the hosted database, so relative abundances are among its species only.",
                     "type": "string",
                     "format": "directory-path",
                     "process": [
