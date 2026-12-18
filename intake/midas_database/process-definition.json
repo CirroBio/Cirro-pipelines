@@ -42,13 +42,25 @@
     },
     {
       "description": "Marker Genes",
-      "min": 2,
+      "min": 1,
       "isSample": false,
       "fileNamePatterns": [
         {
           "exampleName": "markers/phyeco.tar.gz",
-          "description": "In the folders markers and markers_models",
-          "sampleMatchingPattern": "[\\S ]*phyeco\\.tar\\.gz"
+          "description": "Marker genes of each species",
+          "sampleMatchingPattern": "[\\S ]*markers/phyeco\\.tar\\.gz"
+        }
+      ]
+    },
+    {
+      "description": "Marker Gene Models",
+      "min": 1,
+      "isSample": false,
+      "fileNamePatterns": [
+        {
+          "exampleName": "markers_models/phyeco.tar.gz",
+          "description": "Cutoffs for the marker gene alignments",
+          "sampleMatchingPattern": "[\\S ]*markers_models/phyeco\\.tar\\.gz"
         }
       ]
     },

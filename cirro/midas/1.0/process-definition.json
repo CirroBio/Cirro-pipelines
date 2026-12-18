@@ -15,7 +15,8 @@
     "executorVersion": "25.10.4"
   },
   "executionModes": [
-    "STANDARD"
+    "STANDARD",
+    "HEALTHOMICS"
   ],
   "allowMultipleSources": true,
   "usesSampleSheet": false,
