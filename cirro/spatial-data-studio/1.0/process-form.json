@@ -27,7 +27,8 @@
               "ingest_spaceranger",
               "process-hutch-spaceranger-count-1-0",
               "xeniumranger-resegment-1-0",
-              "process-hutch-mcmicro-1-0"
+              "process-hutch-mcmicro-1-0",
+              "spatialdata_zarr"
             ]
           },
           "title": {
