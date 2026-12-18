@@ -1,0 +1,278 @@
+{
+  "form": {
+    "type": "object",
+    "required": [
+      "input",
+      "database"
+    ],
+    "properties": {
+      "input": {
+        "title": "Samples",
+        "description": "Metagenomic reads with adapters and host reads already removed, for example by Decontaminate Metagenome (KneadData).",
+        "type": "string",
+        "schema": "pipeline_samplesheet"
+      },
+      "database": {
+        "title": "Reference Database",
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "title": "Database Source",
+            "description": "Only species in the database can be detected.",
+            "type": "string",
+            "enum": [
+              "shared",
+              "custom"
+            ],
+            "enumNames": [
+              "Hosted by Cirro",
+              "Custom database"
+            ],
+            "default": "shared"
+          }
+        },
+        "dependencies": {
+          "source": {
+            "oneOf": [
+              {
+                "required": [
+                  "shared_database"
+                ],
+                "properties": {
+                  "source": {
+                    "const": "shared"
+                  },
+                  "shared_database": {
+                    "title": "Database",
+                    "type": "string",
+                    "enum": [
+                      "gtdb_r202"
+                    ],
+                    "enumNames": [
+                      "GTDB r202 (47,893 bacterial and archaeal species)"
+                    ],
+                    "default": "gtdb_r202"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "custom_database"
+                ],
+                "properties": {
+                  "source": {
+                    "const": "custom"
+                  },
+                  "custom_database": {
+                    "title": "Database Folder",
+                    "description": "The folder holding genomes.tsv.tar.gz, made by Build MIDAS Database or uploaded as a MIDAS Database. It replaces the hosted database, so relative abundances are among its species only.",
+                    "type": "string",
+                    "format": "directory-path",
+                    "process": [
+                      "process-cirro-midas-build-database-1-0",
+                      "midas_database"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "analysis": {
+        "title": "Analysis",
+        "type": "object",
+        "properties": {
+          "run_genes": {
+            "title": "Profile gene content",
+            "description": "Copy number and presence of each gene family in the pangenome of a species",
+            "type": "boolean",
+            "default": true
+          },
+          "run_snps": {
+            "title": "Call single nucleotide variants (SNVs)",
+            "description": "The combined SNV tables hold only alleles found in at least two samples, so they can be empty for a small study",
+            "type": "boolean",
+            "default": true
+          },
+          "min_marker_coverage": {
+            "title": "Minimum species coverage",
+            "description": "Genes and SNVs are profiled for species with at least this median coverage of their marker genes",
+            "type": "number",
+            "default": 2,
+            "minimum": 0
+          },
+          "min_unique_fraction": {
+            "title": "Minimum fraction of marker genes covered",
+            "description": "Counting only reads that match no other species",
+            "type": "number",
+            "default": 0.5,
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "alignment": {
+        "title": "Alignment",
+        "type": "object",
+        "properties": {
+          "aln_mapid": {
+            "title": "Minimum alignment identity (%)",
+            "type": "number",
+            "default": 94,
+            "minimum": 0,
+            "maximum": 100
+          },
+          "aln_cov": {
+            "title": "Minimum fraction of the read aligned",
+            "type": "number",
+            "default": 0.75,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "aln_readq": {
+            "title": "Minimum mean read quality",
+            "type": "integer",
+            "default": 20,
+            "minimum": 0
+          },
+          "genes_aln_mapq": {
+            "title": "Minimum mapping quality for genes",
+            "type": "integer",
+            "default": 0,
+            "minimum": 0
+          },
+          "snps_aln_mapq": {
+            "title": "Minimum mapping quality for SNVs",
+            "type": "integer",
+            "default": 10,
+            "minimum": 0
+          },
+          "snps_aln_baseq": {
+            "title": "Minimum base quality for SNVs",
+            "type": "integer",
+            "default": 30,
+            "minimum": 0
+          },
+          "aln_speed": {
+            "title": "Bowtie2 speed",
+            "type": "string",
+            "enum": [
+              "very-fast",
+              "fast",
+              "sensitive",
+              "very-sensitive"
+            ],
+            "default": "very-sensitive"
+          },
+          "aln_mode": {
+            "title": "Bowtie2 mode",
+            "type": "string",
+            "enum": [
+              "local",
+              "global"
+            ],
+            "default": "local"
+          }
+        }
+      },
+      "merging": {
+        "title": "Combined Tables",
+        "description": "Which samples count when the results for a species are combined across samples",
+        "type": "object",
+        "properties": {
+          "merge_genes_min_depth": {
+            "title": "Genes: minimum species depth",
+            "type": "number",
+            "default": 1,
+            "minimum": 0
+          },
+          "merge_genes_min_copy": {
+            "title": "Genes: minimum copy number to call a gene present",
+            "type": "number",
+            "default": 0.35,
+            "minimum": 0
+          },
+          "merge_genes_cluster_level": {
+            "title": "Genes: gene family identity (%)",
+            "type": "integer",
+            "enum": [
+              75,
+              80,
+              85,
+              90,
+              95,
+              99
+            ],
+            "default": 80
+          },
+          "merge_snps_min_depth": {
+            "title": "SNVs: minimum genome depth",
+            "type": "number",
+            "default": 5,
+            "minimum": 0
+          },
+          "merge_snps_min_coverage": {
+            "title": "SNVs: minimum fraction of the genome covered",
+            "type": "number",
+            "default": 0.4,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "merge_snps_min_samples": {
+            "title": "SNVs: minimum number of samples with the species",
+            "type": "integer",
+            "default": 2,
+            "minimum": 1
+          }
+        }
+      }
+    }
+  },
+  "ui": {},
+  "structuredInputs": {
+    "pipeline_samplesheet": {
+      "fileFormat": "CSV",
+      "defaultSourceFile": "samplesheet.csv",
+      "schema": {
+        "title": "Samples",
+        "description": "One row per FASTQ file or pair. Rows with the same sample name are combined.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "sample": {
+              "type": "string",
+              "title": "Sample",
+              "pattern": "^[A-Za-z0-9_.-]+$",
+              "errorMessage": "Use only letters, digits, '_', '.' and '-'"
+            },
+            "fastq_1": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R1)",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fastq.gz or .fq.gz) with no spaces in its name, not an I1/I2 index read"
+            },
+            "fastq_2": {
+              "type": "string",
+              "format": "file-path",
+              "title": "FASTQ (R2)",
+              "description": "Leave blank for single-end reads",
+              "pattern": "^(?![\\S\\s]*_I[12]_001\\.f(ast)?q\\.gz$)([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a gzipped read FASTQ (.fastq.gz or .fq.gz) with no spaces in its name, not an I1/I2 index read"
+            }
+          },
+          "required": [
+            "sample",
+            "fastq_1"
+          ]
+        }
+      }
+    }
+  }
+}
