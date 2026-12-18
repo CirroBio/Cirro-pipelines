@@ -8,7 +8,7 @@
   "desc": "Build a MIDAS v3 strain profiling database from a collection of microbial genomes",
   "executor": "NEXTFLOW",
   "category": "Reference Data",
-  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/reference/#midas-database",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/reference/#build-midas-database-midas-v3",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/nf-midas",

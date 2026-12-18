@@ -6,7 +6,7 @@
   "desc": "Profile the species, gene content and single nucleotide variants of bacterial strains in metagenomes with MIDAS v3",
   "executor": "NEXTFLOW",
   "category": "Microbial Analysis",
-  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#strain-profiling-midas",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#strain-profiling-midas-v3",
   "code": {
     "repository": "GITHUBPUBLIC",
     "uri": "CirroBio/nf-midas",

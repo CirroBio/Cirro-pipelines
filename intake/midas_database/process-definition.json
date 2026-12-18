@@ -6,7 +6,7 @@
   "name": "MIDAS Database",
   "desc": "Reference database for strain profiling with MIDAS v3, in the folder layout of the published MIDAS databases",
   "executor": "INGEST",
-  "documentationUrl": "",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/reference/#uploading-a-midas-database",
   "code": {
     "repository": "NA",
     "uri": ""
