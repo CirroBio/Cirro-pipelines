@@ -1,0 +1,38 @@
+{
+  "id": "spatialdata_zarr",
+  "childProcessIds": [
+    "process-cirro-spatial-data-studio-1-0"
+  ],
+  "name": "SpatialData (Zarr)",
+  "desc": "One or more SpatialData stores, each a .zarr folder or a .zarr.zip file",
+  "executor": "INGEST",
+  "documentationUrl": "https://spatialdata.scverse.org/en/stable/design_doc.html",
+  "code": {
+    "repository": "NA",
+    "uri": ""
+  },
+  "computeDefaults": [],
+  "paramMapJson": "",
+  "formJson": "",
+  "webOptimizationJson": "",
+  "fileRequirementsMessage": "Upload one or more SpatialData stores. A store saved as a folder (sample.zarr) is uploaded as the whole folder, and is recognized by the zarr.json (Zarr v3) or .zgroup (Zarr v2) at its top level. A store saved as a single file is named sample.zarr.zip. Each store becomes one sample, named for the store.",
+  "fileMappingRules": [
+    {
+      "description": "SpatialData stores",
+      "min": 1,
+      "isSample": true,
+      "fileNamePatterns": [
+        {
+          "exampleName": "sample.zarr.zip",
+          "description": "A store zipped into one file",
+          "sampleMatchingPattern": "(?P<sampleName>[\\S ]+)\\.zarr\\.zip"
+        },
+        {
+          "exampleName": "sample.zarr/zarr.json",
+          "description": "A store saved as a folder, found by its top-level zarr.json or .zgroup",
+          "sampleMatchingPattern": "(?:[\\S ]*/)?(?P<sampleName>[^/]+)\\.zarr/(?:zarr\\.json|\\.zgroup)"
+        }
+      ]
+    }
+  ]
+}
