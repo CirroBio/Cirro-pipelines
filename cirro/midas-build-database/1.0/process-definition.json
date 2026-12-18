@@ -1,0 +1,35 @@
+{
+  "id": "process-cirro-midas-build-database-1-0",
+  "childProcessIds": [
+    "process-cirro-midas-1-0"
+  ],
+  "dataType": "MIDAS Database (MIDAS v3)",
+  "name": "Build MIDAS Database (MIDAS v3)",
+  "desc": "Build a MIDAS v3 strain profiling database from a collection of microbial genomes",
+  "executor": "NEXTFLOW",
+  "category": "Reference Data",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/reference/#midas-database",
+  "code": {
+    "repository": "GITHUBPUBLIC",
+    "uri": "CirroBio/nf-midas",
+    "version": "main",
+    "script": "build_database.nf",
+    "executorVersion": "25.10.4"
+  },
+  "executionModes": [
+    "STANDARD"
+  ],
+  "allowMultipleSources": true,
+  "usesSampleSheet": false,
+  "computeDefaults": [
+    {
+      "executor": "NEXTFLOW",
+      "json": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-compute.config",
+      "name": "Default"
+    }
+  ],
+  "paramMapJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-input.json",
+  "preProcessScript": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/preprocess.py",
+  "formJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-form.json",
+  "webOptimizationJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-output.json"
+}

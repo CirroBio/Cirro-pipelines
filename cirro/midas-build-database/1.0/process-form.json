@@ -1,0 +1,65 @@
+{
+  "form": {
+    "type": "object",
+    "required": [
+      "genomes"
+    ],
+    "properties": {
+      "genomes": {
+        "title": "Genomes",
+        "description": "The database will hold only the species listed here.",
+        "type": "string",
+        "schema": "pipeline_genomes"
+      }
+    }
+  },
+  "ui": {},
+  "structuredInputs": {
+    "pipeline_genomes": {
+      "fileFormat": "CSV",
+      "defaultSourceFile": "genomes.csv",
+      "schema": {
+        "title": "Genomes",
+        "description": "One row per genome. Genomes with the same species name form one pangenome; they are not grouped for you.",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "genome": {
+              "type": "string",
+              "title": "Genome",
+              "description": "A unique name",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "errorMessage": "Use only letters, digits, '_', '.' and '-', starting with a letter or digit"
+            },
+            "species": {
+              "type": "string",
+              "title": "Species",
+              "pattern": "\\S",
+              "errorMessage": "Species must be provided"
+            },
+            "fasta": {
+              "type": "string",
+              "format": "file-path",
+              "title": "Assembly (FASTA)",
+              "description": "Contigs shorter than 1,000 bp are dropped",
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.(fa|fasta|fna)(\\.gz)?$",
+              "errorMessage": "Must be a FASTA file (.fa, .fasta or .fna), optionally gzipped, with no spaces in its name"
+            },
+            "representative": {
+              "type": "boolean",
+              "title": "Representative",
+              "description": "The genome SNVs are called against, one per species. Leave blank to use the first genome listed."
+            }
+          },
+          "required": [
+            "genome",
+            "species",
+            "fasta"
+          ]
+        }
+      }
+    }
+  }
+}
