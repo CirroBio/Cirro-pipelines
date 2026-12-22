@@ -19,6 +19,8 @@ KEPT_COLUMNS = {"sample", "sex", "phenotype", "paternal_id", "maternal_id", "cas
 READ_COLUMNS = ["fastq_1", "bam", "cram"]
 PER_SAMPLE_COLUMNS = ["sex", "phenotype", "paternal_id", "maternal_id"]
 NO_PARENT = "0"
+UNKNOWN_SEX = "0"
+KNOWN_SEXES = ["1", "2"]
 
 # The shared set under raredisease_references_base, laid out by the staging jobs
 # (pipelines/raredisease/stage_*.sh in the nf-core expansion notes)
@@ -135,6 +137,7 @@ def prepare_samplesheet(table: pd.DataFrame) -> pd.DataFrame:
 
     for column in ["paternal_id", "maternal_id"]:
         table[column] = table[column].replace("", NO_PARENT)
+    table["sex"] = table["sex"].replace("", UNKNOWN_SEX)
 
     _check_samples(table)
     table = _number_lanes(table)
@@ -222,13 +225,27 @@ def mobile_element_references(base: str) -> str:
     return "type\tpath\n" + "".join(rows)
 
 
+def sex_source(samplesheet: pd.DataFrame, skip_tools: list) -> str:
+    """Use the table's sex, and ngs-bits' estimate for samples without one.
+
+    raredisease rejects 'auto' when ngs-bits is skipped, even if every sample's sex is known.
+    """
+    if "ngsbits" not in skip_tools:
+        return "auto"
+    unknown = samplesheet.loc[~samplesheet["sex"].isin(KNOWN_SEXES), "sample"].unique()
+    if len(unknown):
+        raise ValueError(
+            f"Sex is not Male or Female for {', '.join(unknown)}, and estimating it needs ngs-bits: "
+            "fill in Sex, or untick ngs-bits under Skip Steps"
+        )
+    return "samplesheet"
+
+
 def analysis_params(params: dict) -> dict:
     """Params that depend on the form's choices; None means remove the param."""
 
     analysis_type = params["analysis_type"]
     skip_tools = as_list(params.get("skip_tools"))
-    if params.get("sex_source", "samplesheet") != "samplesheet" and "ngsbits" in skip_tools:
-        raise ValueError("Estimating sex needs ngs-bits: untick it under Skip Steps, or take sex from the samples table")
     if analysis_type == "wes" and not params.get("target_bed"):
         raise ValueError("Exome analysis needs a Target BED")
 
@@ -275,6 +292,7 @@ if __name__ == "__main__":
     base = ds.params["raredisease_references_base"]
 
     samplesheet = prepare_samplesheet(read_table(ds.params.get("input")))
+    ds.add_param("sex_source", sex_source(samplesheet, as_list(ds.params.get("skip_tools"))))
     # Overwrite the file Cirro wrote to the dataset's config/ folder (mapped in process-input.json)
     samplesheet.to_csv(ds.params["input"], index=None)
 

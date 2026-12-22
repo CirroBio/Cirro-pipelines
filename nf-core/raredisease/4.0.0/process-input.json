@@ -4,7 +4,6 @@
   "analysis_type": "$.dataset.params.analysis_type",
   "target_bed": "$.dataset.params.target_bed",
   "run_mt_for_wes": "$.dataset.params.run_mt_for_wes",
-  "sex_source": "$.dataset.params.sex_source",
   "vep_filters": "$.dataset.params.vep_filters",
   "skip_tools": "$.dataset.params.skip_tools",
   "spliceai_snv": "$.dataset.params.spliceai_snv",

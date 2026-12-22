@@ -11,7 +11,7 @@
     "properties": {
       "input": {
         "title": "Samples",
-        "description": "One row per FASTQ pair, BAM or CRAM, against GRCh38 (GATK/Broad hg38). A run analyzes one family or patient, so every row has the same Case. Father and Mother name other samples in the table. BAMs and CRAMs must be duplicate-marked and aligned to the same GRCh38. A sample with several FASTQ pairs gets lanes 1, 2, ... unless Lane is filled in.",
+        "description": "One row per FASTQ pair, BAM or CRAM, against GRCh38 (GATK/Broad hg38). A run analyzes one family or patient, so every row has the same Case. Father and Mother name other samples in the table. BAMs and CRAMs must be duplicate-marked and aligned to the same GRCh38. Leave Sex blank to estimate it from the reads. A sample with several FASTQ pairs gets lanes 1, 2, ... unless Lane is filled in.",
         "type": "string",
         "schema": "pipeline_samplesheet"
       },
@@ -21,14 +21,6 @@
         "enum": ["wgs", "wes", "mito"],
         "enumNames": ["Whole genome", "Exome", "Mitochondria only"],
         "default": "wgs"
-      },
-      "sex_source": {
-        "title": "Sex Source",
-        "description": "Where each sample's sex comes from: the Sex column, ngs-bits' estimate where the column says Unknown, or ngs-bits' estimate for every sample",
-        "type": "string",
-        "enum": ["samplesheet", "auto", "estimated"],
-        "enumNames": ["Samples table", "Estimate where unknown", "Always estimate"],
-        "default": "samplesheet"
       },
       "vep_filters": {
         "title": "Candidate Gene List (optional)",
@@ -52,7 +44,7 @@
             {"const": "smncopynumbercaller", "title": "SMN copy number"},
             {"const": "mitosalt", "title": "MitoSAlt mitochondrial deletions"},
             {"const": "peddy", "title": "peddy relatedness and sex check"},
-            {"const": "ngsbits", "title": "ngs-bits sex estimate"},
+            {"const": "ngsbits", "title": "ngs-bits sex estimate (needed where Sex is blank)"},
             {"const": "gatkcontamination", "title": "GATK contamination estimate"},
             {"const": "verifybamid", "title": "VerifyBamID contamination estimate"},
             {"const": "vcf2cytosure", "title": "vcf2cytosure"},
@@ -157,7 +149,7 @@
             "crai": {"type": "string", "format": "file-path", "title": "CRAM Index", "pattern": "\\.crai$"},
             "sex": {
               "type": "string",
-              "title": "Sex",
+              "title": "Sex (optional)",
               "enum": ["1", "2", "0", "other"],
               "enumNames": ["Male", "Female", "Unknown", "Other"]
             },
@@ -171,7 +163,7 @@
             "maternal_id": {"type": "string", "title": "Mother (sample)", "pattern": "^\\S*$"},
             "case_id": {"type": "string", "title": "Case", "pattern": "^\\S+$"}
           },
-          "required": ["sample", "sex", "phenotype", "case_id"]
+          "required": ["sample", "phenotype", "case_id"]
         }
       }
     }

@@ -164,6 +164,27 @@ class ReferenceFiles(unittest.TestCase):
         self.assertEqual(mobile.loc[2, "path"], BASE + "mobile_elements/grch38_l1.bed")
 
 
+class SexSource(unittest.TestCase):
+
+    def samplesheet(self, *sexes):
+        return pd.DataFrame({"sample": [f"s{i}" for i in range(len(sexes))], "sex": sexes})
+
+    def test_missing_sex_is_estimated(self):
+        self.assertEqual(preprocess.sex_source(self.samplesheet("1", "0"), []), "auto")
+
+    def test_blank_sex_is_written_as_unknown(self):
+        table = pd.DataFrame([{"sample": "s1", "bam": f"{D}/a.bam", "bai": f"{D}/a.bai", "sex": "", "phenotype": "2", "case_id": "c"}])
+        self.assertEqual(list(preprocess.prepare_samplesheet(table)["sex"]), ["0"])
+
+    def test_known_sexes_allow_skipping_ngsbits(self):
+        self.assertEqual(preprocess.sex_source(self.samplesheet("1", "2"), ["ngsbits"]), "samplesheet")
+
+    def test_missing_sex_needs_ngsbits(self):
+        for sex in ("0", "other"):
+            with self.assertRaisesRegex(ValueError, "Male or Female for s1, .*ngs-bits"):
+                preprocess.sex_source(self.samplesheet("1", sex), ["ngsbits"])
+
+
 class AnalysisParams(unittest.TestCase):
 
     def test_wgs_defaults(self):
@@ -194,10 +215,6 @@ class AnalysisParams(unittest.TestCase):
         params = preprocess.analysis_params({"analysis_type": "mito", "target_bed": f"{D}/t.bed", "run_mt_for_wes": True})
         self.assertIsNone(params["target_bed"])
         self.assertIsNone(params["run_mt_for_wes"])
-
-    def test_estimated_sex_needs_ngsbits(self):
-        with self.assertRaisesRegex(ValueError, "ngs-bits"):
-            preprocess.analysis_params({"analysis_type": "wgs", "sex_source": "auto", "skip_tools": ["ngsbits"]})
 
     def test_cadd_folders(self):
         params = preprocess.analysis_params({"analysis_type": "wgs", "cadd_resources": f"{D}/cadd", "cadd_prescored": f"{D}/pre/"})
