@@ -1,0 +1,34 @@
+{
+    "id": "process-cirro-uhvdb-virome-profiling-1-0",
+    "parentProcessIds": [
+        "process-cirro-uhvdb-reference-build-1-0"
+    ],
+    "childProcessIds": [],
+    "dataType": "Virome Profiles (UHVDB)",
+    "name": "Virome Profiling (UHVDB)",
+    "desc": "Profile metagenomic reads against a UHVDB reference build: host read removal, sylph containment, taxonomy assignment, coverage and PTR estimation",
+    "executor": "NEXTFLOW",
+    "category": "Microbial Analysis",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#virome-profiling-uhvdb",
+    "code": {
+        "repository": "GITHUBPUBLIC",
+        "uri": "UHVDB/toolkit",
+        "version": "master",
+        "script": "main.nf"
+    },
+    "executionModes": [
+        "STANDARD"
+    ],
+    "allowMultipleSources": true,
+    "usesSampleSheet": false,
+    "computeDefaults": [
+        {
+            "executor": "NEXTFLOW",
+            "json": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-compute.config",
+            "name": "Default"
+        }
+    ],
+    "paramMapJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-input.json",
+    "formJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-form.json",
+    "webOptimizationJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-output.json"
+}
