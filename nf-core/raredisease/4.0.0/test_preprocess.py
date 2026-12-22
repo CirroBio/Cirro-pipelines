@@ -109,12 +109,16 @@ class PrepareSamplesheet(unittest.TestCase):
                 f"a,,{D}/a2_R1.fq.gz,,,,,,2,1,,,c1\r\n"
             )
 
-    def test_parent_must_be_in_the_same_case(self):
-        with self.assertRaisesRegex(ValueError, "not a sample of case c1"):
+    def test_one_case_per_run(self):
+        with self.assertRaisesRegex(ValueError, r"several cases \(c1, c2\)"):
             prepare(
-                f"kid,,,,{D}/k.bam,{D}/k.bai,,,1,2,dad,,c1\r\n"
-                f"dad,,,,{D}/d.bam,{D}/d.bai,,,1,1,,,c2\r\n"
+                f"a,,,,{D}/a.bam,{D}/a.bai,,,1,2,,,c1\r\n"
+                f"b,,,,{D}/b.bam,{D}/b.bai,,,1,2,,,c2\r\n"
             )
+
+    def test_parent_must_be_another_sample_in_the_table(self):
+        with self.assertRaisesRegex(ValueError, "'dad' is not a sample in the table"):
+            prepare(f"kid,,,,{D}/k.bam,{D}/k.bai,,,1,2,dad,,c1\r\n")
         with self.assertRaisesRegex(ValueError, "names the sample itself"):
             prepare(f"kid,,,,{D}/k.bam,{D}/k.bai,,,1,2,,kid,c1\r\n")
 

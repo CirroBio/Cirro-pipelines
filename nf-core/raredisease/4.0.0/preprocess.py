@@ -17,7 +17,7 @@ SAMPLESHEET_COLUMNS = [
 # Written even when empty: the pedigree columns raredisease always reads
 KEPT_COLUMNS = {"sample", "sex", "phenotype", "paternal_id", "maternal_id", "case_id"}
 READ_COLUMNS = ["fastq_1", "bam", "cram"]
-PER_SAMPLE_COLUMNS = ["sex", "phenotype", "paternal_id", "maternal_id", "case_id"]
+PER_SAMPLE_COLUMNS = ["sex", "phenotype", "paternal_id", "maternal_id"]
 NO_PARENT = "0"
 
 # The shared set under raredisease_references_base, laid out by the staging jobs
@@ -143,7 +143,11 @@ def prepare_samplesheet(table: pd.DataFrame) -> pd.DataFrame:
 
 
 def _check_samples(table: pd.DataFrame):
-    """One sex, phenotype, case and parents per sample; parents are samples of the same case."""
+    """One case per run; one sex, phenotype and parents per sample; parents are in the table."""
+
+    cases = list(dict.fromkeys(table["case_id"]))
+    if len(cases) > 1:
+        raise ValueError(f"The table has several cases ({', '.join(cases)}): start a separate run for each")
 
     for sample, rows in table.groupby("sample", sort=False):
         for column in PER_SAMPLE_COLUMNS:
@@ -159,8 +163,8 @@ def _check_samples(table: pd.DataFrame):
                 continue
             if parent == sample:
                 raise ValueError(f"Sample {sample}: {column} names the sample itself")
-            if parent not in samples.index or samples.loc[parent, "case_id"] != row["case_id"]:
-                raise ValueError(f"Sample {sample}: {column} '{parent}' is not a sample of case {row['case_id']}")
+            if parent not in samples.index:
+                raise ValueError(f"Sample {sample}: {column} '{parent}' is not a sample in the table")
 
 
 def _number_lanes(table: pd.DataFrame) -> pd.DataFrame:

@@ -11,7 +11,7 @@
     "properties": {
       "input": {
         "title": "Samples",
-        "description": "One row per FASTQ pair, BAM or CRAM, against GRCh38 (GATK/Broad hg38). Samples of one family share a Case, and Father and Mother name samples of the same case. BAMs and CRAMs must be duplicate-marked and aligned to the same GRCh38. A sample with several FASTQ pairs gets lanes 1, 2, ... unless Lane is filled in.",
+        "description": "One row per FASTQ pair, BAM or CRAM, against GRCh38 (GATK/Broad hg38). A run analyzes one family or patient, so every row has the same Case. Father and Mother name other samples in the table. BAMs and CRAMs must be duplicate-marked and aligned to the same GRCh38. A sample with several FASTQ pairs gets lanes 1, 2, ... unless Lane is filled in.",
         "type": "string",
         "schema": "pipeline_samplesheet"
       },
@@ -32,7 +32,7 @@
       },
       "vep_filters": {
         "title": "Candidate Gene List (optional)",
-        "description": "Text file of HGNC IDs, one per line, for the clinical variant set. Leave empty to skip the clinical set; the full research set is always written",
+        "description": "Text file of HGNC IDs, one number per line without the HGNC: prefix, for the clinical variant set. Leave empty to skip the clinical set; the full research set is always written",
         "type": "string",
         "format": "file-path",
         "pattern": "\\.(txt|tsv|csv|list)$"
