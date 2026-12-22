@@ -13,7 +13,7 @@
     "code": {
         "repository": "GITHUBPUBLIC",
         "uri": "CirroBio/UHVDB-toolkit",
-        "version": "4b968771861e9c32b8f7f5821d583204c114f906",
+        "version": "e44bd0d0cd70d104fcf29150c25020ab1299521f",
         "script": "main.nf"
     },
     "executionModes": [
