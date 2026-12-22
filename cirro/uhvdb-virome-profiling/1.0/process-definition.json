@@ -12,8 +12,8 @@
     "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/microbial-analysis/#virome-profiling-uhvdb",
     "code": {
         "repository": "GITHUBPUBLIC",
-        "uri": "UHVDB/toolkit",
-        "version": "master",
+        "uri": "sminot/toolkit",
+        "version": "4b968771861e9c32b8f7f5821d583204c114f906",
         "script": "main.nf"
     },
     "executionModes": [
