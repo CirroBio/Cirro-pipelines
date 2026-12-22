@@ -1,0 +1,103 @@
+{
+  "ui": {},
+  "form": {
+    "type": "object",
+    "properties": {
+      "input": {
+        "type": "object",
+        "title": "Input",
+        "properties": {
+          "input": {
+            "type": "string",
+            "title": "Input",
+            "schema": "uhvdb_build_samplesheet",
+            "description": "One row per sample. The build does not profile anything you care about, so this defaults to a single tiny public accession; it exists because the workflow has no download-only mode and needs something to analyse before the databases are fetched."
+          }
+        },
+        "required": [
+          "input"
+        ]
+      },
+      "database_options": {
+        "type": "object",
+        "title": "Database options",
+        "properties": {
+          "uhvdb_version": {
+            "type": "string",
+            "enum": [
+              "v6",
+              "test"
+            ],
+            "title": "UHVDB release",
+            "description": "Which UHVDB release to fetch. Becomes a path segment in the output tree and must be matched by any profiling run that selects this build.",
+            "default": "v6",
+            "enumNames": [
+              "v6 - current public release",
+              "test - 1,000 genomes, pipeline testing only"
+            ]
+          }
+        }
+      },
+      "pipeline_options": {
+        "type": "object",
+        "title": "Pipeline options",
+        "properties": {
+          "sylph_taxonomy": {
+            "type": "string",
+            "title": "Sylph taxonomy",
+            "description": "Which sylph-tax taxonomy to fetch. Also a path segment, also must be matched.",
+            "default": "GTDB_r226"
+          },
+          "bacteria_syldb": {
+            "type": "string",
+            "title": "Bacteria syldb",
+            "description": "GTDB sylph sketch, 3.71 GB. Fetched over HTTP and NOT published into the build - it has no storeDir upstream, so every profiling run re-fetches it too.",
+            "default": "https://storage.googleapis.com/sylph-stuff/gtdb-r226-c1000-dbv1.syldb"
+          }
+        }
+      }
+    }
+  },
+  "structuredInputs": {
+    "uhvdb_build_samplesheet": {
+      "fileFormat": "CSV",
+      "schema": {
+        "title": "Input",
+        "description": "One row per sample. The build does not profile anything you care about, so this defaults to a single tiny public accession; it exists because the workflow has no download-only mode and needs something to analyse before the databases are fetched.",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "sample": {
+              "type": "string",
+              "title": "Sample",
+              "description": "Any name. Only labels the throwaway profile.",
+              "pattern": "^\\S+$",
+              "errorMessage": "Sample name must be provided and cannot contain spaces"
+            },
+            "fastq_1": {
+              "type": "string",
+              "format": "file-path",
+              "title": "Read 1",
+              "description": "Alternative to acc. A small local FASTQ makes the throwaway analysis much cheaper than fetching a full public run.",
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a .fastq.gz or .fq.gz file"
+            },
+            "fastq_2": {
+              "type": "string",
+              "format": "file-path",
+              "title": "Read 2",
+              "description": "Second mate, if the reads are paired.",
+              "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+              "errorMessage": "Must be a .fastq.gz or .fq.gz file"
+            }
+          },
+          "required": [
+            "sample"
+          ]
+        }
+      },
+      "defaultSourceFile": "samplesheet.csv"
+    }
+  }
+}

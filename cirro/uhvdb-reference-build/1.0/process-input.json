@@ -1,0 +1,9 @@
+{
+  "input": "$.structuredInputs.uhvdb_build_samplesheet.path",
+  "outdir": "$.dataset.dataPath",
+  "dbdir": "$.dataset.dataPath",
+  "uhvdb_version": "$.dataset.params.database_options.uhvdb_version",
+  "sylph_taxonomy": "$.dataset.params.pipeline_options.sylph_taxonomy",
+  "bacteria_syldb": "$.dataset.params.pipeline_options.bacteria_syldb",
+  "run_analyze": true
+}

@@ -1,0 +1,142 @@
+{
+    "ui": {},
+    "form": {
+        "type": "object",
+        "properties": {
+            "input": {
+                "type": "object",
+                "title": "Input",
+                "properties": {
+                    "input": {
+                        "type": "string",
+                        "title": "Input",
+                        "schema": "uhvdb_samplesheet",
+                        "description": "One row per sample. Reads come from fastq_1/fastq_2 picked in the project, or from an SRA accession in acc. Rows sharing a sample name are validated together."
+                    }
+                },
+                "required": [
+                    "input"
+                ]
+            },
+            "input_output_options": {
+                "type": "object",
+                "title": "Input output options",
+                "properties": {
+                    "dbdir": {
+                        "type": "string",
+                        "title": "UHVDB Reference Build",
+                        "format": "directory-path",
+                        "description": "The reference build this run profiles against. Only datasets produced by Build UHVDB Reference Database are offered: a folder without a matching sylph sketch yields a run that succeeds and reports zero viruses.",
+                        "process": "process-cirro-uhvdb-reference-build-1-0"
+                    },
+                    "multiqc_title": {
+                        "type": "string",
+                        "title": "Multiqc title",
+                        "description": "Title for the MultiQC report."
+                    }
+                },
+                "required": [
+                    "dbdir"
+                ]
+            },
+            "database_options": {
+                "type": "object",
+                "title": "Database options",
+                "properties": {
+                    "uhvdb_version": {
+                        "type": "string",
+                        "enum": [
+                            "v6",
+                            "test"
+                        ],
+                        "title": "UHVDB release",
+                        "description": "Must match the release the selected build was made from. It is a path segment inside dbdir, not a download switch.",
+                        "default": "v6",
+                        "enumNames": [
+                            "v6 - current public release",
+                            "test - 1,000 genomes, pipeline testing only"
+                        ]
+                    }
+                }
+            },
+            "pipeline_options": {
+                "type": "object",
+                "title": "Pipeline options",
+                "properties": {
+                    "sylph_taxonomy": {
+                        "type": "string",
+                        "title": "Sylph taxonomy",
+                        "description": "Must match the selected build. Also a path segment inside dbdir.",
+                        "default": "GTDB_r226"
+                    },
+                    "bacteria_syldb": {
+                        "type": "string",
+                        "title": "Bacteria syldb",
+                        "description": "GTDB sylph sketch, 3.71 GB, re-staged over HTTP on every run. It has no storeDir upstream, so the build cannot supply it; see the note below. On HealthOmics, give an S3 path instead: runs there have no internet access.",
+                        "default": "https://storage.googleapis.com/sylph-stuff/gtdb-r226-c1000-dbv1.syldb"
+                    }
+                }
+            }
+        }
+    },
+    "structuredInputs": {
+        "uhvdb_samplesheet": {
+            "fileFormat": "CSV",
+            "schema": {
+                "title": "Input",
+                "description": "One row per sample. Reads come from fastq_1/fastq_2 picked in the project, or from an SRA accession in acc. Rows sharing a sample name are validated together.",
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "sample": {
+                            "type": "string",
+                            "title": "Sample",
+                            "description": "Sample name. Becomes meta.id and the prefix on every output file.",
+                            "pattern": "^\\S+$",
+                            "errorMessage": "Sample name must be provided and cannot contain spaces"
+                        },
+                        "fastq_1": {
+                            "type": "string",
+                            "format": "file-path",
+                            "title": "Read 1",
+                            "description": "Gzipped FASTQ. Leave blank only if acc is given.",
+                            "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+                            "errorMessage": "Must be a .fastq.gz or .fq.gz file"
+                        },
+                        "fastq_2": {
+                            "type": "string",
+                            "format": "file-path",
+                            "title": "Read 2",
+                            "description": "Gzipped FASTQ for paired-end data. Blank means single-end.",
+                            "pattern": "^([\\S\\s]*\\/)?[^\\s\\/]+\\.f(ast)?q\\.gz$",
+                            "errorMessage": "Must be a .fastq.gz or .fq.gz file"
+                        },
+                        "project": {
+                            "type": "string",
+                            "title": "Project",
+                            "description": "Free-text study label, carried into the output metadata.",
+                            "pattern": "^\\S+$"
+                        },
+                        "group": {
+                            "type": "string",
+                            "title": "Group",
+                            "description": "Free-text comparison group, carried into the output metadata.",
+                            "pattern": "^\\S+$"
+                        },
+                        "biosample": {
+                            "type": "string",
+                            "title": "BioSample",
+                            "description": "BioSample accession, carried into the output metadata.",
+                            "pattern": "^\\S+$"
+                        }
+                    },
+                    "required": [
+                        "sample"
+                    ]
+                }
+            },
+            "defaultSourceFile": "samplesheet.csv"
+        }
+    }
+}

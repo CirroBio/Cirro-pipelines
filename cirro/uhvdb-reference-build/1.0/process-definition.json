@@ -1,0 +1,33 @@
+{
+    "id": "process-cirro-uhvdb-reference-build-1-0",
+    "childProcessIds": [
+        "process-cirro-uhvdb-virome-profiling-1-0"
+    ],
+    "dataType": "UHVDB Reference Database",
+    "name": "Build UHVDB Reference Database",
+    "desc": "Assemble the UHVDB reference databases - UHVDB release, sylph sketch, sylph-tax taxonomy, deacon host index and Pilea - into a dataset that Virome Profiling (UHVDB) reads",
+    "executor": "NEXTFLOW",
+    "category": "Reference Data",
+    "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/reference/#build-uhvdb-reference-database",
+    "code": {
+        "repository": "GITHUBPUBLIC",
+        "uri": "CirroBio/UHVDB-toolkit",
+        "version": "4b968771861e9c32b8f7f5821d583204c114f906",
+        "script": "main.nf"
+    },
+    "executionModes": [
+        "STANDARD"
+    ],
+    "allowMultipleSources": true,
+    "usesSampleSheet": false,
+    "computeDefaults": [
+        {
+            "executor": "NEXTFLOW",
+            "json": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-compute.config",
+            "name": "Default"
+        }
+    ],
+    "paramMapJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-input.json",
+    "formJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-form.json",
+    "webOptimizationJson": "s3://<RESOURCES_BUCKET>/<PROCESS_DIRECTORY>/process-output.json"
+}
