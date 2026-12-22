@@ -72,7 +72,7 @@
                     "bacteria_syldb": {
                         "type": "string",
                         "title": "Bacteria syldb",
-                        "description": "GTDB sylph sketch, 3.71 GB, re-staged over HTTP on every run. It has no storeDir upstream, so the build cannot supply it; see the note below.",
+                        "description": "GTDB sylph sketch, 3.71 GB, re-staged over HTTP on every run. It has no storeDir upstream, so the build cannot supply it; see the note below. On HealthOmics, give an S3 path instead: runs there have no internet access.",
                         "default": "https://storage.googleapis.com/sylph-stuff/gtdb-r226-c1000-dbv1.syldb"
                     }
                 }

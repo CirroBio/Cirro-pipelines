@@ -17,7 +17,8 @@
         "script": "main.nf"
     },
     "executionModes": [
-        "STANDARD"
+        "STANDARD",
+        "HEALTHOMICS"
     ],
     "allowMultipleSources": true,
     "usesSampleSheet": false,
