@@ -11,7 +11,7 @@
     "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/reference/#build-uhvdb-reference-database",
     "code": {
         "repository": "GITHUBPUBLIC",
-        "uri": "sminot/toolkit",
+        "uri": "CirroBio/UHVDB-toolkit",
         "version": "4b968771861e9c32b8f7f5821d583204c114f906",
         "script": "main.nf"
     },
