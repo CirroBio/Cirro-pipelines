@@ -1,0 +1,92 @@
+{
+  "id": "midas_database",
+  "childProcessIds": [
+    "process-cirro-midas-1-0"
+  ],
+  "name": "MIDAS Database",
+  "desc": "Reference database for strain profiling with MIDAS v3, in the folder layout of the published MIDAS databases",
+  "executor": "INGEST",
+  "documentationUrl": "https://<DOCS_SITE>/analyze/catalog/reference/#uploading-a-midas-database",
+  "code": {
+    "repository": "NA",
+    "uri": ""
+  },
+  "computeDefaults": [],
+  "paramMapJson": "",
+  "formJson": "",
+  "webOptimizationJson": "",
+  "fileMappingRules": [
+    {
+      "description": "Genome Table",
+      "min": 1,
+      "isSample": false,
+      "fileNamePatterns": [
+        {
+          "exampleName": "genomes.tsv.tar.gz",
+          "description": "Genomes of each species",
+          "sampleMatchingPattern": "[\\S ]*genomes\\.tsv\\.tar\\.gz"
+        }
+      ]
+    },
+    {
+      "description": "Species Table",
+      "min": 1,
+      "isSample": false,
+      "fileNamePatterns": [
+        {
+          "exampleName": "metadata.tsv.tar.gz",
+          "description": "Names of the species",
+          "sampleMatchingPattern": "[\\S ]*metadata\\.tsv\\.tar\\.gz"
+        }
+      ]
+    },
+    {
+      "description": "Marker Genes",
+      "min": 1,
+      "isSample": false,
+      "fileNamePatterns": [
+        {
+          "exampleName": "markers/phyeco.tar.gz",
+          "description": "Marker genes of each species",
+          "sampleMatchingPattern": "[\\S ]*markers/phyeco\\.tar\\.gz"
+        }
+      ]
+    },
+    {
+      "description": "Marker Gene Models",
+      "min": 1,
+      "isSample": false,
+      "fileNamePatterns": [
+        {
+          "exampleName": "markers_models/phyeco.tar.gz",
+          "description": "Cutoffs for the marker gene alignments",
+          "sampleMatchingPattern": "[\\S ]*markers_models/phyeco\\.tar\\.gz"
+        }
+      ]
+    },
+    {
+      "description": "Pangenomes",
+      "min": 1,
+      "isSample": false,
+      "fileNamePatterns": [
+        {
+          "exampleName": "pangenomes/100001.tar.gz",
+          "description": "One archive per species",
+          "sampleMatchingPattern": "[\\S ]*pangenomes/[\\S ]*\\.tar\\.gz"
+        }
+      ]
+    },
+    {
+      "description": "Gene Annotations",
+      "min": 1,
+      "isSample": false,
+      "fileNamePatterns": [
+        {
+          "exampleName": "gene_annotations/100001/GenomeName.tar.gz",
+          "description": "The representative genome of each species",
+          "sampleMatchingPattern": "[\\S ]*gene_annotations/[\\S ]*\\.tar\\.gz"
+        }
+      ]
+    }
+  ]
+}

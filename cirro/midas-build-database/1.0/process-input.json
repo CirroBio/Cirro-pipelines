@@ -1,0 +1,4 @@
+{
+  "genomes": "$.structuredInputs.pipeline_genomes.path",
+  "outdir": "$.dataset.dataPath"
+}
