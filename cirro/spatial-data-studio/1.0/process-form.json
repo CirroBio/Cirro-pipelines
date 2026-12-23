@@ -49,27 +49,16 @@
             "description": "Data types to look for. Select none to look for every type in the catalog.",
             "items": {
               "type": "string",
-              "enum": [
-                "xenium",
-                "visium_hd",
-                "visium",
-                "merscope",
-                "cosmx",
-                "curio",
-                "steinbock",
-                "mcmicro",
-                "spatialdata"
-              ],
-              "enumNames": [
-                "10X Xenium",
-                "10X Visium HD",
-                "10X Visium",
-                "Vizgen MERSCOPE",
-                "NanoString CosMx",
-                "Curio Seeker",
-                "Steinbock (imaging mass cytometry)",
-                "MCMICRO (multiplexed tissue imaging)",
-                "SpatialData store (.zarr.zip or .zarr)"
+              "oneOf": [
+                {"const": "xenium", "title": "10X Xenium"},
+                {"const": "visium_hd", "title": "10X Visium HD"},
+                {"const": "visium", "title": "10X Visium"},
+                {"const": "merscope", "title": "Vizgen MERSCOPE"},
+                {"const": "cosmx", "title": "NanoString CosMx"},
+                {"const": "curio", "title": "Curio Seeker"},
+                {"const": "steinbock", "title": "Steinbock (imaging mass cytometry)"},
+                {"const": "mcmicro", "title": "MCMICRO (multiplexed tissue imaging)"},
+                {"const": "spatialdata", "title": "SpatialData store (.zarr.zip or .zarr)"}
               ]
             },
             "uniqueItems": true

@@ -72,23 +72,14 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "enum": [
-                "fastp",
-                "kraken",
-                "checkqc",
-                "falco",
-                "md5sum",
-                "samshee",
-                "multiqc"
-              ],
-              "enumNames": [
-                "fastp - Adapter and quality trimming",
-                "kraken - Taxonomic sequence classification",
-                "checkqc - Check quality criteria (only for bcl2fastq)",
-                "falco - Raw read QC",
-                "md5sum - Creates an MD5 checksum of every fastq",
-                "samshee - Validates Illumina v2 samplesheet",
-                "multiqc - Aggregate report"
+              "oneOf": [
+                {"const": "fastp", "title": "fastp - Adapter and quality trimming"},
+                {"const": "kraken", "title": "kraken - Taxonomic sequence classification"},
+                {"const": "checkqc", "title": "checkqc - Check quality criteria (only for bcl2fastq)"},
+                {"const": "falco", "title": "falco - Raw read QC"},
+                {"const": "md5sum", "title": "md5sum - Creates an MD5 checksum of every fastq"},
+                {"const": "samshee", "title": "samshee - Validates Illumina v2 samplesheet"},
+                {"const": "multiqc", "title": "multiqc - Aggregate report"}
               ]
             }
           },

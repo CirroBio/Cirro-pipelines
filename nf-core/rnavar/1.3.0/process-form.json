@@ -204,8 +204,10 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "enum": ["vep", "snpeff"],
-              "enumNames": ["Ensembl VEP", "snpEff"]
+              "oneOf": [
+                {"const": "vep", "title": "Ensembl VEP"},
+                {"const": "snpeff", "title": "snpEff"}
+              ]
             },
             "default": []
           }

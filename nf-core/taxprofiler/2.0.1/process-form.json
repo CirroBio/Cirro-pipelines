@@ -16,11 +16,10 @@
         "uniqueItems": true,
         "items": {
           "type": "string",
-          "enum": ["kraken2_standard_8", "metaphlan_vjun23", "sylph_gtdb_r220"],
-          "enumNames": [
-            "Kraken2 + Bracken: Standard-8 (archaea, bacteria, viral, plasmid, human, UniVec_Core; 8 GB)",
-            "MetaPhlAn 4: vJun23 CHOCOPhlAnSGB",
-            "sylph: GTDB r220"
+          "oneOf": [
+            {"const": "kraken2_standard_8", "title": "Kraken2 + Bracken: Standard-8 (archaea, bacteria, viral, plasmid, human, UniVec_Core; 8 GB)"},
+            {"const": "metaphlan_vjun23", "title": "MetaPhlAn 4: vJun23 CHOCOPhlAnSGB"},
+            {"const": "sylph_gtdb_r220", "title": "sylph: GTDB r220"}
           ]
         },
         "default": ["kraken2_standard_8"]
