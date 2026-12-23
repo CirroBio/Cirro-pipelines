@@ -1,6 +1,6 @@
 {
   "id": "ingest_cram",
-  "childProcessIds": [],
+  "childProcessIds": ["process-nf-core-raredisease-4-0-0"],
   "name": "CRAM",
   "desc": "Genomic sequences in CRAM format",
   "executor": "INGEST",
